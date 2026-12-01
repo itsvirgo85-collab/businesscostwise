@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T22:50:11.697Z",
+  "generatedAt": "2026-12-01T04:27:47.850Z",
   "totalStates": 51,
   "reachable": 39,
   "unreachable": [
@@ -21,7 +21,6 @@
     "california",
     "colorado",
     "connecticut",
-    "delaware",
     "florida",
     "hawaii",
     "idaho",
@@ -31,18 +30,16 @@
     "new-jersey",
     "new-york",
     "north-dakota",
-    "oklahoma",
     "oregon",
     "pennsylvania",
     "rhode-island",
     "south-carolina",
-    "texas",
     "vermont",
     "washington",
     "district-of-columbia",
     "west-virginia"
   ],
-  "summary": "24 source page(s) changed; 12 unreachable.",
+  "summary": "21 source page(s) changed; 12 unreachable.",
   "results": [
     {
       "state": "Alabama",
@@ -80,10 +77,10 @@
         "status": 403,
         "finalUrl": "https://www.commerce.alaska.gov/web/cbpl/Corporations/CorporationFormsFees",
         "bytes": 773,
-        "fingerprint": "a83b23ca225f16f42ad9552d359b3c7acc8d04805b74c44c0b8c8b187fb5db49",
+        "fingerprint": "17dec6debd17809cc36d243255c20087ac2e28976ad80f8e2643a2a0fbf33a7b",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "91b07470d15e2062325aa8a871d7001816d3318ea090025ff86b2332ccf46b9f"
+        "previousFingerprint": "a83b23ca225f16f42ad9552d359b3c7acc8d04805b74c44c0b8c8b187fb5db49"
       }
     },
     {
@@ -122,10 +119,10 @@
         "status": 200,
         "finalUrl": "https://sos.arkansas.gov/business-commercial-services-bcs/forms-fees/llc",
         "bytes": 97036,
-        "fingerprint": "76a465f19ee5aa12ecc3da48a8d2e2de7da064557d0fda49678d549763c893b6",
+        "fingerprint": "643535ec0a1228f838104dbfaf4b0141b944e8fb618c7773be0616dcaf236624",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "4cd65389eeb6c3bedbd63ed7dba8904686bd540109bc969d58e43d96ef6dc2d4"
+        "previousFingerprint": "76a465f19ee5aa12ecc3da48a8d2e2de7da064557d0fda49678d549763c893b6"
       }
     },
     {
@@ -143,10 +140,10 @@
         "status": 200,
         "finalUrl": "https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic",
         "bytes": 77211,
-        "fingerprint": "0cb255ae7fc6d011f3dd87ca85a67bb2bf68904983939542d6127f332f702c5c",
+        "fingerprint": "b47e11b9b5e6d9df9dc37e49fea6cc3c48e94aa4bd79ec4de8d01f8750427c3c",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "397475466350b8c4b2037534fbb296f9cab61548076af5d9013af9df8408cb31"
+        "previousFingerprint": "0cb255ae7fc6d011f3dd87ca85a67bb2bf68904983939542d6127f332f702c5c"
       }
     },
     {
@@ -164,10 +161,10 @@
         "status": 200,
         "finalUrl": "https://www.coloradosos.gov/pubs/info_center/fees/business.html",
         "bytes": 43730,
-        "fingerprint": "33aa9d07de6fcb70bfe3112036116f7a3c94f0cd3ba84e03d6ef1d80b7752885",
+        "fingerprint": "26e5b4fba7e2ba65ecc30bbdb5139d045e32bd32f7e75f14727d2ff9eff4beea",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "c336ff553f0e4ecc0b8ae1ac424201c169a6704644727b522e97847894d1e5c4"
+        "previousFingerprint": "33aa9d07de6fcb70bfe3112036116f7a3c94f0cd3ba84e03d6ef1d80b7752885"
       }
     },
     {
@@ -185,10 +182,10 @@
         "status": 200,
         "finalUrl": "https://business.ct.gov/knowledge-base/articles/domestic-limited-liability-companies-forms-and-fees",
         "bytes": 78522,
-        "fingerprint": "1ebad9776003f82c94dcd4bf4188bcab495f8dcaaffde5ba6c43a4b935f826ac",
+        "fingerprint": "7419bd9fcfd11101e4c2818b64f44ec66442dd8655942087d5adda98e4847aba",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "f8a8704c8529fdf63420197e91c4e7e4c1577f71958d01c322a7ffde991b87b7"
+        "previousFingerprint": "1ebad9776003f82c94dcd4bf4188bcab495f8dcaaffde5ba6c43a4b935f826ac"
       }
     },
     {
@@ -208,8 +205,8 @@
         "bytes": 51065,
         "fingerprint": "b6ba04ff3af429ac3f8e939c42be61023ec51663a41745c1141dec6115691f60",
         "error": null,
-        "changedSinceLastRun": true,
-        "previousFingerprint": "3b389462d95dde0a4924110f82c5c71d8391377dde0498ffe937d4f5c9ee9732"
+        "changedSinceLastRun": false,
+        "previousFingerprint": "b6ba04ff3af429ac3f8e939c42be61023ec51663a41745c1141dec6115691f60"
       }
     },
     {
@@ -227,10 +224,10 @@
         "status": 200,
         "finalUrl": "https://dos.fl.gov/sunbiz/start-business/efile/fl-llc",
         "bytes": 34991,
-        "fingerprint": "77add3295fb35bac3a560ce7fa42a324e8b0fc81a6318aa32616a307f566ebec",
+        "fingerprint": "2201cc7df5c858b46ec9c4707f355107533fd4678294942c7cbc64375eb83f3f",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "8dff6fa92ad3605ec50b6a9968fde3123b7fef320a72aee9206768facf089a3a"
+        "previousFingerprint": "77add3295fb35bac3a560ce7fa42a324e8b0fc81a6318aa32616a307f566ebec"
       }
     },
     {
@@ -248,10 +245,10 @@
         "status": 403,
         "finalUrl": "https://sos.ga.gov/sites/default/files/2025-07/corp-filing_procedure-limited_liability_company.pdf",
         "bytes": 6075,
-        "fingerprint": "ed99c8e43a2ea0f01ce18cf89b2748c4b2021e86d14996eee089e0e7a9270b6b",
+        "fingerprint": "54f39578411dfadfa49cf5413de667847d16736bd3c633b724440511b78ebd01",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "2446cf86558e4c8fee79e26e22710375e34a07f9f271db5c3c278b736b0a4253"
+        "previousFingerprint": "ed99c8e43a2ea0f01ce18cf89b2748c4b2021e86d14996eee089e0e7a9270b6b"
       }
     },
     {
@@ -268,11 +265,11 @@
         "ok": true,
         "status": 200,
         "finalUrl": "https://cca.hawaii.gov/breg/registration/dllc/",
-        "bytes": 133336,
-        "fingerprint": "7adc3f48de336c04958191da0c404d13fc303fadd0bf0771f27fcab763c10e45",
+        "bytes": 133335,
+        "fingerprint": "9e3068ba8339f1b849e0fa111040b37a64b8efbd8108de72f6ed83cb7b37b362",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "acf5e01faa1dbe65e66beb1ba99e171ba0d09bbe4f47c8f202ad90153513106b"
+        "previousFingerprint": "7adc3f48de336c04958191da0c404d13fc303fadd0bf0771f27fcab763c10e45"
       }
     },
     {
@@ -290,10 +287,10 @@
         "status": 200,
         "finalUrl": "https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH21/SECT30-21-214/",
         "bytes": 106572,
-        "fingerprint": "bf021a0603f01f5bcdee46863e53bc140f218b083e970eab032d7c48c5469d53",
+        "fingerprint": "f4b375a5c68bb10b8314a37eb5378ab1eaf4701c5595b54f71431cde8889ea2c",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "52b0ce99a149a827fde68a41c5da40993cf25d186178b9a81df04341a2c4b43a"
+        "previousFingerprint": "bf021a0603f01f5bcdee46863e53bc140f218b083e970eab032d7c48c5469d53"
       }
     },
     {
@@ -311,10 +308,10 @@
         "status": 403,
         "finalUrl": "https://www.ilsos.gov/publications/business-services/llc.html",
         "bytes": 422,
-        "fingerprint": "801d0e9b014a7cea166adfbe82b975d00825b3e7479306850448324b7fa20ec7",
+        "fingerprint": "88fcd8c09c6116d1548fb1a3871e2c710543a293b856710836d675616c00e151",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "71a65b78291ebe9cf0a649b0d9eccb5167902edf6c96c2cafd193481b868526c"
+        "previousFingerprint": "801d0e9b014a7cea166adfbe82b975d00825b3e7479306850448324b7fa20ec7"
       }
     },
     {
@@ -353,10 +350,10 @@
         "status": 403,
         "finalUrl": "https://sos.iowa.gov/businesses/business-entity-forms-and-fees",
         "bytes": 5942,
-        "fingerprint": "3291a681bb6b377e1d05ff6fafd1e7f46b65b48907f43546d2c643245586653e",
+        "fingerprint": "11d4c5a17e238a8d4293dee3f68b7ba32f35cc8859187729049b227fa600b4ee",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "8f9c27cca2eeadd4545c17820fd9b2e5d2cf6683e272799af0bbcd298c4fcfc0"
+        "previousFingerprint": "3291a681bb6b377e1d05ff6fafd1e7f46b65b48907f43546d2c643245586653e"
       }
     },
     {
@@ -437,10 +434,10 @@
         "status": 403,
         "finalUrl": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/mllc6.pdf",
         "bytes": 919,
-        "fingerprint": "a663f5bb92cffacba51c746a5f07f69e15f7ace562ad8ee8e91cd962f8c3579c",
+        "fingerprint": "33f920369c8b9de4180c2ae88f0661963ed2ad7c6ba2038ebe126dc265584ba3",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "fbe254834663fe4bbe859049ff9e3a0a0dd2673f702c973090e4552e6f85694e"
+        "previousFingerprint": "a663f5bb92cffacba51c746a5f07f69e15f7ace562ad8ee8e91cd962f8c3579c"
       }
     },
     {
@@ -479,10 +476,10 @@
         "status": 200,
         "finalUrl": "https://www.sec.state.ma.us/divisions/corporations/pdf-html/950_cmr_112_limited_liability_companies.htm",
         "bytes": 112572,
-        "fingerprint": "c2667d73736594353c6a5e975f1779079db08770a4039671c3a270d8b605be91",
+        "fingerprint": "092257d71045c7eeb03a930f16e91a15d66131c7a9d61991e10c0fd53e64b736",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "34c9f32beb1d37eb86fd18758efb54f838a391ff91762b65a7781a253fc08944"
+        "previousFingerprint": "c2667d73736594353c6a5e975f1779079db08770a4039671c3a270d8b605be91"
       }
     },
     {
@@ -500,10 +497,10 @@
         "status": 403,
         "finalUrl": "https://www.michigan.gov/-/media/Project/Websites/lara/cscl/Folder1/BCS_CD_265.pdf",
         "bytes": 471,
-        "fingerprint": "5d40eedfac1947cc74c60c2423ad2badd0970bd1d4bd653e8ec4defd245fb175",
+        "fingerprint": "187f222471e804b3ffdbaca8a10a72635a9f132b4e37703db552331ee28a899e",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "b7afb0613e1ee67886ca50e36d5d2fd9a35473c428aa232fdcdbd1ddf28e4b77"
+        "previousFingerprint": "5d40eedfac1947cc74c60c2423ad2badd0970bd1d4bd653e8ec4defd245fb175"
       }
     },
     {
@@ -521,10 +518,10 @@
         "status": 200,
         "finalUrl": "https://www.sos.mn.gov/business-liens/business-filing-and-certification-fee-schedule/",
         "bytes": 82252,
-        "fingerprint": "ed8c7d73d84fae3f5468bc224ec4dd3ff4cc9e831639468673237d8e0efd2862",
+        "fingerprint": "517a540e7f06da18d64ce668bcde8c1b7876b2a9480afb5e407f7ec42aed1872",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "d08eb03e473ef47a3882b5186e4ebff76710e83ba3d05eb8a1f21d9fde1dcb55"
+        "previousFingerprint": "ed8c7d73d84fae3f5468bc224ec4dd3ff4cc9e831639468673237d8e0efd2862"
       }
     },
     {
@@ -563,10 +560,10 @@
         "status": 200,
         "finalUrl": "https://revisor.mo.gov/main/OneSection.aspx?section=347.179&bid=49444",
         "bytes": 32186,
-        "fingerprint": "fd5bf2ed0368fccf228b79e3546594520b0b5285e331dc48fb4a817a4444283d",
+        "fingerprint": "f55bc54c69c7f5c52ac82c40d92c4f953b2be030f234f322b8daee1d0472162b",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "6759e249be2e79b1c3088eb131b6ee44e4c2a527b00fe006a5f28a750c45a0d4"
+        "previousFingerprint": "fd5bf2ed0368fccf228b79e3546594520b0b5285e331dc48fb4a817a4444283d"
       }
     },
     {
@@ -583,11 +580,11 @@
         "ok": false,
         "status": 403,
         "finalUrl": "https://sosmt.gov/business/fees/",
-        "bytes": 8237,
-        "fingerprint": "e50a2d85114b5249a94af97ddf77d76fd03d516266fb21680a4c4eefd5f512e3",
+        "bytes": 8236,
+        "fingerprint": "2ccec92db750fa87d40f29be482cef3636f45a6a990999bd4253881b8aa27058",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "1f81bb888c35577ea1c06517b5a0e3fa182975ba427430c211f6aa80949464e1"
+        "previousFingerprint": "e50a2d85114b5249a94af97ddf77d76fd03d516266fb21680a4c4eefd5f512e3"
       }
     },
     {
@@ -625,11 +622,11 @@
         "ok": false,
         "status": 403,
         "finalUrl": "https://www.nvsos.gov/businesses/commercial-recordings/forms-fees/all-business-forms",
-        "bytes": 669,
-        "fingerprint": "2e5fe91062db5cae588bad896ca793e526844b1113a71722d04877aa27e68796",
+        "bytes": 670,
+        "fingerprint": "cdb13e3c3c83403d8304c6af3e1bc2fe7734810d81d00293b922960cc61220a2",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "3188bab3f40be63564fb4fa54ae83e7f2826cba5d8893025b8799019fb8f3f6d"
+        "previousFingerprint": "2e5fe91062db5cae588bad896ca793e526844b1113a71722d04877aa27e68796"
       }
     },
     {
@@ -647,10 +644,10 @@
         "status": 403,
         "finalUrl": "https://www.sos.nh.gov/corporations-0/forms-and-fees/limited-liability-companies",
         "bytes": 457,
-        "fingerprint": "8f32e76530db4f0a267f61e391c660dad2ade2e862390c0de485b859ed545d36",
+        "fingerprint": "cd23a7010edeada7d22e18207a29d0675cf787cb7f0a00a4d4d03ebbae757d45",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "4bba96d1645e20a6b3f0b04269d4771296d0c8374f093c50551a78db6752f54f"
+        "previousFingerprint": "8f32e76530db4f0a267f61e391c660dad2ade2e862390c0de485b859ed545d36"
       }
     },
     {
@@ -668,10 +665,10 @@
         "status": 200,
         "finalUrl": "https://www.nj.gov/treasury/revenue/fees.shtml",
         "bytes": 54327,
-        "fingerprint": "25f911558993733e1d46c3e788c3e99bc10d0b62e927733b9c3b141d9693b4a1",
+        "fingerprint": "8919fef4a34dceaaf432691b6be04686fa2c9f0a8fa07fb1d028f2e024efbef5",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "9540fde427619e3cfbd0241e8ec5ef9caa4a2db7c0c3a07ce15d013803600230"
+        "previousFingerprint": "25f911558993733e1d46c3e788c3e99bc10d0b62e927733b9c3b141d9693b4a1"
       }
     },
     {
@@ -710,10 +707,10 @@
         "status": 200,
         "finalUrl": "https://dos.ny.gov/forming-limited-liability-company-new-york",
         "bytes": 48299,
-        "fingerprint": "968917ccf32394374866f8d60e0858bbf845e4441e5f60a6851ace2147a583ab",
+        "fingerprint": "33cc74dd7c9bc0cfc43d2bf377a59dc372ef6740652a7a3113140ea8a85a67cf",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "024f2ba00d484bd6a1dfdcc85d05d5d59ce350d8186202416b237d83b4c5d1ea"
+        "previousFingerprint": "968917ccf32394374866f8d60e0858bbf845e4441e5f60a6851ace2147a583ab"
       }
     },
     {
@@ -752,10 +749,10 @@
         "status": 200,
         "finalUrl": "https://www.sos.nd.gov/business/business-services/business-structures/limited-liability-company-llc",
         "bytes": 206826,
-        "fingerprint": "ecbed4b9116e2ff29e45a9d8c5bbef546fb843039868fc39e57e411efe4319a1",
+        "fingerprint": "f502ded48de60986a6659ba03c1425a1d711ee5e393065305013bd0af61702eb",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "d64ab68b3a2271aa9fb00565afb23f40b90b0c882eeaf84f2e6ea0784c515bd9"
+        "previousFingerprint": "ecbed4b9116e2ff29e45a9d8c5bbef546fb843039868fc39e57e411efe4319a1"
       }
     },
     {
@@ -772,7 +769,7 @@
         "ok": false,
         "status": 403,
         "finalUrl": "https://www.ohiosos.gov/business/business-filing-forms",
-        "bytes": 1285645,
+        "bytes": 1285622,
         "fingerprint": "99a7176263113641ab22e094c7e75549e432472923e8b7fbffbda4e2e0c93202",
         "error": null,
         "changedSinceLastRun": false,
@@ -796,8 +793,8 @@
         "bytes": 234640,
         "fingerprint": "dc134e78305b381ea7cc4473524ef1d7ea35346aa0613ed508f01dcc1b10b43c",
         "error": null,
-        "changedSinceLastRun": true,
-        "previousFingerprint": "63421a115f72b76aad2cf4233f25cbf204127ba9e38b915d2f81ba86cae41310"
+        "changedSinceLastRun": false,
+        "previousFingerprint": "dc134e78305b381ea7cc4473524ef1d7ea35346aa0613ed508f01dcc1b10b43c"
       }
     },
     {
@@ -815,10 +812,10 @@
         "status": 200,
         "finalUrl": "https://sos.oregon.gov/business/register/pages/domestic-limited-liability-companies-forms.aspx",
         "bytes": 86712,
-        "fingerprint": "50bf29093caa7c23539de1586fadad88713ba4a3ceefb826144db0636c87b99e",
+        "fingerprint": "118b37150dab53405bd1e3a52e002cb905d901c6ff529a4b4f36c03bf2be7376",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "4b09b6c69e34497525585b3be1a6fb4c790ca078541606f32a500d1dee46ac3d"
+        "previousFingerprint": "50bf29093caa7c23539de1586fadad88713ba4a3ceefb826144db0636c87b99e"
       }
     },
     {
@@ -835,11 +832,11 @@
         "ok": true,
         "status": 200,
         "finalUrl": "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports",
-        "bytes": 340362,
-        "fingerprint": "e40b13d4d644563c467bd103d040110d69008ad0e1208d71c72fa17665011b52",
+        "bytes": 340395,
+        "fingerprint": "a6e3447abeb72b80f119a48d26cd87915df6221c8d8a17b1a508c33bf9d76b3a",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "6e8f95d539cd14384e830b4b5bb5668d90df2e4f0968c3c8bcd15684a30b8594"
+        "previousFingerprint": "e40b13d4d644563c467bd103d040110d69008ad0e1208d71c72fa17665011b52"
       }
     },
     {
@@ -856,11 +853,11 @@
         "ok": true,
         "status": 200,
         "finalUrl": "https://www.sos.ri.gov/divisions/business-services/business-basics/costs-and-fees",
-        "bytes": 49240,
-        "fingerprint": "bd2217b83c0fa0523ea4d6c6116494ed7d2a202e5ec06d65688c14166a5a2457",
+        "bytes": 48550,
+        "fingerprint": "d680642c60c68e163f12850b00476e82a94dc0c874ea7b387b1d3e541096112a",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "2725fbf24c2b210b075722dc1fe734a538bf2708584a2c2c61eebd4438e22dda"
+        "previousFingerprint": "bd2217b83c0fa0523ea4d6c6116494ed7d2a202e5ec06d65688c14166a5a2457"
       }
     },
     {
@@ -878,10 +875,10 @@
         "status": 200,
         "finalUrl": "https://businessfilings.sc.gov/BusinessFiling/Entity/DownloadForm?formName=F0006&entityType=2&filingType=Articles%20of%20Organization",
         "bytes": 132327,
-        "fingerprint": "b873bc101bada92d28f7c360560764186f4ec6adbba34344b8024932bf1c84d8",
+        "fingerprint": "8b51d731c4e48d1e4a6b8ef3b9bb4eb0d8591e8f2bd728c545a25c7d3efa69cd",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "f5bb8a8f84a5ab8eb93e94968f10093b814437d4bff14f5915cbd204f9f9cc12"
+        "previousFingerprint": "b873bc101bada92d28f7c360560764186f4ec6adbba34344b8024932bf1c84d8"
       }
     },
     {
@@ -920,10 +917,10 @@
         "status": 403,
         "finalUrl": "https://sos.tn.gov/businesses/forms-and-fees",
         "bytes": 919,
-        "fingerprint": "6ed480d1bfbbd0756b14684f8c5c1ea98f726a3fb9b5d6d48030076bd1b086ef",
+        "fingerprint": "f49ef6eebe5aa4e3550dc084851f1fdf85b485032e2c4d036f528f9f8babd5f2",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "d31d9a207be28e297addda523b3ca53fd606914ba7ea9c0b1953fad6453ab38e"
+        "previousFingerprint": "6ed480d1bfbbd0756b14684f8c5c1ea98f726a3fb9b5d6d48030076bd1b086ef"
       }
     },
     {
@@ -943,8 +940,8 @@
         "bytes": 84804,
         "fingerprint": "20551d97d6ba96f632a702ba847f651f1c3e6f753602b3c3e763d8e7ff56aac6",
         "error": null,
-        "changedSinceLastRun": true,
-        "previousFingerprint": "b28863a3b879eaf277bc63938dc90990751e263fcd700c9a1e76a78fd38adc67"
+        "changedSinceLastRun": false,
+        "previousFingerprint": "20551d97d6ba96f632a702ba847f651f1c3e6f753602b3c3e763d8e7ff56aac6"
       }
     },
     {
@@ -982,11 +979,11 @@
         "ok": true,
         "status": 200,
         "finalUrl": "https://sos.vermont.gov/business-services/fees-statutes",
-        "bytes": 153577,
-        "fingerprint": "a9418a8dddbc1c9096ce83df86150aa3cf17269ed343a28bec66b45fb1a2ab29",
+        "bytes": 152846,
+        "fingerprint": "6acf8166847db19ef16e8df3d8e8b836c1bf5d9298b42520bde5b926eb59dcc9",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "7ff57af9faed6889fb1b539460a2179173b50a2a4d07e91ffd1cdb19a6b6300c"
+        "previousFingerprint": "a9418a8dddbc1c9096ce83df86150aa3cf17269ed343a28bec66b45fb1a2ab29"
       }
     },
     {
@@ -1025,10 +1022,10 @@
         "status": 200,
         "finalUrl": "https://www.sos.wa.gov/corporations-charities/business-entities/limited-liability-company-llc-professional-llc-pllc-filing-resource-page",
         "bytes": 266557,
-        "fingerprint": "873fbd1b308f1f8fc220f2309b7bfd34bd60363dc515e82a2bcfbda758d33814",
+        "fingerprint": "a4847353afaa09c7ef6425bdc367c39e4be13f756d7e9111df9434e5e14764cb",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "59882ab3494905d6022606c19728d8b2e51dc109a3c79fd166cced7472167ed1"
+        "previousFingerprint": "873fbd1b308f1f8fc220f2309b7bfd34bd60363dc515e82a2bcfbda758d33814"
       }
     },
     {
@@ -1045,11 +1042,11 @@
         "ok": true,
         "status": 200,
         "finalUrl": "https://dlcp.dc.gov/page/corporations-division-fees-limited-liability-company",
-        "bytes": 135047,
-        "fingerprint": "ed4053b3c83401f0d8d6fede632a95e024da15614b2cc6389d800ea12caa339c",
+        "bytes": 134076,
+        "fingerprint": "9656fb25c11d0649a8155c2f2308ec0ca827a6547b21dcceaa3c88df471eb7c1",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "34d3dd2b22c77ce05541013e8183058c488b02bf2355f724308fe189faef9f9d"
+        "previousFingerprint": "ed4053b3c83401f0d8d6fede632a95e024da15614b2cc6389d800ea12caa339c"
       }
     },
     {
@@ -1067,10 +1064,10 @@
         "status": 200,
         "finalUrl": "https://sos.wv.gov/limited-liability-companies",
         "bytes": 99907,
-        "fingerprint": "8b5bfbf55f099a63ce7927067ef3774c6162750bf33b6bb11b661e510d7b3428",
+        "fingerprint": "5a8424192350583e47af9347039b1b41bdab2b3af2574b00a12186717a3a977c",
         "error": null,
         "changedSinceLastRun": true,
-        "previousFingerprint": "6b651e4838695e355223d3e6a487a366404f896b8335447e79913f09af1c4132"
+        "previousFingerprint": "8b5bfbf55f099a63ce7927067ef3774c6162750bf33b6bb11b661e510d7b3428"
       }
     },
     {
@@ -1087,11 +1084,11 @@
         "ok": false,
         "status": 403,
         "finalUrl": "https://apps.dfi.wi.gov/apps/corpformation/directions.aspx?type=12",
-        "bytes": 5665,
-        "fingerprint": "a2c03d85bfa38d17256b17f056fe9b321ea53fbba8554fc0a12d3756d556ae00",
+        "bytes": 5664,
+        "fingerprint": "1d978e6d13d9d01f4765fada0097d2cb79f9be5c74bc73de98f71a4de1bfa7c8",
         "error": null,
         "changedSinceLastRun": false,
-        "previousFingerprint": "b4e429746dd4fce463def8aeaae17f58e659b231bec6a3b983df5e4ae9455198"
+        "previousFingerprint": "a2c03d85bfa38d17256b17f056fe9b321ea53fbba8554fc0a12d3756d556ae00"
       }
     },
     {
