@@ -7,14 +7,14 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import YearOneVsFiveYearCalculator from "@/components/calculators/YearOneVsFiveYearCalculator";
 
 export const metadata: Metadata = {
-  title: { absolute: "LLC Formation Cost 2026 — Filing Fees in All 50 States" },
+  title: { absolute: "How Much Does an LLC Cost? 2026 Fees in All 50 States" },
   description:
-    "Starting an LLC means a state filing fee plus yearly reports and taxes. Compare 1, 3 & 5-year totals for all 50 states + DC and find the cheapest option.",
+    "How much does an LLC cost? Filing fees plus yearly reports and taxes — compare 1, 3 & 5-year totals for all 50 states + DC.",
   alternates: { canonical: "/how-much-does-it-cost-to-start-an-llc" },
   openGraph: {
-    title: "LLC Formation Cost 2026 — Filing Fees in All 50 States",
+    title: "How Much Does an LLC Cost? 2026 Fees in All 50 States",
     description:
-      "Starting an LLC means a state filing fee plus yearly reports and taxes. Compare 1, 3 & 5-year totals for all 50 states + DC and find the cheapest option.",
+      "How much does an LLC cost? Filing fees plus yearly reports and taxes — compare 1, 3 & 5-year totals for all 50 states + DC.",
     type: "article",
     url: "/how-much-does-it-cost-to-start-an-llc",
     images: [
@@ -22,15 +22,15 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "How Much Does It Cost to Start an LLC in 2026?",
+        alt: "How Much Does an LLC Cost in 2026?",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LLC Formation Cost 2026 — Filing Fees in All 50 States",
+    title: "How Much Does an LLC Cost? 2026 Fees in All 50 States",
     description:
-      "Starting an LLC means a state filing fee plus yearly reports and taxes. Compare 1, 3 & 5-year totals for all 50 states + DC and find the cheapest option.",
+      "How much does an LLC cost? Filing fees plus yearly reports and taxes — compare 1, 3 & 5-year totals for all 50 states + DC.",
     images: ["/twitter-image"],
   },
 };
@@ -44,9 +44,16 @@ export default function HowMuchDoesItCostPage() {
   const delaware = verified.find((s) => s.slug === "delaware");
   const california = verified.find((s) => s.slug === "california");
   const florida = verified.find((s) => s.slug === "florida");
+  const alabama = verified.find((s) => s.slug === "alabama");
+  const texas = verified.find((s) => s.slug === "texas");
   const cheapestFive = [...verified]
     .sort((a, b) => calculateFiveYearStateCost(a) - calculateFiveYearStateCost(b))
     .slice(0, 5);
+  const priciestFive = [...verified]
+    .sort((a, b) => calculateFiveYearStateCost(b) - calculateFiveYearStateCost(a))
+    .slice(0, 5);
+  const cheapestFiveTotal = cheapestFive[0] ? calculateFiveYearStateCost(cheapestFive[0]) : 0;
+  const priciestFiveTotal = priciestFive[0] ? calculateFiveYearStateCost(priciestFive[0]) : 0;
   const zeroReportStates = verified
     .filter((s) => (s.annualFee ?? null) === 0 && (s.franchiseTax ?? 0) === 0)
     .map((s) => s.state);
@@ -58,9 +65,14 @@ export default function HowMuchDoesItCostPage() {
 
   const faqs = [
     {
+      question: "How much does an LLC cost?",
+      answer:
+        `How much does an LLC cost? State filing fees run from $${cheapest[0]?.formationFee} in ${cheapest[0]?.state} to $${expensive[0]?.formationFee} in ${expensive[0]?.state}, and the total over five years runs from $${cheapestFiveTotal.toLocaleString()} in ${cheapestFive[0]?.state} to $${priciestFiveTotal.toLocaleString()} in ${priciestFive[0]?.state}. Use the calculator on this page for your state's exact 1-, 3- and 5-year totals.`,
+    },
+    {
       question: "How much does it cost to start an LLC in 2026?",
       answer:
-        "State filing fees range from $35 in Montana to about $500 in Massachusetts. The median is roughly $100. Your total first-year cost is usually higher after annual reports, franchise taxes, registered agent fees, and any publication requirements. Use the free calculator for state-specific 1-, 3-, and 5-year estimates.",
+        `State filing fees range from $${cheapest[0]?.formationFee} in ${cheapest[0]?.state} to about $${expensive[0]?.formationFee} in ${expensive[0]?.state}. The median is roughly $100. Your total first-year cost is usually higher after annual reports, franchise taxes, registered agent fees, and any publication requirements. Use the free calculator for state-specific 1-, 3-, and 5-year estimates.`,
     },
     {
       question: "What is the cost of filing an LLC?",
@@ -70,12 +82,12 @@ export default function HowMuchDoesItCostPage() {
     {
       question: "What is the cheapest state to form an LLC?",
       answer:
-        "Montana currently has one of the lowest official formation fees at $35. Several other states charge $40–$50. The cheapest states to keep an LLC long-term are often those with little or no annual report fee. Always confirm on the official state website.",
+        `${cheapest[0]?.state} currently has one of the lowest official formation fees at $${cheapest[0]?.formationFee}. Several other states charge $${cheapest[1]?.formationFee}–$${cheapest[2]?.formationFee}. The cheapest states to keep an LLC long-term are often those with little or no annual report fee. Always confirm on the official state website.`,
     },
     {
       question: "Why is California expensive for LLCs?",
       answer:
-        "California charges a relatively low formation fee (around $70), but it imposes an $800 minimum annual franchise tax regardless of income. That makes it one of the most expensive states to maintain an LLC over time.",
+        `California charges a relatively low formation fee (around $${california?.formationFee}), but it imposes a $${california?.franchiseTax} minimum annual franchise tax regardless of income. That makes it one of the most expensive states to maintain an LLC over time. Over five years, California costs $${fiveYear("california").toLocaleString()} in state fees alone.`,
     },
     {
       question: "Do I need a registered agent?",
@@ -95,7 +107,7 @@ export default function HowMuchDoesItCostPage() {
     {
       question: "How much does an LLC cost in Texas?",
       answer:
-        "Texas has a $300 formation filing fee. LLCs still file an annual Public Information Report (PIR) or Ownership Information Report (OIR). Entities below the current no-tax-due revenue threshold generally owe no franchise tax, but the threshold and reporting rules can change. Verify current requirements with the Texas Comptroller.",
+        `Texas has a $${texas?.formationFee} formation filing fee. LLCs still file an annual Public Information Report (PIR) or Ownership Information Report (OIR). Entities below the current no-tax-due revenue threshold generally owe no franchise tax, but the threshold and reporting rules can change. Verify current requirements with the Texas Comptroller.`,
     },
     {
       question: "Can I form an LLC for free?",
@@ -177,16 +189,17 @@ export default function HowMuchDoesItCostPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        How Much Does It Cost to Start an LLC in 2026?
+        How Much Does an LLC Cost in 2026?
       </h1>
 
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">
-        <strong>Short answer:</strong> State filing fees range from <strong>$35</strong> (Montana) to around{" "}
-        <strong>$500</strong> (Massachusetts). The median is roughly $100. The real cost is almost always higher once you add annual reports, franchise taxes, registered agent fees, and — in a few states — newspaper publication.
+        <strong>Short answer:</strong> How much does an LLC cost? State filing fees run from{" "}
+        <strong>${cheapest[0]?.formationFee}</strong> ({cheapest[0]?.state}) to around{" "}
+        <strong>${expensive[0]?.formationFee}</strong> ({expensive[0]?.state}). The median is roughly $100. The real cost is almost always higher once you add annual reports, franchise taxes, registered agent fees, and — in a few states — newspaper publication.
       </p>
 
       <p className="mt-3 text-slate-600 leading-relaxed">
-        This page breaks down every major cost category so you can budget accurately before you file. Figures are drawn from official government sources and reviewed for 2026. Alabama is included: Certificate of Formation $200, no annual report, and a variable Business Privilege Tax that applies only above $100.
+        This page breaks down every major cost category so you can budget accurately before you file. Figures are drawn from official government sources and reviewed for 2026. Alabama is included: Certificate of Formation ${alabama?.formationFee}, no annual report, and a variable Business Privilege Tax that applies only above $100.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -275,6 +288,33 @@ export default function HowMuchDoesItCostPage() {
         </p>
       </section>
 
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-[#102A43]">How much does an LLC cost over 5 years?</h2>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Over five years, total state fees run from ${cheapestFiveTotal.toLocaleString()} in {cheapestFive[0]?.state}{" "}
+          to ${priciestFiveTotal.toLocaleString()} in {priciestFive[0]?.state}. The formation fee alone misleads:
+          California charges only ${california?.formationFee} to form, but its ${california?.franchiseTax}-a-year
+          franchise tax makes it the priciest state over five years at ${fiveYear("california").toLocaleString()}.
+          Compare the full state table on{" "}
+          <Link href="/llc-cost-by-state" className="text-[#1769AA] hover:underline">
+            LLC cost by state
+          </Link>
+          , or check your own numbers with the{" "}
+          <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">
+            free calculator
+          </Link>
+          . See also the{" "}
+          <Link href="/cheapest-states-to-form-an-llc" className="text-[#1769AA] hover:underline">
+            cheapest states
+          </Link>{" "}
+          and{" "}
+          <Link href="/most-expensive-states-to-form-an-llc" className="text-[#1769AA] hover:underline">
+            most expensive states
+          </Link>{" "}
+          rankings.
+        </p>
+      </section>
+
       <div className="mt-8">
         <YearOneVsFiveYearCalculator />
       </div>
@@ -283,13 +323,17 @@ export default function HowMuchDoesItCostPage() {
         <h2 className="text-lg font-semibold text-[#102A43]">Quick answer (2026)</h2>
         <ul className="mt-4 space-y-2 text-sm text-slate-700">
           <li>
-            <strong>Formation fee range:</strong> $35 – $500 (median ~$100)
+            <strong>Formation fee range:</strong> ${cheapest[0]?.formationFee} – ${expensive[0]?.formationFee} (median ~$100)
           </li>
           <li>
-            <strong>Cheapest to form:</strong> Montana $35, Kentucky $40, Arkansas $45
+            <strong>Cheapest to form:</strong>{" "}
+            {cheapest
+              .slice(0, 3)
+              .map((s) => `${s.state} $${s.formationFee}`)
+              .join(", ")}
           </li>
           <li>
-            <strong>Most expensive to keep:</strong> California ($800 franchise tax every year)
+            <strong>Most expensive to keep:</strong> {california?.state} (${california?.franchiseTax} franchise tax every year)
           </li>
           <li>
             <strong>Often overlooked:</strong> Annual reports, publication (NY), registered agent, local licenses
@@ -474,6 +518,11 @@ export default function HowMuchDoesItCostPage() {
           <li>
             <Link href="/how-to-form-an-llc" className="text-[#1769AA] hover:underline">
               How to Form an LLC (step-by-step)
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-cost-by-state" className="text-[#1769AA] hover:underline">
+              LLC Cost by State (all 50 states + DC)
             </Link>
           </li>
           <li>
