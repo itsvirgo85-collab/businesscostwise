@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T04:28:04.671Z",
+  "generatedAt": "2026-12-04T08:29:04.559Z",
   "applied": [],
   "reverted": false,
   "review": [
@@ -32,6 +32,16 @@
       "confidence": "review",
       "evidence": "form available; please see our Conversions page for more information. $60 Domestication - changing state of formation only, not entity type. No form available; please see our Domestication",
       "sourceUrl": "https://business.ct.gov/knowledge-base/articles/domestic-limited-liability-companies-forms-and-fees"
+    },
+    {
+      "slug": "delaware",
+      "state": "Delaware",
+      "field": "annualFee",
+      "oldValue": null,
+      "newValue": 400,
+      "confidence": "review",
+      "evidence": "n annual tax of $400.00. There is no requirement to file an Annual Report. The annual taxes for the prior year are due on or before June 1st. Failure to pay the required annual taxes will resul",
+      "sourceUrl": "https://corp.delaware.gov/alt-entitytaxinstructions/"
     },
     {
       "slug": "florida",
