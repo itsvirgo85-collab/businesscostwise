@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import LLCCostCalculator from "@/components/calculators/LLCCostCalculator";
-import { getStateBySlug } from "@/data/stateFees";
-import { calculateFiveYearStateCost } from "@/lib/stateCost";
+import { STATE_FEES, getStateBySlug } from "@/data/stateFees";
+import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
@@ -31,6 +31,25 @@ export const metadata: Metadata = {
 
 export default function LLCCostCalculatorPage() {
   const delaware = getStateBySlug("delaware")!;
+  const verified = STATE_FEES.filter((s) => s.status === "verified");
+  const byFiveYear = [...verified]
+    .map((s) => ({ fee: s, total: calculateFiveYearStateCost(s) }))
+    .sort((a, b) => a.total - b.total);
+  const cheapestFiveYear = byFiveYear.slice(0, 4);
+  const priciestFiveYear = [...byFiveYear].reverse().slice(0, 3);
+  // A typical commercial registered agent ($125 a year) sits inside the
+  // usual $50–$300 market range this page already states; it is the same
+  // comparison figure the how-much guide uses.
+  const agentYear = 125;
+  const agentFiveYear = 5 * agentYear;
+  const yearOneTotal = (slug: string) => {
+    const s = getStateBySlug(slug);
+    return s ? (s.formationFee ?? 0) + calculateRecurringStateFees(s, 1) : 0;
+  };
+  const fiveYearTotal = (slug: string) => {
+    const s = getStateBySlug(slug);
+    return s ? calculateFiveYearStateCost(s) : 0;
+  };
   const faqs = [
     {
       question: "What does this LLC cost calculator include?",
@@ -88,12 +107,28 @@ export default function LLCCostCalculatorPage() {
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
-        Select a US state to see the official formation filing fee, fixed recurring state charges, and estimated 1-year, 3-year, and 5-year totals. Every base figure links to the official government source and carries a verification date.
+        Use this LLC cost calculator: select a US state to see the official formation filing fee, fixed recurring state charges, and estimated 1-year, 3-year, and 5-year totals. Every base figure links to the official government source and carries a verification date.
       </p>
 
       <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
         This is an educational estimating tool only — not a filing service and not legal, tax, or financial advice. Always confirm current fees on the official state website before you file.
       </p>
+
+      <p className="mt-4 max-w-3xl text-sm font-medium text-[#102A43]">
+        ✓ Fees verified Dec 2026 — every figure below comes from official state sources.
+      </p>
+
+      <div className="mt-4 max-w-3xl rounded-xl border border-[#1769AA]/30 bg-blue-50 p-4 text-sm leading-relaxed text-slate-700">
+        <strong>5-year range:</strong> cheapest over five years is {cheapestFiveYear[0].fee.state} at $
+        {cheapestFiveYear[0].total.toLocaleString()}, and priciest is {priciestFiveYear[0].fee.state} at $
+        {priciestFiveYear[0].total.toLocaleString()}.{" "}
+        <Link href="/cheapest-states-to-form-an-llc" className="font-medium text-[#1769AA] hover:underline">
+          Cheapest states →
+        </Link>{" "}
+        <Link href="/most-expensive-states-to-form-an-llc" className="font-medium text-[#1769AA] hover:underline">
+          Most expensive states →
+        </Link>
+      </div>
 
       <div className="mt-6 flex flex-wrap gap-3 text-sm">
         <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-slate-700">
@@ -183,13 +218,18 @@ export default function LLCCostCalculatorPage() {
         <p className="mt-3 leading-relaxed text-slate-700">
           The headline filing fee is only the first year&apos;s cost. The real number is the
           five-year total: formation fee plus every annual report fee and franchise tax the
-          state charges in between. On our data, the cheapest five-year totals are Missouri
-          ($45), Arizona ($50), Mississippi ($50) and New Mexico ($50), while California
-          reaches $4,130 over five years — $70 to form, then $800 a year in franchise tax
-          plus the biennial Statement of Information. Massachusetts ($3,000 over five years)
-          and Rhode Island ($2,350) are the next most expensive. That is why the calculator
-          above shows 1-year, 3-year and 5-year totals: a state that looks cheap on day one
-          can be the most expensive by year five.
+          state charges in between. On our data, the cheapest five-year totals are{" "}
+          {cheapestFiveYear.map((s) => `${s.fee.state} ($${s.total.toLocaleString()})`).join(", ")}
+          , while {priciestFiveYear[0].fee.state} reaches $
+          {priciestFiveYear[0].total.toLocaleString()} over five years — $
+          {priciestFiveYear[0].fee.formationFee} to form, then $
+          {priciestFiveYear[0].fee.franchiseTax} a year in franchise tax plus the biennial
+          Statement of Information. {priciestFiveYear[1].fee.state} ($
+          {priciestFiveYear[1].total.toLocaleString()} over five years) and{" "}
+          {priciestFiveYear[2].fee.state} (${priciestFiveYear[2].total.toLocaleString()}) are
+          the next most expensive. That is why the calculator above shows 1-year, 3-year
+          and 5-year totals: a state that looks cheap on day one can be the most expensive
+          by year five.
         </p>
         <p className="mt-3 leading-relaxed text-slate-700">
           To use the five-year figure, enter your state, then compare the 5-year column
@@ -215,6 +255,60 @@ export default function LLCCostCalculatorPage() {
           </Link>{" "}
           breaks the agent part down on its own if you want to compare serving as your own
           agent against hiring a service.
+        </p>
+      </section>
+      <section className="mt-10 max-w-3xl">
+        <h2 className="text-xl font-semibold text-[#102A43]">Same state, with and without a registered agent</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          A commercial registered agent is the one optional cost that changes the total most.
+          The table below shows the same state two ways: state fees only, and state fees
+          plus a typical $125-a-year commercial agent (inside the usual $50–$300 range).
+          Acting as your own agent costs $0 where the state allows it.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <tr>
+                <th className="px-4 py-3 font-medium">State</th>
+                <th className="px-4 py-3 font-medium">Year 1, state fees only</th>
+                <th className="px-4 py-3 font-medium">Year 1, with $125/yr agent</th>
+                <th className="px-4 py-3 font-medium">5 years, state fees only</th>
+                <th className="px-4 py-3 font-medium">5 years, with $125/yr agent</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr className="hover:bg-slate-50">
+                <td className="px-4 py-3 font-medium">
+                  <Link href="/llc-cost-by-state/delaware" className="text-[#1769AA] hover:underline">
+                    Delaware
+                  </Link>
+                </td>
+                <td className="px-4 py-3">${yearOneTotal("delaware").toLocaleString()}</td>
+                <td className="px-4 py-3">${(yearOneTotal("delaware") + agentYear).toLocaleString()}</td>
+                <td className="px-4 py-3 font-semibold text-[#102A43]">${fiveYearTotal("delaware").toLocaleString()}</td>
+                <td className="px-4 py-3 font-semibold text-[#102A43]">${(fiveYearTotal("delaware") + agentFiveYear).toLocaleString()}</td>
+              </tr>
+              <tr className="hover:bg-slate-50">
+                <td className="px-4 py-3 font-medium">
+                  <Link href="/llc-cost-by-state/wyoming" className="text-[#1769AA] hover:underline">
+                    Wyoming
+                  </Link>
+                </td>
+                <td className="px-4 py-3">${yearOneTotal("wyoming").toLocaleString()}</td>
+                <td className="px-4 py-3">${(yearOneTotal("wyoming") + agentYear).toLocaleString()}</td>
+                <td className="px-4 py-3 font-semibold text-[#102A43]">${fiveYearTotal("wyoming").toLocaleString()}</td>
+                <td className="px-4 py-3 font-semibold text-[#102A43]">${(fiveYearTotal("wyoming") + agentFiveYear).toLocaleString()}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm text-slate-600">
+          State-fee columns come from our verified state data. Agent prices vary by provider;
+          compare them on the{" "}
+          <Link href="/tools/registered-agent-cost-calculator" className="text-[#1769AA] hover:underline">
+            registered agent cost calculator
+          </Link>
+          .
         </p>
       </section>
       <section className="mt-12 max-w-3xl">

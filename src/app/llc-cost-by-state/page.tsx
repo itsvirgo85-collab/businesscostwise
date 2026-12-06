@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STATE_FEES, getStateBySlug } from "@/data/stateFees";
-import { calculateFiveYearStateCost } from "@/lib/stateCost";
+import { calculateFiveYearStateCost, getRenewalSummary } from "@/lib/stateCost";
+import StateCostTable from "./StateCostTable";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
@@ -26,6 +27,16 @@ export const metadata: Metadata = {
     images: ["/twitter-image"],
   },
 };
+
+function formatVerifiedDate(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return d.toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 export default function LLCCostByStatePage() {
   // All fee figures on this page are derived from the verified state records —
@@ -62,6 +73,36 @@ export default function LLCCostByStatePage() {
   const newMexicoFormationFee = newMexico.formationFee ?? 0;
   const newMexicoFiveYear = calculateFiveYearStateCost(newMexico);
   const massachusettsFiveYear = calculateFiveYearStateCost(massachusetts);
+  const alabama = getStateBySlug("alabama")!;
+  const colorado = getStateBySlug("colorado")!;
+  const alabamaFormationFee = alabama.formationFee ?? 0;
+  const coloradoAnnualFee = colorado.annualFee ?? 0;
+  const formationFeesSorted = withFormationFee
+    .map((s) => s.formationFee ?? 0)
+    .sort((a, b) => a - b);
+  const medianFormationFee =
+    formationFeesSorted.length % 2 === 1
+      ? formationFeesSorted[(formationFeesSorted.length - 1) / 2]
+      : (formationFeesSorted[formationFeesSorted.length / 2 - 1] +
+          formationFeesSorted[formationFeesSorted.length / 2]) /
+        2;
+  const verifiedDates = [...new Set(verified.map((s) => s.verifiedAt))].sort();
+  const earliestVerified = verifiedDates[0];
+  const latestVerified = verifiedDates[verifiedDates.length - 1];
+  const tableRows = verified.map((s) => ({
+    slug: s.slug,
+    state: s.state,
+    formationFee: s.formationFee,
+    annualFee: s.annualFee,
+    franchiseTax: s.franchiseTax,
+    annualFrequency: s.annualFrequency,
+    recurringFeeLabel: s.recurringFeeLabel ?? null,
+    sourceUrl: s.sourceUrl,
+    sourceName: s.sourceName,
+    verifiedAt: s.verifiedAt,
+    fiveYearTotal: calculateFiveYearStateCost(s),
+    yearlyRecurring: getRenewalSummary(s).yearlyAverage,
+  }));
 
   const faqs = [
     {
@@ -113,6 +154,40 @@ export default function LLCCostByStatePage() {
         ownership than the one-time fee.
       </p>
 
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Median formation fee
+          </p>
+          <p className="mt-1 text-2xl font-bold text-[#102A43]">${medianFormationFee}</p>
+          <p className="mt-1 text-sm text-slate-600">Across all 50 states + DC.</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Cheapest to form
+          </p>
+          <p className="mt-1 text-2xl font-bold text-[#102A43]">${minFormationFee}</p>
+          <p className="mt-1 text-sm text-slate-600">
+            in{" "}
+            <Link href={`/llc-cost-by-state/${minFormation.slug}`} className="font-medium text-[#1769AA] hover:underline">
+              {minFormation.state}
+            </Link>
+          </p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Most expensive to form
+          </p>
+          <p className="mt-1 text-2xl font-bold text-[#102A43]">${maxFormationFee}</p>
+          <p className="mt-1 text-sm text-slate-600">
+            in{" "}
+            <Link href={`/llc-cost-by-state/${maxFormation.slug}`} className="font-medium text-[#1769AA] hover:underline">
+              {maxFormation.state}
+            </Link>
+          </p>
+        </div>
+      </div>
+
       <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
         Compare verified formation and recurring charges across US states. Each row links to a state detail page and to the official government source used for verification. Always re-check current fees before filing.
       </p>
@@ -147,6 +222,17 @@ export default function LLCCostByStatePage() {
           className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-[#1769AA]"
         >
           Hidden costs
+        </Link>
+      </div>
+
+      <div className="mt-6 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
+        <strong className="text-[#102A43]">How we verify every figure:</strong> every fee on
+        this page comes from the official state source linked in its table row — not from
+        another guide — and was last checked between {formatVerifiedDate(earliestVerified)}{" "}
+        and {formatVerifiedDate(latestVerified)}. Where a guide disagrees with the official
+        source, we flag it in the corrections section below and use the official figure.{" "}
+        <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">
+          Read the full method →
         </Link>
       </div>
 
@@ -243,77 +329,68 @@ export default function LLCCostByStatePage() {
         </p>
       </section>
 
-      <div className="mt-8 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-        <table className="min-w-full text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-            <tr>
-              <th className="px-4 py-3 font-medium">State</th>
-              <th className="px-4 py-3 font-medium">Formation fee</th>
-              <th className="px-4 py-3 font-medium">Recurring</th>
-              <th className="px-4 py-3 font-medium">Frequency</th>
-              <th className="px-4 py-3 font-medium">Source</th>
-              <th className="px-4 py-3 font-medium">Verified</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {verified.map((s) => (
-              <tr key={s.slug} className="hover:bg-slate-50">
-                <td className="px-4 py-3 font-medium text-slate-900">
-                  <Link href={`/llc-cost-by-state/${s.slug}`} className="text-[#1769AA] hover:underline">
-                    {s.state}
-                  </Link>
-                </td>
-                <td className="px-4 py-3">
-                  {s.formationFee != null ? `$${s.formationFee}` : "—"}
-                </td>
-                <td className="px-4 py-3">
-                  <div>
-                    {s.annualFrequency !== "none" && !(s.annualFee === 0 && s.franchiseTax != null) && (
-                      <div>
-                        {s.annualFee != null ? `$${s.annualFee}` : "Variable / not included"}{" "}
-                        <span className="text-sm text-slate-500">
-                          ({s.recurringFeeLabel ??
-                            (s.annualFrequency === "biennial" ? "biennial filing" : "annual filing")})
-                        </span>
-                      </div>
-                    )}
-                    {s.franchiseTax != null && s.franchiseTax > 0 && (
-                      <div>
-                        ${s.franchiseTax}{" "}
-                        <span className="text-sm text-slate-500">(annual franchise / entity tax)</span>
-                      </div>
-                    )}
-                    {s.annualFrequency === "none" && !s.franchiseTax && "No fixed recurring filing fee"}
-                  </div>
-                </td>
-                <td className="px-4 py-3 capitalize">
-                  {s.annualFrequency === "none"
-                    ? s.franchiseTax
-                      ? "Annual tax"
-                      : "None listed"
-                    : s.annualFrequency}
-                </td>
-                <td className="px-4 py-3">
-                  <a
-                    href={s.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#1769AA] hover:underline"
-                  >
-                    {s.sourceName.length > 28 ? s.sourceName.slice(0, 28) + "…" : s.sourceName}
-                  </a>
-                </td>
-                <td className="px-4 py-3 text-slate-500">{s.verifiedAt}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <section className="mt-12 max-w-3xl">
+        <h2 className="text-2xl font-bold text-[#102A43]">Figures other guides get wrong</h2>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          A few figures on high-ranking guides do not match the official state sources. Each
+          one below was checked against the primary source — the Secretary of State or
+          Division of Corporations — and the correct figure comes from our verified data.
+        </p>
+        <div className="mt-6 space-y-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <p className="font-semibold text-[#102A43]">
+              Delaware annual tax — some guides say $300
+            </p>
+            <p className="mt-2 text-slate-600 leading-relaxed">
+              The correct figure is ${delaware.franchiseTax} a year for tax year 2026. Delaware
+              House Bill 400 raised the annual tax from $300 to ${delaware.franchiseTax}, first
+              payable 1 June 2027. Source: {delaware.sourceName}.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <p className="font-semibold text-[#102A43]">
+              Alabama formation fee — some guides say $208
+            </p>
+            <p className="mt-2 text-slate-600 leading-relaxed">
+              The correct figure is ${alabamaFormationFee} to form. Source:{" "}
+              {alabama.sourceName}.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <p className="font-semibold text-[#102A43]">
+              Colorado annual report — some guides say $10 a year
+            </p>
+            <p className="mt-2 text-slate-600 leading-relaxed">
+              The correct figure is ${coloradoAnnualFee} a year for the annual report. Source:{" "}
+              {colorado.sourceName}.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <p className="font-semibold text-[#102A43]">
+              Most expensive state to form — one guide names New York at $200
+            </p>
+            <p className="mt-2 text-slate-600 leading-relaxed">
+              The highest formation fee is {maxFormation.state} at ${maxFormationFee}. Over five
+              years, {priciestFiveYear.fee.state} costs the most at $
+              {priciestFiveYear.total.toLocaleString()} in total state fees.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-8">
+        <StateCostTable rows={tableRows} />
       </div>
 
       <section className="mt-12 max-w-3xl">
         <h2 className="text-2xl font-bold text-[#102A43]">How to use this table</h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          Start with the formation fee if you only need the one-time cost to create the LLC. Then look at the recurring column and frequency to understand ongoing obligations. For a clearer long-term picture, use the free calculator or the cheapest / most expensive rankings.
+          Use the sort control above the table to rank states by cheapest or most expensive
+          formation fee, or by lowest recurring fee, and type a state name in the filter box to
+          narrow the list. Start with the formation fee if you only need the one-time cost to
+          create the LLC. Then look at the recurring column and frequency to understand ongoing
+          obligations. For a clearer long-term picture, use the free calculator or the cheapest
+          / most expensive rankings.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
           Click any state name for a dedicated page with more detail, notes, and a direct link to the official source.

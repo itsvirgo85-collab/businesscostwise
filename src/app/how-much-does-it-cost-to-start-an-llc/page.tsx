@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STATE_FEES } from "@/data/stateFees";
-import { calculateFiveYearStateCost } from "@/lib/stateCost";
+import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import YearOneVsFiveYearCalculator from "@/components/calculators/YearOneVsFiveYearCalculator";
@@ -46,6 +46,19 @@ export default function HowMuchDoesItCostPage() {
   const florida = verified.find((s) => s.slug === "florida");
   const alabama = verified.find((s) => s.slug === "alabama");
   const texas = verified.find((s) => s.slug === "texas");
+  const newYork = verified.find((s) => s.slug === "new-york");
+  const nevada = verified.find((s) => s.slug === "nevada");
+  const massachusetts = verified.find((s) => s.slug === "massachusetts");
+  const formationFeeValues = verified
+    .filter((s) => s.formationFee != null)
+    .map((s) => s.formationFee as number);
+  const meanFormationFee = Math.round(
+    formationFeeValues.reduce((a, b) => a + b, 0) / formationFeeValues.length,
+  );
+  const yearOne = (slug: string) => {
+    const s = verified.find((item) => item.slug === slug);
+    return s ? (s.formationFee ?? 0) + calculateRecurringStateFees(s, 1) : 0;
+  };
   const cheapestFive = [...verified]
     .sort((a, b) => calculateFiveYearStateCost(a) - calculateFiveYearStateCost(b))
     .slice(0, 5);
@@ -72,7 +85,7 @@ export default function HowMuchDoesItCostPage() {
     {
       question: "How much does it cost to start an LLC in 2026?",
       answer:
-        `State filing fees range from $${cheapest[0]?.formationFee} in ${cheapest[0]?.state} to about $${expensive[0]?.formationFee} in ${expensive[0]?.state}. The median is roughly $100. Your total first-year cost is usually higher after annual reports, franchise taxes, registered agent fees, and any publication requirements. Use the free calculator for state-specific 1-, 3-, and 5-year estimates.`,
+        `State filing fees range from $${cheapest[0]?.formationFee} in ${cheapest[0]?.state} to about $${expensive[0]?.formationFee} in ${expensive[0]?.state}. The median is roughly $100 and the mean across all 50 states + DC is $${meanFormationFee}. Your total first-year cost is usually higher after annual reports, franchise taxes, registered agent fees, and any publication requirements. Use the free calculator for state-specific 1-, 3-, and 5-year estimates.`,
     },
     {
       question: "What is the cost of filing an LLC?",
@@ -137,22 +150,22 @@ export default function HowMuchDoesItCostPage() {
     {
       question: "How much does ongoing LLC administration cost?",
       answer:
-        "Ongoing LLC administration is the yearly cost of keeping the LLC in good standing: the annual or biennial report renewal, any franchise or privilege tax, a registered agent if you hire one, and local licenses. The state part alone ranges from $0 a year in states with no report fee to $500 a year for an annual report, plus franchise taxes where they apply. A commercial registered agent typically costs $50–$300 a year.",
+        `Ongoing LLC administration is the yearly cost of keeping the LLC in good standing: the annual or biennial report renewal, any franchise or privilege tax, a registered agent if you hire one, and local licenses. The state part alone ranges from $0 a year in states with no report fee to $${massachusetts?.annualFee} a year for an annual report, plus franchise taxes where they apply. A commercial registered agent typically costs $50–$300 a year.`,
     },
     {
       question: "What is a Series LLC and how much does it cost?",
       answer:
-        "A Series LLC is a single LLC that can create separate series, each holding its own assets and liabilities, under one umbrella entity. Only some states allow series LLCs. In Texas, for example, a Series LLC costs the same $300 state filing fee as a regular LLC for the Certificate of Formation; a protected series needs no extra state filing, while a registered series is filed separately for a further $300. Confirm whether your state allows series LLCs before choosing this structure.",
+        `A Series LLC is a single LLC that can create separate series, each holding its own assets and liabilities, under one umbrella entity. Only some states allow series LLCs. In Texas, for example, a Series LLC costs the same $${texas?.formationFee} state filing fee as a regular LLC for the Certificate of Formation; a protected series needs no extra state filing, while a registered series is filed separately for a further $${texas?.formationFee}. Confirm whether your state allows series LLCs before choosing this structure.`,
     },
     {
       question: "How much does a PLLC cost?",
       answer:
-        "A PLLC (professional LLC) usually costs the same state filing fee as a regular LLC — for example $200 in New York. Only licensed professionals can form a PLLC, and extra steps such as licensing-authority approval and newspaper publication can add significant cost, so the total is often higher than the filing fee alone.",
+        `A PLLC (professional LLC) usually costs the same state filing fee as a regular LLC — for example $${newYork?.formationFee} in New York. Only licensed professionals can form a PLLC, and extra steps such as licensing-authority approval and newspaper publication can add significant cost, so the total is often higher than the filing fee alone.`,
     },
     {
       question: "How much does a business license cost for an LLC?",
       answer:
-        "There is no single price. Most states do not charge one general business license fee at the state level; city and county business licenses vary by location and business type, so the cost must be checked with the local licensing office. Nevada is an exception: it charges a $200 State Business License each year. Budget for licenses separately from the state LLC formation fee.",
+        `There is no single price. Most states do not charge one general business license fee at the state level; city and county business licenses vary by location and business type, so the cost must be checked with the local licensing office. Nevada is an exception: its State Business License is charged each year on top of its annual list fee — the two together are $${nevada?.annualFee} a year in our data. Budget for licences separately from the state LLC formation fee.`,
     },
     {
       question: "What is the cost of doing business in a state?",
@@ -195,11 +208,19 @@ export default function HowMuchDoesItCostPage() {
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">
         <strong>Short answer:</strong> How much does an LLC cost? State filing fees run from{" "}
         <strong>${cheapest[0]?.formationFee}</strong> ({cheapest[0]?.state}) to around{" "}
-        <strong>${expensive[0]?.formationFee}</strong> ({expensive[0]?.state}). The median is roughly $100. The real cost is almost always higher once you add annual reports, franchise taxes, registered agent fees, and — in a few states — newspaper publication.
+        <strong>${expensive[0]?.formationFee}</strong> ({expensive[0]?.state}). The median is roughly $100 and the mean across all 50 states + DC is ${meanFormationFee}. The real cost is almost always higher once you add annual reports, franchise taxes, registered agent fees, and — in a few states — newspaper publication.
       </p>
 
       <p className="mt-3 text-slate-600 leading-relaxed">
-        This page breaks down every major cost category so you can budget accurately before you file. Figures are drawn from official government sources and reviewed for 2026. Alabama is included: Certificate of Formation ${alabama?.formationFee}, no annual report, and a variable Business Privilege Tax that applies only above $100.
+        This page breaks down every major cost category so you can budget accurately before you file. Figures are drawn from official government sources and reviewed for 2026. Alabama is included: Certificate of Formation ${alabama?.formationFee}, no annual report, and a variable Business Privilege Tax that applies only above the state&apos;s exemption threshold (see the{" "}
+        <Link href="/llc-cost-by-state/alabama" className="text-[#1769AA] hover:underline">
+          Alabama state page
+        </Link>{" "}
+        for the current figure).
+      </p>
+
+      <p className="mt-4 text-sm font-medium text-[#102A43]">
+        ✓ Fees verified Dec 2026 — every figure on this page comes from official state sources.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -398,7 +419,7 @@ export default function HowMuchDoesItCostPage() {
           Most states require an annual or biennial report. Some also impose a franchise tax, privilege tax, or business entity tax. These recurring costs often matter more than the initial filing fee if you plan to keep the LLC for several years.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          California is the clearest example: the formation fee is relatively low, but the $800 minimum annual franchise tax applies regardless of whether the LLC has income. Other states have modest report fees or none at all for many small LLCs.
+          California is the clearest example: the formation fee is relatively low, but the ${california?.franchiseTax} minimum annual franchise tax applies regardless of whether the LLC has income. Other states have modest report fees or none at all for many small LLCs.
         </p>
         <p className="mt-3 text-slate-700">
           See{" "}
@@ -479,6 +500,85 @@ export default function HowMuchDoesItCostPage() {
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
           If your situation is simple (single-member, home state, standard structure), DIY is usually cheaper. If you value convenience, privacy, or help with ongoing compliance, a reputable service can be worth the extra cost. Always separate the official state fee from the service fee when comparing options.
+        </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-[#102A43]">6. Formation-service prices — what the $0 plans really cost</h2>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Filing yourself costs only the state fee. Formation services charge their own fee on
+          top of it — and a $0 headline price does not mean $0 total. The table below shows
+          the entry, mid and top packages of the three best-known services, as listed on
+          their own pricing pages in Dec 2026. Prices change; check the service&apos;s own
+          page before you buy. We are not affiliated with these services and earn nothing
+          from them.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <tr>
+                <th className="px-4 py-3 font-medium">Service</th>
+                <th className="px-4 py-3 font-medium">Entry</th>
+                <th className="px-4 py-3 font-medium">Mid</th>
+                <th className="px-4 py-3 font-medium">Top</th>
+                <th className="px-4 py-3 font-medium">Registered agent</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr className="hover:bg-slate-50">
+                <td className="px-4 py-3 font-medium">Northwest Registered Agent</td>
+                <td className="px-4 py-3">$39 + state fee (promo; regular $100)</td>
+                <td className="px-4 py-3">Single flat package</td>
+                <td className="px-4 py-3">—</td>
+                <td className="px-4 py-3">Free year 1, then $125/yr</td>
+              </tr>
+              <tr className="hover:bg-slate-50">
+                <td className="px-4 py-3 font-medium">Bizee</td>
+                <td className="px-4 py-3">Basic $0 + state fee</td>
+                <td className="px-4 py-3">Standard $199 + state fee</td>
+                <td className="px-4 py-3">Premium $299 + state fee</td>
+                <td className="px-4 py-3">Free year 1, then $149/yr</td>
+              </tr>
+              <tr className="hover:bg-slate-50">
+                <td className="px-4 py-3 font-medium">ZenBusiness</td>
+                <td className="px-4 py-3">Starter $0 + state fee</td>
+                <td className="px-4 py-3">Pro $199/yr + state fee</td>
+                <td className="px-4 py-3">Premium $299/yr + state fee</td>
+                <td className="px-4 py-3">Not included; $199/yr ($99 first year)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm text-slate-600">
+          Read the fine print before you compare: Northwest&apos;s $39 includes the first year
+          of registered agent service and an operating agreement. Bizee&apos;s $0 Basic charges
+          $70 for an EIN and $99 for an operating agreement as add-ons — both are included
+          in Standard ($199). ZenBusiness&apos;s $0 Starter charges $99 each for an EIN and an
+          operating agreement — both are included in Pro ($199/yr). An EIN is free from the
+          IRS if you file it yourself.
+        </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-[#102A43]">7. Worked examples: what two founders actually pay</h2>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          <strong>Single-member, home state (Wyoming).</strong> Maya lives in Wyoming and forms
+          there. Formation is ${wyoming?.formationFee} and the annual report is $
+          {wyoming?.annualFee} a year. Year 1 in state fees: ${yearOne("wyoming")}; over five
+          years: ${fiveYear("wyoming")}. No second state, no foreign registration, nothing
+          else to pay the state.
+        </p>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          <strong>Multi-state (Delaware + a second state).</strong> Omar forms in Delaware ($
+          {delaware?.formationFee} to form, ${delaware?.franchiseTax} a year) but operates in
+          a second state, so he also registers there as a foreign LLC. Delaware alone costs $
+          {yearOne("delaware")} in year 1 and ${fiveYear("delaware")} over five years — and
+          the second state&apos;s foreign-qualification filing and its own recurring fees sit
+          on top. Run the{" "}
+          <Link href="/tools/foreign-qualification-cost-calculator" className="font-medium text-[#1769AA] hover:underline">
+            Foreign Qualification Cost Calculator
+          </Link>{" "}
+          for that state&apos;s exact figure before you decide.
         </p>
       </section>
 

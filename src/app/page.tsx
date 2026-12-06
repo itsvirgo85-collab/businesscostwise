@@ -5,23 +5,23 @@ import { calculateFiveYearStateCost } from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 
 export const metadata: Metadata = {
-  title: { absolute: "Free LLC Cost Calculator by State (2026) — All 50 States" },
+  title: { absolute: "Free LLC Cost Tools, Calculators & Guides by State (2026)" },
   description:
-    "Free LLC cost calculator for all 50 states + DC. Compare formation fees, annual reports, franchise taxes and 1, 3 & 5-year totals with official source links.",
+    "Free LLC cost tools and guides for all 50 states + DC. Calculators, state fees, annual reports and 1, 3 & 5-year totals with official source links.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Free LLC Cost Calculator by State (2026) — All 50 States",
+    title: "Free LLC Cost Tools, Calculators & Guides by State (2026)",
     description:
-      "Free LLC cost calculator for all 50 states + DC. Compare formation fees, annual reports, franchise taxes and 1, 3 & 5-year totals with official source links.",
+      "Free LLC cost tools and guides for all 50 states + DC. Calculators, state fees, annual reports and 1, 3 & 5-year totals with official source links.",
     type: "website",
     url: "/",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Free LLC Cost Calculator by State (2026) — All 50 States" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Free LLC Cost Tools, Calculators & Guides by State (2026)" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free LLC Cost Calculator by State (2026) — All 50 States",
+    title: "Free LLC Cost Tools, Calculators & Guides by State (2026)",
     description:
-      "Free LLC cost calculator for all 50 states + DC. Compare formation fees, annual reports, franchise taxes and 1, 3 & 5-year totals with official source links.",
+      "Free LLC cost tools and guides for all 50 states + DC. Calculators, state fees, annual reports and 1, 3 & 5-year totals with official source links.",
     images: ["/twitter-image"],
   },
 };
@@ -217,7 +217,7 @@ export default function HomePage() {
       <section className="bg-gradient-to-b from-[#102A43] to-[#1769AA] text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            Free LLC Cost Calculator by State
+            Free LLC Cost Tools, Calculators & Guides by State
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-blue-100">
             Stop hunting through scattered government pages and outdated comparison posts.

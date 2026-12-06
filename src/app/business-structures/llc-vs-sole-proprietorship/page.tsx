@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import LlcVsSoleDecisionTool from "@/components/calculators/LlcVsSoleDecisionTool";
+import { STATE_FEES } from "@/data/stateFees";
+import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
 
 export const metadata: Metadata = {
   title: { absolute: "LLC vs Sole Proprietorship (2026)" },
@@ -26,6 +29,22 @@ export const metadata: Metadata = {
 };
 
 export default function LLCvsSolePropPage() {
+  // State-level cost figures, all derived from the verified fee data —
+  // no state fee is hardcoded anywhere on this page.
+  const verified = STATE_FEES.filter((s) => s.status === "verified" && s.formationFee != null);
+  const byFormation = [...verified].sort((a, b) => (a.formationFee ?? 999) - (b.formationFee ?? 999));
+  const minFormation = byFormation[0]?.formationFee ?? 0;
+  const maxFormation = byFormation[byFormation.length - 1]?.formationFee ?? 0;
+  const cheapestFive = byFormation.slice(0, 5);
+  const priciestFive = [...verified]
+    .sort((a, b) => calculateFiveYearStateCost(b) - calculateFiveYearStateCost(a))
+    .slice(0, 5);
+  // Cheapest five to form + priciest five over five years, deduplicated.
+  const tableStates = Array.from(
+    new Map([...cheapestFive, ...priciestFive].map((s) => [s.slug, s])).values(),
+  );
+  const california = verified.find((s) => s.slug === "california");
+
   const faqs = [
     {
       question: "Is an LLC better than a sole proprietorship?",
@@ -95,6 +114,10 @@ export default function LLCvsSolePropPage() {
 
       <p className="mt-3 text-slate-600 leading-relaxed">
         Educational information only — not legal or tax advice. State rules and individual circumstances vary.
+      </p>
+
+      <p className="mt-3 text-sm text-slate-500">
+        Reviewed Dec 2026 · State fee figures on this page are drawn from the site&apos;s verified state fee data.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -187,15 +210,36 @@ export default function LLCvsSolePropPage() {
           </Link>
           .
         </p>
+
+        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
+          <h3 className="font-semibold text-[#102A43]">Worked example: what a $12,000 claim can reach</h3>
+          <p className="mt-2 text-sm text-slate-700 leading-relaxed">
+            Suppose a freelance designer signs a $12,000 client contract, misses the deadline, and
+            the client claims $12,000 for the delay. As a sole proprietor, the claim is against the
+            owner personally — the $12,000, plus any costs of dealing with the claim, can be
+            pursued from personal savings. As a properly maintained LLC, the same claim is
+            generally against the LLC&apos;s own funds, not the owner&apos;s personal savings.
+          </p>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            This is an illustration with made-up numbers, not a prediction: real outcomes depend on
+            the facts, the contract, and state rules. It shows why the liability difference is a
+            cost question, not just a legal one.
+          </p>
+        </div>
       </section>
 
       <section className="mt-12">
         <h2 className="text-2xl font-bold text-[#102A43]">Formation cost and ongoing cost</h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          A sole proprietorship usually has no state formation filing fee. An LLC always requires a state filing fee (typically $35–$500 depending on the state) and often annual or biennial reports plus possible franchise taxes.
+          A sole proprietorship usually has no state formation filing fee. An LLC always requires a
+          state filing fee (from ${minFormation} to ${maxFormation} depending on the state) and
+          often annual or biennial reports plus possible franchise taxes.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          Over several years the recurring costs of an LLC can exceed the initial filing fee, especially in states like California. Use the free calculator to see realistic multi-year totals for your state.
+          Over several years the recurring costs of an LLC can exceed the initial filing fee,
+          especially in states like California, where the minimum annual franchise tax is
+          ${california?.franchiseTax} a year. Use the free calculator to see realistic multi-year
+          totals for your state.
         </p>
         <p className="mt-4">
           <Link href="/how-much-does-it-cost-to-start-an-llc" className="font-medium text-[#1769AA] hover:underline">
@@ -204,6 +248,53 @@ export default function LLCvsSolePropPage() {
           {" · "}
           <Link href="/llc-cost-calculator" className="font-medium text-[#1769AA] hover:underline">
             Cost calculator →
+          </Link>
+        </p>
+
+        <h3 className="mt-8 text-lg font-semibold text-[#102A43]">
+          What it costs by state: LLC vs $0 sole proprietorship
+        </h3>
+        <p className="mt-2 text-slate-700 leading-relaxed">
+          An LLC&apos;s cost depends entirely on the state. The table below shows the five cheapest
+          states to form in and the five most expensive states over five years — all figures from
+          the site&apos;s verified state fee data. A sole proprietorship has a $0 state formation
+          fee and $0 yearly state fees in every state.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table className="min-w-full text-left text-sm">
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <tr>
+                <th className="px-4 py-3 font-medium">State</th>
+                <th className="px-4 py-3 font-medium">Formation fee</th>
+                <th className="px-4 py-3 font-medium">Avg. yearly recurring</th>
+                <th className="px-4 py-3 font-medium">5-year total</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 bg-white">
+              {tableStates.map((s) => (
+                <tr key={s.slug}>
+                  <td className="px-4 py-3 font-medium text-[#102A43]">
+                    <Link href={`/llc-cost-by-state/${s.slug}`} className="text-[#1769AA] hover:underline">
+                      {s.state}
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3">${s.formationFee}</td>
+                  <td className="px-4 py-3">${Math.round(calculateRecurringStateFees(s, 5) / 5)}</td>
+                  <td className="px-4 py-3">${calculateFiveYearStateCost(s).toLocaleString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+          Yearly recurring is the average over five years (annual reports plus franchise taxes
+          where they apply). See the full 50-state table on{" "}
+          <Link href="/llc-cost-by-state" className="font-medium text-[#1769AA] hover:underline">
+            LLC cost by state
+          </Link>
+          .{" "}
+          <Link href="/llc-cost-calculator" className="font-medium text-[#1769AA] hover:underline">
+            What it costs you in your state →
           </Link>
         </p>
       </section>
@@ -230,6 +321,17 @@ export default function LLCvsSolePropPage() {
         <p className="mt-4 text-slate-700 leading-relaxed">
           Many owners start as sole proprietors and convert to an LLC later when the risk or revenue justifies the cost and paperwork.
         </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-[#102A43]">Which one fits you? Answer 4 questions</h2>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Four short questions, based on the comparison above. Your answers point to the structure
+          that fits your situation — liability, cost, paperwork, and growth.
+        </p>
+        <div className="mt-6">
+          <LlcVsSoleDecisionTool minFormation={minFormation} maxFormation={maxFormation} />
+        </div>
       </section>
 
       <section className="mt-12">

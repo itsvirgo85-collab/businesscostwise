@@ -5,6 +5,7 @@ import { calculateFiveYearStateCost } from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import HowToJsonLd from "@/components/seo/HowToJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import FormationChecklist from "@/components/calculators/FormationChecklist";
 
 export const metadata: Metadata = {
   title: { absolute: "How to Form an LLC: Step-by-Step (2026)" },
@@ -72,7 +73,7 @@ export default function HowToFormLLCPage() {
     {
       question: "How long does it take to form an LLC?",
       answer:
-        "Online filings in many states are approved within a few business days, and some states offer same-day or next-day processing. Paper filings can take several weeks. Exact times vary by state, and expedited service is available in some states for an extra fee.",
+        "Online filings in many states are approved within a few business days, and some states offer same-day or next-day processing. Paper filings can take several weeks. Exact times vary by state, and expedited service is available in some states for an extra fee. The processing-time table above lists online vs mail times for six popular states.",
     },
     {
       question: "Do I need an operating agreement for my LLC?",
@@ -210,26 +211,34 @@ export default function HowToFormLLCPage() {
         How to Form an LLC in 2026: Step-by-Step Guide
       </h1>
 
+      <p className="mt-3 text-sm text-slate-500">Last reviewed December 2026</p>
+
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">
         <strong>Short answer:</strong> How to form an LLC is a state-level process. The exact forms, fees, and processing times differ by state, but the core sequence is the same across the United States: choose a name, appoint a registered agent, file formation documents, create an operating agreement, get a free EIN if needed, and open a business bank account.
       </p>
 
       <p className="mt-3 text-slate-600 leading-relaxed">
-        This guide walks you through each step: what to expect, what it typically costs, and where official filings happen. This page is educational only — not legal, tax, or financial advice. Confirm current requirements on your state’s official website before filing.
+        If you are figuring out how to start an LLC, this guide walks you through each step: what to expect, what it typically costs, and where official filings happen. This page is educational only — not legal, tax, or financial advice. Confirm current requirements on your state’s official website before filing.
       </p>
 
-      {/* Cost callout */}
+      {/* Cost first — the total before step 1 */}
       <div className="mt-8 rounded-xl border border-[#1769AA]/30 bg-blue-50 p-5">
-        <p className="text-sm text-slate-800">
-          <strong>Quick cost range:</strong> State filing fees run from{" "}
+        <p className="font-semibold text-[#102A43]">Cost first: know the total before you file</p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-800">
+          State filing fees run from{" "}
           <strong>
             ${minFormationFee} ({minFormation.state}) to ${maxFormationFee} ({maxFormation.state})
           </strong>
-          . Annual reports, franchise taxes, and registered agent fees can add more.{" "}
+          . Over five years, total state fees run from{" "}
+          <strong>
+            ${cheapestFiveYear.total} ({cheapestFiveYear.fee.state}) to $
+            {priciestFiveYear.total.toLocaleString()} ({priciestFiveYear.fee.state})
+          </strong>{" "}
+          once annual reports and franchise taxes are included.{" "}
           <Link href="/llc-cost-calculator" className="font-medium text-[#1769AA] hover:underline">
             Use the free LLC cost calculator
           </Link>{" "}
-          for your state’s formation fee, recurring costs, and 1/3/5-year totals.
+          for your state’s exact formation fee, recurring costs, and 1/3/5-year totals.
         </p>
       </div>
 
@@ -262,9 +271,17 @@ export default function HowToFormLLCPage() {
           Follow these steps in order. Most of the process can be completed online in many states.
         </p>
 
+        <div className="mt-8">
+          <FormationChecklist steps={steps} />
+        </div>
+
         <div className="mt-8 space-y-6">
           {steps.map((s, i) => (
-            <div key={i} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div
+              key={i}
+              id={`step-${i + 1}`}
+              className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
               <div className="flex gap-4">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#102A43] text-sm font-bold text-white">
                   {i + 1}
@@ -374,6 +391,94 @@ export default function HowToFormLLCPage() {
         </p>
         <p className="mt-3 text-slate-600 leading-relaxed">
           After the state approves your formation, you can usually apply for an EIN the same day and open a business bank account shortly afterward (bank requirements vary).
+        </p>
+
+        <h3 className="mt-8 text-xl font-semibold text-[#102A43]">
+          Processing time by state: online vs mail
+        </h3>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <caption className="sr-only">
+              LLC processing time by state, online vs mail, with expedited options
+            </caption>
+            <thead>
+              <tr className="border-b border-slate-200 text-left text-slate-700">
+                <th className="px-3 py-2 font-semibold">State</th>
+                <th className="px-3 py-2 font-semibold">Online</th>
+                <th className="px-3 py-2 font-semibold">By mail</th>
+                <th className="px-3 py-2 font-semibold">Expedited</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-600">
+              <tr className="border-b border-slate-100">
+                <td className="px-3 py-2">
+                  <Link href="/llc-cost-by-state/delaware" className="font-medium text-[#1769AA] hover:underline">
+                    Delaware
+                  </Link>
+                </td>
+                <td className="px-3 py-2">10 business days</td>
+                <td className="px-3 py-2">10 business days + mail time</td>
+                <td className="px-3 py-2">24 hours ($50) to 1 hour ($1,000)</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="px-3 py-2">
+                  <Link href="/llc-cost-by-state/wyoming" className="font-medium text-[#1769AA] hover:underline">
+                    Wyoming
+                  </Link>
+                </td>
+                <td className="px-3 py-2">Active immediately</td>
+                <td className="px-3 py-2">Up to 15 business days</td>
+                <td className="px-3 py-2">Not available for new formations</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="px-3 py-2">
+                  <Link href="/llc-cost-by-state/texas" className="font-medium text-[#1769AA] hover:underline">
+                    Texas
+                  </Link>
+                </td>
+                <td className="px-3 py-2">A few business days (no fixed time published)</td>
+                <td className="px-3 py-2">Around 30 business days</td>
+                <td className="px-3 py-2">2–3 business days (+$50)</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="px-3 py-2">
+                  <Link href="/llc-cost-by-state/florida" className="font-medium text-[#1769AA] hover:underline">
+                    Florida
+                  </Link>
+                </td>
+                <td className="px-3 py-2">1–5 business days</td>
+                <td className="px-3 py-2">2–3 weeks</td>
+                <td className="px-3 py-2">None</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="px-3 py-2">
+                  <Link href="/llc-cost-by-state/california" className="font-medium text-[#1769AA] hover:underline">
+                    California
+                  </Link>
+                </td>
+                <td className="px-3 py-2">5 days or less (check current processing dates)</td>
+                <td className="px-3 py-2">10+ days</td>
+                <td className="px-3 py-2">24 hours ($350) / same day ($750)</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2">
+                  <Link href="/llc-cost-by-state/new-york" className="font-medium text-[#1769AA] hover:underline">
+                    New York
+                  </Link>
+                </td>
+                <td className="px-3 py-2">~7 business days</td>
+                <td className="px-3 py-2">~7 business days + transit</td>
+                <td className="px-3 py-2">24 hours ($25) to 2 hours ($150)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm text-slate-500">
+          Times are the states’ published estimates where the state publishes one — Texas
+          publishes no fixed routine time, so its row uses recent observed filings. All times
+          move with filing volume; Florida and California publish live processing dates, so
+          check the official page on the day you file. Expedited fees are extra, on top of
+          the filing fee.
         </p>
         <p className="mt-4">
           <Link href="/how-long-does-it-take-to-start-an-llc" className="font-medium text-[#1769AA] hover:underline">
