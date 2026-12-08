@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T08:28:46.793Z",
+  "checkedAt": "2026-12-08T03:22:14.570Z",
   "sources": {
     "alabama": {
       "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/form-files/FeeSchedule.pdf",
@@ -10,7 +10,7 @@
     "alaska": {
       "sourceUrl": "https://www.commerce.alaska.gov/web/cbpl/Corporations/CorporationFormsFees",
       "status": 403,
-      "fingerprint": "d4cc26f906720809d60e64f8e363c41741904c2514348e00a1b5c1b006d006d0",
+      "fingerprint": "7745a71c45a39d1bfc1cf93e15a57a2896dc32ab7294ed1c52581089025ebc2f",
       "finalUrl": "https://www.commerce.alaska.gov/web/cbpl/Corporations/CorporationFormsFees"
     },
     "arizona": {
@@ -22,25 +22,25 @@
     "arkansas": {
       "sourceUrl": "https://sos.arkansas.gov/business-commercial-services-bcs/forms-fees/llc",
       "status": 200,
-      "fingerprint": "5bb3e649e64cb0edd1db1a5bb28fda3d5e4940b14be51894924510295757a29c",
+      "fingerprint": "6793977096ac5eb176f92b5b618ad2ee4b3bcf8cab95946346ac02ff415cb734",
       "finalUrl": "https://sos.arkansas.gov/business-commercial-services-bcs/forms-fees/llc"
     },
     "california": {
       "sourceUrl": "https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic",
       "status": 200,
-      "fingerprint": "efc5660c5595a27d469ed5167694764b2ef145bdefffd411db6a8ca108e35a9e",
+      "fingerprint": "da4bb91baa0dfeab3273427ca5d988c221c0d8489b1d0e426ebc619ee2e2e784",
       "finalUrl": "https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic"
     },
     "colorado": {
       "sourceUrl": "https://www.coloradosos.gov/pubs/info_center/fees/business.html",
       "status": 200,
-      "fingerprint": "0e04c81160f27c97d521324df0947fbaa8c4d133d8f1f34adca1f9a55b79d01a",
+      "fingerprint": "71c3d8c79026c16d8b5d2d6b120ec5206ae9d40300475d3e8565fb45cba538ab",
       "finalUrl": "https://www.coloradosos.gov/pubs/info_center/fees/business.html"
     },
     "connecticut": {
       "sourceUrl": "https://business.ct.gov/knowledge-base/articles/domestic-limited-liability-companies-forms-and-fees",
       "status": 200,
-      "fingerprint": "f8a8704c8529fdf63420197e91c4e7e4c1577f71958d01c322a7ffde991b87b7",
+      "fingerprint": "49da29ef5799fec0ba9f84c65789ddc71ea0cf6bd832eac6afcf3335807359fc",
       "finalUrl": "https://business.ct.gov/knowledge-base/articles/domestic-limited-liability-companies-forms-and-fees"
     },
     "delaware": {
@@ -52,31 +52,31 @@
     "florida": {
       "sourceUrl": "https://dos.fl.gov/sunbiz/start-business/efile/fl-llc",
       "status": 200,
-      "fingerprint": "3724d72d2373a237cf56058273a6e446ea058b28ab861e7b77e919128c6c664c",
+      "fingerprint": "ecefb6ec3434836eb40414ccdf79b22a210514d7fd842282e19728af68d74d07",
       "finalUrl": "https://dos.fl.gov/sunbiz/start-business/efile/fl-llc"
     },
     "georgia": {
       "sourceUrl": "https://sos.ga.gov/sites/default/files/2025-07/corp-filing_procedure-limited_liability_company.pdf",
       "status": 403,
-      "fingerprint": "d837f5372a4611137a56781b95e071f27e499fa6d564129e8ed5377f6697a260",
+      "fingerprint": "bb818023beb01f8b4018d4364a60bcb085a1c797a5dacdfa96a04d057ffe9d63",
       "finalUrl": "https://sos.ga.gov/sites/default/files/2025-07/corp-filing_procedure-limited_liability_company.pdf"
     },
     "hawaii": {
       "sourceUrl": "https://cca.hawaii.gov/breg/registration/dllc/",
       "status": 200,
-      "fingerprint": "6178696e165b4db3cb5e21e179a182433084c0ddbe1f33e1fa69caddbacb6b07",
+      "fingerprint": "4c77934c79eff2c73762c1e22ea405c95446a0202ed10af4e065cf9904ef89b5",
       "finalUrl": "https://cca.hawaii.gov/breg/registration/dllc/"
     },
     "idaho": {
       "sourceUrl": "https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH21/SECT30-21-214/",
       "status": 200,
-      "fingerprint": "5fa144b1540a71ba10e541385db9b980bf5f2485537b635d8a3419d160d894c8",
+      "fingerprint": "59837b3e2591cc63ee8c0d4a5a4ec39fafabddc17c277002965f838fc45a0ce2",
       "finalUrl": "https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH21/SECT30-21-214/"
     },
     "illinois": {
       "sourceUrl": "https://www.ilsos.gov/publications/business-services/llc.html",
       "status": 403,
-      "fingerprint": "8149fb5792810e5e5d713a0c0ec3478bcab80cfef8754b3bc6134e166d0fd670",
+      "fingerprint": "5e0d2c03629be566de1d2f0fa6f7e7b5435eb328fb4a5b2e593e43770f6809cf",
       "finalUrl": "https://www.ilsos.gov/publications/business-services/llc.html"
     },
     "indiana": {
@@ -88,7 +88,7 @@
     "iowa": {
       "sourceUrl": "https://sos.iowa.gov/businesses/business-entity-forms-and-fees",
       "status": 403,
-      "fingerprint": "8ab62973b017f5ea97b61249ea25f55774b12cc2b97ea48312d5e64a55c48646",
+      "fingerprint": "f014058bba7776175862dfc4115a404cdcdbcafb6518eba51cebfc32f7d40855",
       "finalUrl": "https://sos.iowa.gov/businesses/business-entity-forms-and-fees"
     },
     "kansas": {
@@ -112,7 +112,7 @@
     "maine": {
       "sourceUrl": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/mllc6.pdf",
       "status": 403,
-      "fingerprint": "7eb44655672875750ab0c448f6c37e30270251c6854a8778d1be332e1a3051d7",
+      "fingerprint": "3c64d880bd6055f078d9cd141d72cc3947d064324bc41e5cee8fbe54982ef3f3",
       "finalUrl": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/mllc6.pdf"
     },
     "maryland": {
@@ -124,19 +124,19 @@
     "massachusetts": {
       "sourceUrl": "https://www.sec.state.ma.us/divisions/corporations/pdf-html/950_cmr_112_limited_liability_companies.htm",
       "status": 200,
-      "fingerprint": "8ebc0499781e087c457e70b9c5aeb0ec2bd92e3dfadbefd60a0c29081e9dd902",
+      "fingerprint": "41527cb8dff63f9101fa403a727c1998dd83c95c47cd9b3bfd5d8be262e2772b",
       "finalUrl": "https://www.sec.state.ma.us/divisions/corporations/pdf-html/950_cmr_112_limited_liability_companies.htm"
     },
     "michigan": {
       "sourceUrl": "https://www.michigan.gov/-/media/Project/Websites/lara/cscl/Folder1/BCS_CD_265.pdf",
       "status": 403,
-      "fingerprint": "517ffc821d182f88b5923793c55a12ba0fd4884b9b55a94abd4c2266c82c139d",
+      "fingerprint": "c964504e76ed98fec529d6a34857cc52859fea0d7b88f2c940cdc26b29253aa6",
       "finalUrl": "https://www.michigan.gov/-/media/Project/Websites/lara/cscl/Folder1/BCS_CD_265.pdf"
     },
     "minnesota": {
       "sourceUrl": "https://www.sos.mn.gov/business-liens/business-filing-and-certification-fee-schedule/",
       "status": 200,
-      "fingerprint": "ab2a0fe0b460fdaa77d39bfd08b07b3f1c39dc7a256010c91d27f075fcbad56f",
+      "fingerprint": "e1e336392ef66a7eefb5bc0f873b38dfd29ac2787646380a755553ddf2080799",
       "finalUrl": "https://www.sos.mn.gov/business-liens/business-filing-and-certification-fee-schedule/"
     },
     "mississippi": {
@@ -148,13 +148,13 @@
     "missouri": {
       "sourceUrl": "https://revisor.mo.gov/main/OneSection.aspx?section=347.179&bid=49444",
       "status": 200,
-      "fingerprint": "d07d35f4b740f683fff1f64606e9e0acc610c6fcf2eb99069eb1b7d0de31ec26",
+      "fingerprint": "d5efcb5cce235b36819ef5a5291d2dd5cb66f5b3cfd396b168242c572af8aa3d",
       "finalUrl": "https://revisor.mo.gov/main/OneSection.aspx?section=347.179&bid=49444"
     },
     "montana": {
       "sourceUrl": "https://sosmt.gov/business/fees/",
       "status": 403,
-      "fingerprint": "cbe67b72e736b89e1fb1595c23655c70b6b0ae306db0afd2996900279694b0b7",
+      "fingerprint": "160e7001a1845a850cfeb132086882f5f0d78cf0f542bd494f3382dd033a88cd",
       "finalUrl": "https://sosmt.gov/business/fees/"
     },
     "nebraska": {
@@ -166,19 +166,19 @@
     "nevada": {
       "sourceUrl": "https://www.nvsos.gov/businesses/commercial-recordings/forms-fees/all-business-forms",
       "status": 403,
-      "fingerprint": "818e6da7df0d5e991649680e67bf313bb9c6f097b23e38e94008959f1d21e204",
+      "fingerprint": "a6223a83c5b767ba8325c0c08dc4534b842785ed062a9c57939b46dab00b3b29",
       "finalUrl": "https://www.nvsos.gov/businesses/commercial-recordings/forms-fees/all-business-forms"
     },
     "new-hampshire": {
       "sourceUrl": "https://www.sos.nh.gov/corporations-0/forms-and-fees/limited-liability-companies",
-      "status": 403,
-      "fingerprint": "9b8a68b8274c6f74455f446cc34337bc317af8a0c79f9c1ea6ecfc4d5fc8a16c",
+      "status": 200,
+      "fingerprint": "64c3556fccbac260b4c6fa7c5d6cf4acb6249801434fc4ad5c094248e744bd4c",
       "finalUrl": "https://www.sos.nh.gov/corporations-0/forms-and-fees/limited-liability-companies"
     },
     "new-jersey": {
       "sourceUrl": "https://www.nj.gov/treasury/revenue/fees.shtml",
       "status": 200,
-      "fingerprint": "f0cee65d3511206db5a7b2ffbaca03db468d7ffbbe3fdcde90c4c3c9119cc18b",
+      "fingerprint": "201914a5d2415ae7550bbc3a68ba5e9a0a74dcb29fb3cd23803e0a2d6251a0a2",
       "finalUrl": "https://www.nj.gov/treasury/revenue/fees.shtml"
     },
     "new-mexico": {
@@ -190,7 +190,7 @@
     "new-york": {
       "sourceUrl": "https://dos.ny.gov/forming-limited-liability-company-new-york",
       "status": 200,
-      "fingerprint": "1f191c24a794e179739c3d3f998e2b6d149e28bed990368de461d8bca0bd5c7e",
+      "fingerprint": "c788c615ada2b554005c0ed2bb2522221ed394661277352ecf4d80d249bdf0a6",
       "finalUrl": "https://dos.ny.gov/forming-limited-liability-company-new-york"
     },
     "north-carolina": {
@@ -202,7 +202,7 @@
     "north-dakota": {
       "sourceUrl": "https://www.sos.nd.gov/business/business-services/business-structures/limited-liability-company-llc",
       "status": 200,
-      "fingerprint": "1698449e6976f62b59b4210b83055e712570b59c6cbe2983305cc174cafbfa30",
+      "fingerprint": "fa43d2c4bb566946b952e689d0eff349f421e56fc1a3a635dafc07fadfe308c2",
       "finalUrl": "https://www.sos.nd.gov/business/business-services/business-structures/limited-liability-company-llc"
     },
     "ohio": {
@@ -214,19 +214,19 @@
     "oklahoma": {
       "sourceUrl": "https://www.sos.ok.gov/business/fees.aspx",
       "status": 200,
-      "fingerprint": "dc134e78305b381ea7cc4473524ef1d7ea35346aa0613ed508f01dcc1b10b43c",
+      "fingerprint": "63421a115f72b76aad2cf4233f25cbf204127ba9e38b915d2f81ba86cae41310",
       "finalUrl": "https://oklahoma.gov/sos.html"
     },
     "oregon": {
       "sourceUrl": "https://sos.oregon.gov/business/register/pages/domestic-limited-liability-companies-forms.aspx",
       "status": 200,
-      "fingerprint": "b5066597d9c2b94437309abf52a8bbccbba57397040c2c45e53fe5d2f3c43178",
+      "fingerprint": "8c06e66b5c23cc72af18bc37de42c22a67d362687b00d4a60a96c96f97eb35fc",
       "finalUrl": "https://sos.oregon.gov/business/register/pages/domestic-limited-liability-companies-forms.aspx"
     },
     "pennsylvania": {
       "sourceUrl": "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports",
       "status": 200,
-      "fingerprint": "04a5fd667e025416685f50022115c10df0ddb0f2e2c3744020780300414d5261",
+      "fingerprint": "5ccb4fae7d63e83a7df0826b3dcac960b723ec1f7378d7845c13868579e0b26a",
       "finalUrl": "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports"
     },
     "rhode-island": {
@@ -238,19 +238,19 @@
     "south-carolina": {
       "sourceUrl": "https://businessfilings.sc.gov/BusinessFiling/Entity/DownloadForm?formName=F0006&entityType=2&filingType=Articles%20of%20Organization",
       "status": 200,
-      "fingerprint": "c62f84e7d17cdb55e7a87bbe7f7c592e35f66b23673d0ae8564fdabf6b73e12f",
+      "fingerprint": "ee43ee7d91ead35a89021416266e4cbfbd524281eb2e36bcf811da082823b2bd",
       "finalUrl": "https://businessfilings.sc.gov/BusinessFiling/Entity/DownloadForm?formName=F0006&entityType=2&filingType=Articles%20of%20Organization"
     },
     "south-dakota": {
       "sourceUrl": "https://sdsos.gov/general-information/filing-fees.aspx",
       "status": 200,
-      "fingerprint": "6a5beed83796fd5f178ab8413bb50c1e69a392d980b4d8992b5eb9fa7b029bc3",
+      "fingerprint": "57062095d3e06add38a3d6dd8f15124e2f5e99e0e504789b092bcc6678080d49",
       "finalUrl": "https://sdsos.gov/general-information/filing-fees.aspx"
     },
     "tennessee": {
       "sourceUrl": "https://sos.tn.gov/businesses/forms-and-fees",
       "status": 403,
-      "fingerprint": "ecdbf789f6997460f0fe2be5c2763d2f4898588c1bc093cdd9c05fc046cf817d",
+      "fingerprint": "89bcd462763e6be7c9c9b019f8d2ac84c6b4d55fb4e6518c6091e15125f79404",
       "finalUrl": "https://sos.tn.gov/businesses/forms-and-fees"
     },
     "texas": {
@@ -268,7 +268,7 @@
     "vermont": {
       "sourceUrl": "https://sos.vermont.gov/business-services/fees-statutes",
       "status": 200,
-      "fingerprint": "b7a2eca74e552408515a3ab4c54bef432a3b13f179a443bf08b88c512d6ab6d1",
+      "fingerprint": "9266d005b687034a42f007f6245fa64667950d2fb654962b38c1958b2f3edfc4",
       "finalUrl": "https://sos.vermont.gov/business-services/fees-statutes"
     },
     "virginia": {
@@ -280,25 +280,25 @@
     "washington": {
       "sourceUrl": "https://www.sos.wa.gov/corporations-charities/business-entities/limited-liability-company-llc-professional-llc-pllc-filing-resource-page",
       "status": 200,
-      "fingerprint": "cb51b18146e5f28571567873d90e0d48deba477b2e4885952e69fcfd339a45ce",
+      "fingerprint": "a7b130b746190f401d6f6252208270fd53f347c736ca011e8a3cd22c2aca033e",
       "finalUrl": "https://www.sos.wa.gov/corporations-charities/business-entities/limited-liability-company-llc-professional-llc-pllc-filing-resource-page"
     },
     "district-of-columbia": {
       "sourceUrl": "https://dlcp.dc.gov/node/1621921",
       "status": 200,
-      "fingerprint": "0d098147a0b5903d0b4bc1ac73543b14d85116ff580fd9f7765022c4c4516d30",
+      "fingerprint": "f98f2b3ffcda1b5771e4f8f77e0c8f5031dec7c6da2693d087bcb53b2be4db35",
       "finalUrl": "https://dlcp.dc.gov/page/corporations-division-fees-limited-liability-company"
     },
     "west-virginia": {
       "sourceUrl": "https://sos.wv.gov/limited-liability-companies",
       "status": 200,
-      "fingerprint": "73db5924a88668c379ede3f3f527a4c4d1b6ba41602b9dd4e6c3c2150c8c331c",
+      "fingerprint": "70c5b83f3e8e1c9378659234920de8650b2b6ec2af8df94e0c823852c3a175c1",
       "finalUrl": "https://sos.wv.gov/limited-liability-companies"
     },
     "wisconsin": {
       "sourceUrl": "https://apps.dfi.wi.gov/apps/corpformation/directions.aspx?type=12",
       "status": 403,
-      "fingerprint": "43c5fd06e929175fe5baeb3888669aa17dcbdc1d1232eb108bb3bce1ec674a93",
+      "fingerprint": "6e0948bf68e3fbebdfde59c611de4768e5145057e53080ce1c89d86232bb1b0a",
       "finalUrl": "https://apps.dfi.wi.gov/apps/corpformation/directions.aspx?type=12"
     },
     "wyoming": {

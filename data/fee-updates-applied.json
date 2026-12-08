@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T08:29:04.559Z",
+  "generatedAt": "2026-12-08T03:22:31.446Z",
   "applied": [],
   "reverted": false,
   "review": [
@@ -32,16 +32,6 @@
       "confidence": "review",
       "evidence": "form available; please see our Conversions page for more information. $60 Domestication - changing state of formation only, not entity type. No form available; please see our Domestication",
       "sourceUrl": "https://business.ct.gov/knowledge-base/articles/domestic-limited-liability-companies-forms-and-fees"
-    },
-    {
-      "slug": "delaware",
-      "state": "Delaware",
-      "field": "annualFee",
-      "oldValue": null,
-      "newValue": 400,
-      "confidence": "review",
-      "evidence": "n annual tax of $400.00. There is no requirement to file an Annual Report. The annual taxes for the prior year are due on or before June 1st. Failure to pay the required annual taxes will resul",
-      "sourceUrl": "https://corp.delaware.gov/alt-entitytaxinstructions/"
     },
     {
       "slug": "florida",
@@ -84,6 +74,16 @@
       "sourceUrl": "https://www.sos.mn.gov/business-liens/business-filing-and-certification-fee-schedule/"
     },
     {
+      "slug": "new-hampshire",
+      "state": "New Hampshire",
+      "field": "formationFee",
+      "oldValue": 100,
+      "newValue": 35,
+      "confidence": "review",
+      "evidence": "n documents for the newly formed entity and the appropriate filing fee for that form. $35 Domestication Form D-1A Articles of Domestication (Must be submitted with Form LLC-1, included) $135",
+      "sourceUrl": "https://www.sos.nh.gov/corporations-0/forms-and-fees/limited-liability-companies"
+    },
+    {
       "slug": "pennsylvania",
       "state": "Pennsylvania",
       "field": "formationFee",
@@ -104,14 +104,14 @@
       "sourceUrl": "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports"
     },
     {
-      "slug": "rhode-island",
-      "state": "Rhode Island",
+      "slug": "south-dakota",
+      "state": "South Dakota",
       "field": "formationFee",
       "oldValue": 150,
-      "newValue": 230,
+      "newValue": 10,
       "confidence": "review",
-      "evidence": "neral Partnership Sole Proprietor Initial RI Dept. of State Filing Fee $230 $230 $230 $150 $20 $20 RI Dept. of State Annual Report $50 $60 $50 $50 $0 $0 RI Division of Taxation Minimum Corpo",
-      "sourceUrl": "https://www.sos.ri.gov/divisions/business-services/business-basics/costs-and-fees"
+      "evidence": "ies (per page) $2 Certified Copies $15 + $2 per page Bond Information Statements $10 Environmental Covenants $10 Nonresident motorist or hunter summons/complaint $15 Summons & Complaint & S",
+      "sourceUrl": "https://sdsos.gov/general-information/filing-fees.aspx"
     },
     {
       "slug": "washington",
