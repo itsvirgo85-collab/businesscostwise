@@ -3,28 +3,32 @@ import Image from "next/image";
 import Link from "next/link";
 import LLCCostCalculator from "@/components/calculators/LLCCostCalculator";
 import { STATE_FEES, getStateBySlug } from "@/data/stateFees";
-import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
+import {
+  calculateFirstYearStateCost,
+  calculateFiveYearStateCost,
+  mailFormationFeeDifference,
+} from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: { absolute: "LLC Cost Calculator — 1, 3 & 5-Year Totals by State" },
+  title: { absolute: "LLC Cost Calculator by State 2027: Online vs Mail" },
   description:
-    "Free LLC cost calculator for all 50 states + DC. Formation fees, annual reports and franchise taxes with 1, 3 & 5-year totals and official source links.",
+    "Free LLC cost calculator for all 50 states + DC. Online vs mail formation fees, required-with-formation charges, annual reports and franchise taxes with year 1 and 5-year totals, official source links and a shareable result link.",
   alternates: { canonical: "/llc-cost-calculator" },
   openGraph: {
-    title: "LLC Cost Calculator — 1, 3 & 5-Year Totals by State",
+    title: "LLC Cost Calculator by State 2027: Online vs Mail",
     description:
-      "Free LLC cost calculator for all 50 states + DC. Formation fees, annual reports and franchise taxes with 1, 3 & 5-year totals and official source links.",
+      "Free LLC cost calculator for all 50 states + DC. Online vs mail formation fees, required-with-formation charges, annual reports and franchise taxes with year 1 and 5-year totals, official source links and a shareable result link.",
     type: "website",
     url: "/llc-cost-calculator",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "LLC Cost Calculator — 1, 3 & 5-Year Totals by State" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "LLC Cost Calculator by State 2027: Online vs Mail" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LLC Cost Calculator — 1, 3 & 5-Year Totals by State",
+    title: "LLC Cost Calculator by State 2027: Online vs Mail",
     description:
-      "Free LLC cost calculator for all 50 states + DC. Formation fees, annual reports and franchise taxes with 1, 3 & 5-year totals and official source links.",
+      "Free LLC cost calculator for all 50 states + DC. Online vs mail formation fees, required-with-formation charges, annual reports and franchise taxes with year 1 and 5-year totals, official source links and a shareable result link.",
     images: ["/twitter-image"],
   },
 };
@@ -44,22 +48,43 @@ export default function LLCCostCalculatorPage() {
   const agentFiveYear = 5 * agentYear;
   const yearOneTotal = (slug: string) => {
     const s = getStateBySlug(slug);
-    return s ? (s.formationFee ?? 0) + calculateRecurringStateFees(s, 1) : 0;
+    return s ? calculateFirstYearStateCost(s) : 0;
   };
   const fiveYearTotal = (slug: string) => {
     const s = getStateBySlug(slug);
     return s ? calculateFiveYearStateCost(s) : 0;
   };
+  // Computed from the verified data, never hardcoded: states where the
+  // mail/paper formation fee differs from the online fee, and states with
+  // a mandatory charge due with formation.
+  const mailFeeStates = verified
+    .filter((s) => mailFormationFeeDifference(s) != null)
+    .sort((a, b) => a.state.localeCompare(b.state));
+  const requiredChargeStates = verified
+    .filter((s) => (s.requiredWithFormation ?? 0) > 0)
+    .sort((a, b) => a.state.localeCompare(b.state));
   const faqs = [
     {
       question: "What does this LLC cost calculator include?",
       answer:
-        "It estimates state formation filing fees, annual or biennial report fees, and fixed franchise or entity taxes where those amounts are published as fixed figures. You can also add optional amounts such as registered agent or expedited processing. Results show 1-year, 3-year, and 5-year totals.",
+        "It estimates the state formation filing fee (online or by mail, where the mail fee differs), charges required with formation such as Nevada's initial list and business licence, annual or biennial report fees, and fixed franchise or entity taxes where those amounts are published as fixed figures. You can also add your own optional amounts, such as a registered agent estimate. Results show 1-year, 3-year, and 5-year totals, with state fees and any agent estimate shown separately.",
     },
     {
       question: "What does the calculator not include?",
       answer:
-        "It does not include federal or state income tax, self-employment tax, local business licenses, newspaper publication costs (where required), or professional service fees beyond amounts you enter yourself.",
+        "It does not include federal or state income tax, self-employment tax, local business licenses, newspaper publication costs (where required), late fees, or professional service fees beyond amounts you enter yourself. Taxes that depend on income, revenue or net worth are excluded, so totals are minimums — read them with a plus where the calculator notes say a variable charge may apply.",
+    },
+    {
+      question: "Is filing an LLC by mail cheaper than filing online?",
+      answer: `Sometimes. In our verified data, ${mailFeeStates.length} states publish a different mail/paper formation fee. Mail is cheaper in ${mailFeeStates
+        .filter((s) => (mailFormationFeeDifference(s) ?? 0) < 0)
+        .map((s) => `${s.state} ($${s.formationFeeMail} by mail vs $${s.formationFee} online)`)
+        .join(", ")}. In the other states in the mail-vs-online section on this page, mail costs more, and everywhere else no different mail fee is published in our verified data, so the calculator uses the same formation fee either way. Only the formation fee changes with filing method; recurring fees are counted on the same basis.`,
+    },
+    {
+      question: "Can I share my calculator result?",
+      answer:
+        "Yes. Use the Copy link button under the calculator — the link encodes the state, filing method, time period and any optional amounts you entered, so whoever opens it sees the same result.",
     },
     {
       question: "Are the fees official and up to date?",
@@ -86,7 +111,7 @@ export default function LLCCostCalculatorPage() {
     },
     {
       question: "How much does it cost to form an LLC in California?",
-      answer: "About $890 in year one: $70 to file the Articles of Organization, $800 in annual franchise tax, and $20 for the initial Statement of Information due within 90 days. After that, California costs $820 a year ($800 franchise tax plus the $20 Statement of Information every two years), or $4,130 over five years — the most expensive state in our data.",
+      answer: "About $490 in year one for a 2027 formation: $70 to file the Articles of Organization, $400 in first-year annual tax (SB 122 reduction for first taxable years beginning in 2027–2029), and $20 for the initial Statement of Information due within 90 days. After that, California costs $800 a year in annual tax (plus the $20 Statement of Information every two years), or $3,730 over five years — the most expensive state in our data.",
     },
   ];
 
@@ -103,11 +128,11 @@ export default function LLCCostCalculatorPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        Free LLC Cost Calculator by State (2026)
+        Free LLC Cost Calculator by State (2027)
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
-        Use this LLC cost calculator: select a US state to see the official formation filing fee, fixed recurring state charges, and estimated 1-year, 3-year, and 5-year totals. Every base figure links to the official government source and carries a verification date.
+        Use this LLC cost calculator: select a US state and filing method (online or by mail) to see the official formation filing fee, charges required with formation, fixed recurring state charges, and estimated 1-year, 3-year, and 5-year totals. Every base figure links to the official government source and carries a verification date, and you can copy a link that restores your exact result.
       </p>
 
       <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
@@ -115,7 +140,7 @@ export default function LLCCostCalculatorPage() {
       </p>
 
       <p className="mt-4 max-w-3xl text-sm font-medium text-[#102A43]">
-        ✓ Fees verified Dec 2026 — every figure below comes from official state sources.
+        ✓ Fees checked 14 Dec 2026 for 2027 planning — every figure below comes from official state sources.
       </p>
 
       <div className="mt-4 max-w-3xl rounded-xl border border-[#1769AA]/30 bg-blue-50 p-4 text-sm leading-relaxed text-slate-700">
@@ -146,6 +171,12 @@ export default function LLCCostCalculatorPage() {
         >
           How we keep fees current →
         </Link>
+        <Link
+          href="/llc-fees-2027-dataset"
+          className="rounded-full border border-[#1769AA]/30 bg-blue-50 px-3 py-1 font-medium text-[#1769AA] hover:bg-blue-100"
+        >
+          2027 fee dataset (CSV/JSON) →
+        </Link>
       </div>
 
       <div className="mt-6 max-w-3xl rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
@@ -159,23 +190,86 @@ export default function LLCCostCalculatorPage() {
       </div>
 
       <section className="mt-14 max-w-3xl">
-        <h2 className="text-xl font-semibold text-[#102A43]">What this calculator includes</h2>
+        <h2 className="text-xl font-semibold text-[#102A43]">What the calculator counts</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-700">
-          <li>State formation / Articles of Organization (or equivalent) filing fee</li>
-          <li>Required registered agent designation fee when it is part of the official filing total</li>
-          <li>Annual or biennial report fees and minimum franchise / entity taxes where they apply as fixed amounts</li>
-          <li>Optional commercial registered agent, name reservation, and expedited processing (user-entered)</li>
+          <li>The state formation filing fee for the method you choose — online, or by mail where a different mail fee is published in our verified data</li>
+          <li>Charges required with formation, shown as their own line (for example Nevada&apos;s initial list and business licence)</li>
+          <li>Annual or biennial report fees and flat franchise / minimum entity taxes, counted on the same basis as our <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 fee dataset</Link> (checked 14 Dec 2026 for 2027 planning)</li>
+          <li>Optional amounts you enter yourself — a registered agent estimate, name reservation, expedited processing — always shown separately from state fees</li>
         </ul>
       </section>
 
       <section className="mt-10 max-w-3xl">
-        <h2 className="text-xl font-semibold text-[#102A43]">What it does not include</h2>
+        <h2 className="text-xl font-semibold text-[#102A43]">What the calculator excludes</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-700">
-          <li>Federal income tax or self-employment tax</li>
-          <li>State income tax on business profits</li>
-          <li>Local business licenses or permits</li>
-          <li>Newspaper publication costs (where required)</li>
-          <li>Attorney, accountant, or formation-service markups beyond the amount you enter</li>
+          <li>Federal income tax, self-employment tax, and state income tax on business profits</li>
+          <li>Taxes that depend on income, revenue, net worth or assets — totals are minimums, read them with a &ldquo;+&rdquo; where the calculator notes say a variable charge may apply</li>
+          <li>Conditional charges that do not apply to every LLC (for example New York&apos;s IT-204-LL filing fee where it applies)</li>
+          <li>Local business licenses or permits, newspaper publication costs (where required), and late fees</li>
+          <li>Attorney, accountant, or formation-service fees beyond the amounts you enter — we do not recommend a provider</li>
+        </ul>
+      </section>
+
+      <section className="mt-10 max-w-3xl">
+        <h2 className="text-xl font-semibold text-[#102A43]">Mail vs online formation fees</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          In {mailFeeStates.length} states our verified data publishes a different formation fee
+          for filing by mail/paper than for filing online. Everywhere else, no different mail fee
+          is published in our data, so the calculator uses the same formation fee either way — it
+          never invents a mail fee. Only the formation fee changes with filing method; recurring
+          fees are counted on the same dataset basis, and mail filing usually takes longer than
+          online filing.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <tr>
+                <th className="px-4 py-3 font-medium">State</th>
+                <th className="px-4 py-3 font-medium">Online</th>
+                <th className="px-4 py-3 font-medium">By mail</th>
+                <th className="px-4 py-3 font-medium">Difference</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {mailFeeStates.map((s) => {
+                const difference = mailFormationFeeDifference(s) ?? 0;
+                return (
+                  <tr key={s.slug} className="hover:bg-slate-50">
+                    <td className="px-4 py-3 font-medium">
+                      <Link href={`/llc-cost-by-state/${s.slug}`} className="text-[#1769AA] hover:underline">
+                        {s.state}
+                      </Link>
+                    </td>
+                    <td className="px-4 py-3">${s.formationFee?.toLocaleString()}</td>
+                    <td className="px-4 py-3">${s.formationFeeMail?.toLocaleString()}</td>
+                    <td className="px-4 py-3">
+                      {difference < 0
+                        ? `$${Math.abs(difference).toLocaleString()} less by mail`
+                        : `$${difference.toLocaleString()} more by mail`}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mt-10 max-w-3xl">
+        <h2 className="text-xl font-semibold text-[#102A43]">Required-with-formation charges</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          Some states charge more than the formation fee before your LLC exists. The calculator
+          shows these as their own labelled line instead of burying them in the formation fee:
+        </p>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-700">
+          {requiredChargeStates.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/llc-cost-by-state/${s.slug}`} className="text-[#1769AA] hover:underline">
+                {s.state}
+              </Link>
+              : ${s.requiredWithFormation?.toLocaleString()} — {s.requiredWithFormationLabel}
+            </li>
+          ))}
         </ul>
       </section>
 

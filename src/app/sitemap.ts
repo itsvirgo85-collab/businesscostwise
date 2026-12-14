@@ -10,20 +10,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Last bumped 2026-11-27: SEO audit fixes (llms.txt, 4 descriptions
   // lengthened, NE/NJ + FL/HowMuch exact-phrase FAQs already live).
   const staticLastMod = new Date("2026-11-27");
+  // Pages actually changed in the Week 2 dataset batch (14 Dec 2026) carry
+  // their true change date; untouched pages keep the older date above.
+  const updatedLastMod = new Date("2026-12-14");
 
   const staticPaths: {
     path: string;
     changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"];
     priority: number;
+    updated?: boolean;
   }[] = [
-    { path: "", changeFrequency: "weekly", priority: 1 },
+    { path: "", updated: true, changeFrequency: "weekly", priority: 1 },
     { path: "/what-is-an-llc", changeFrequency: "monthly", priority: 0.9 },
-    { path: "/how-much-does-it-cost-to-start-an-llc", changeFrequency: "weekly", priority: 0.95 },
-    { path: "/llc-cost-calculator", changeFrequency: "weekly", priority: 0.95 },
-    { path: "/llc-cost-by-state", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/how-much-does-it-cost-to-start-an-llc", updated: true, changeFrequency: "weekly", priority: 0.95 },
+    { path: "/llc-cost-calculator", updated: true, changeFrequency: "weekly", priority: 0.95 },
+    { path: "/llc-cost-by-state", updated: true, changeFrequency: "weekly", priority: 0.9 },
+    { path: "/llc-fees-2027-dataset", updated: true, changeFrequency: "monthly", priority: 0.85 },
     { path: "/tools", changeFrequency: "monthly", priority: 0.9 },
     { path: "/tools/foreign-qualification-cost-calculator", changeFrequency: "weekly", priority: 0.9 },
-    { path: "/tools/multi-state-llc-cost-comparator", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/tools/multi-state-llc-cost-comparator", updated: true, changeFrequency: "weekly", priority: 0.9 },
     { path: "/tools/registered-agent-cost-calculator", changeFrequency: "weekly", priority: 0.85 },
     { path: "/tools/non-resident-llc-cost-calculator", changeFrequency: "weekly", priority: 0.9 },
     { path: "/tools/llc-vs-s-corp-tax-savings-calculator", changeFrequency: "weekly", priority: 0.9 },
@@ -44,32 +49,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.75,
     },
-    { path: "/business-structures/llc-vs-dba", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/business-structures/llc-vs-partnership", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/franchise-tax-explained", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/what-is-an-operating-agreement", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/how-to-dissolve-an-llc", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/move-llc-to-another-state", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/non-resident-llc", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-ireland", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-new-zealand", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-netherlands", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-germany", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-uk", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-canada", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-australia", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-singapore", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-dubai", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-cost-from-india", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/us-llc-vs-uk-ltd-cost", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/guides/llc-for-real-estate", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/business-structures/llc-vs-dba", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/business-structures/llc-vs-partnership", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/franchise-tax-explained", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/what-is-an-operating-agreement", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/how-to-dissolve-an-llc", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/move-llc-to-another-state", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/non-resident-llc", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-ireland", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-new-zealand", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-netherlands", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-germany", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-uk", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-canada", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-australia", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-singapore", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-dubai", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-cost-from-india", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/us-llc-vs-uk-ltd-cost", updated: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/llc-for-real-estate", updated: true, changeFrequency: "monthly", priority: 0.8 },
     { path: "/asset-protection", changeFrequency: "monthly", priority: 0.7 },
-    { path: "/cheapest-states-to-form-an-llc", changeFrequency: "monthly", priority: 0.85 },
-    { path: "/most-expensive-states-to-form-an-llc", changeFrequency: "monthly", priority: 0.85 },
+    { path: "/cheapest-states-to-form-an-llc", updated: true, changeFrequency: "monthly", priority: 0.85 },
+    { path: "/most-expensive-states-to-form-an-llc", updated: true, changeFrequency: "monthly", priority: 0.85 },
     { path: "/hidden-costs-of-forming-an-llc", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/annual-report-requirements-by-state", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/annual-report-requirements-by-state", updated: true, changeFrequency: "monthly", priority: 0.8 },
     { path: "/about", changeFrequency: "monthly", priority: 0.5 },
-    { path: "/about/sources-and-methodology", changeFrequency: "monthly", priority: 0.5 },
+    { path: "/about/sources-and-methodology", updated: true, changeFrequency: "monthly", priority: 0.5 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.5 },
     { path: "/disclaimer", changeFrequency: "yearly", priority: 0.3 },
     { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
@@ -78,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = staticPaths.map((p) => ({
     url: `${base}${p.path}`,
-    lastModified: staticLastMod,
+    lastModified: p.updated ? updatedLastMod : staticLastMod,
     changeFrequency: p.changeFrequency,
     priority: p.priority,
   }));

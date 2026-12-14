@@ -63,7 +63,7 @@ export default function MoveLlcPage() {
         headline="How to Move an LLC to Another State (2026)"
         description="Moving an LLC means domestication, foreign qualification, or dissolving and reforming. Compare the three routes, their state fees and costs, and when each one fits."
         datePublished="2026-11-15"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/move-llc-to-another-state"
       />
 
@@ -104,14 +104,17 @@ export default function MoveLlcPage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Foreign qualification is the route the <a href="https://legacy.sba.gov/business-guide/launch-your-business/register-your-business" target="_blank" rel="noopener noreferrer" className="underline">U.S. Small Business Administration</a> describes for operating in more than one state — and it notes foreign-qualified businesses typically pay taxes and annual report fees in both states. Domestication/conversion forms exist in some states: <a href="https://corp.delaware.gov/conversions09/" target="_blank" rel="noopener noreferrer" className="underline">Delaware lists conversions for a non-Delaware LLC to a Delaware LLC and a Delaware LLC to a non-Delaware entity</a>, and <a href="https://sos.wyo.gov/Forms/Business/FLLC/FLLC-ArticlesDomestication.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming’s Articles of Domestication</a> carry a $100 filing fee and require a registered agent with a physical Wyoming address. On the EIN, the <a href="https://www.irs.gov/businesses/employer-identification-number" target="_blank" rel="noopener noreferrer" className="underline">IRS</a> says a new EIN is generally needed when ownership or structure changes, but not for a name or address change.
+        </p>
       </section>
 
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-semibold text-[#102A43]">Before you file anything</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-700">
           <li>Check whether both states allow domestication — not every pair does.</li>
-          <li>Check the old state’s exit rules: some require a tax clearance certificate before the LLC can leave or dissolve.</li>
-          <li>Compare the new state’s recurring costs (annual report, franchise tax) with the old — the move can cost more every year, not just once.</li>
+          <li>Check the old state’s exit rules: some require a tax clearance certificate before the LLC can leave or dissolve (Pennsylvania is one example — see the <Link href="/llc-cost-by-state/pennsylvania" className="text-[#1769AA] hover:underline">Pennsylvania LLC cost page</Link>).</li>
+          <li>Compare the new state’s recurring costs (annual report, franchise tax) with the old in the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link> — the move can cost more every year, not just once.</li>
           <li>Tell your bank, insurers, and contract partners; update licences, permits, and the registered agent in each state involved.</li>
         </ul>
       </section>
@@ -143,6 +146,20 @@ export default function MoveLlcPage() {
             </details>
           ))}
         </div>
+      </section>
+
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 text-sm space-y-2 text-slate-700">
+          <li><a href="https://legacy.sba.gov/business-guide/launch-your-business/register-your-business" target="_blank" rel="noopener noreferrer" className="underline">U.S. Small Business Administration — Register your business</a> — registering in states where you conduct business, foreign qualification, and paying taxes/annual report fees in both states (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/conversions09/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations — Conversion of Entity Type</a> — conversion forms including non-Delaware LLC to Delaware LLC and Delaware LLC to non-Delaware entity (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Forms/Business/FLLC/FLLC-ArticlesDomestication.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State — Foreign LLC Articles of Domestication</a> — domestication into Wyoming, $100 filing fee, registered agent with a physical Wyoming address (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/businesses/employer-identification-number" target="_blank" rel="noopener noreferrer" className="underline">Internal Revenue Service — Employer identification number</a> — new EIN generally needed when ownership or structure changes, not for a name/address change (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-700">
+          See also: <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link> · <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link> · <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC Cost Calculator</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

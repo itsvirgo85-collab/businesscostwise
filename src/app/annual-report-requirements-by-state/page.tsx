@@ -7,12 +7,12 @@ import AnnualReportCalculator from "@/components/calculators/AnnualReportCalcula
 import AnnualReportTable from "@/components/calculators/AnnualReportTable";
 
 export const metadata: Metadata = {
-  title: { absolute: "LLC Annual Report Fee Calculator by State 2026 — $0 States" },
+  title: { absolute: "LLC Annual Report Fee Calculator by State 2027 — $0 States" },
   description:
     "LLC annual report fees for all 50 states + DC: check any state's fee, frequency and 5-year renewal total, which states charge $0, and missed-deadline penalties.",
   alternates: { canonical: "/annual-report-requirements-by-state" },
   openGraph: {
-    title: "LLC Annual Report Fee Calculator by State 2026 — $0 States",
+    title: "LLC Annual Report Fee Calculator by State 2027 — $0 States",
     description:
       "LLC annual report fees for all 50 states + DC: check any state's fee, frequency and 5-year renewal total, which states charge $0, and missed-deadline penalties.",
     type: "article",
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "LLC Annual Report Fees by State 2026 — $0 States & Deadlines",
+        alt: "LLC Annual Report Fees by State 2027 — $0 States & Deadlines",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LLC Annual Report Fee Calculator by State 2026 — $0 States",
+    title: "LLC Annual Report Fee Calculator by State 2027 — $0 States",
     description:
       "LLC annual report fees for all 50 states + DC: check any state's fee, frequency and 5-year renewal total, which states charge $0, and missed-deadline penalties.",
     images: ["/twitter-image"],
@@ -75,7 +75,7 @@ export default function AnnualReportPage() {
     {
       question: "How much does it cost to renew an LLC?",
       answer:
-        "Renewing an LLC usually means filing the annual (or biennial) report and paying its fee. In our verified data the report fee runs from $0 to $500 per filing — for example $50 in Georgia and Virginia, $100 in Oregon, $350 a year in Nevada (the annual list plus the State Business License), and $500 in Massachusetts. Some states add a franchise or entity tax on top, such as California's $800 annual tax. A few states have no report to renew at all. Check your state's page for the exact renewal cost.",
+        "Renewing an LLC usually means filing the annual (or biennial) report and paying its fee. In our verified data the report fee runs from $0 to $520 per filing online — for example $50 in Virginia, $60 online in Georgia, $100 in Oregon, $350 a year in Nevada (the annual list plus the State Business License), and $520 online in Massachusetts. Some states add a franchise or entity tax on top, such as California's $800 annual tax. A few states have no report to renew at all. Check your state's page for the exact renewal cost.",
     },
     {
       question: "Do I still need to file a BOI report for my LLC?",
@@ -117,7 +117,7 @@ export default function AnnualReportPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        LLC Annual Report Requirements by State (2026)
+        LLC Annual Report Requirements by State (2027)
       </h1>
 
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">

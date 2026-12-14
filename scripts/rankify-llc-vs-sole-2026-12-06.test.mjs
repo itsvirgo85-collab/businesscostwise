@@ -70,27 +70,27 @@ test("computed fee facts the state table relies on", () => {
   assert.equal(byFormation[0].state, "Montana");
   assert.equal(byFormation[0].formationFee, 35);
   assert.equal(byFormation[byFormation.length - 1].state, "Massachusetts");
-  assert.equal(byFormation[byFormation.length - 1].formationFee, 500);
+  assert.equal(byFormation[byFormation.length - 1].formationFee, 520);
   const byFiveYear = [...verified].sort(
     (a, b) => calculateFiveYearStateCost(b) - calculateFiveYearStateCost(a),
   );
   assert.equal(byFiveYear[0].state, "California");
-  assert.equal(calculateFiveYearStateCost(byFiveYear[0]), 4130);
+  assert.equal(calculateFiveYearStateCost(byFiveYear[0]), 3730);
   const cheapestFiveYear = [...verified].sort(
     (a, b) => calculateFiveYearStateCost(a) - calculateFiveYearStateCost(b),
   )[0];
   assert.equal(cheapestFiveYear.state, "Missouri");
   assert.equal(calculateFiveYearStateCost(cheapestFiveYear), 45);
   assert.equal(getStateBySlug("california").franchiseTax, 800);
-  // California's 5-year recurring is $4,060, not $4,000: the $800/yr
-  // franchise tax plus the $20 Statement of Information filings spread
-  // over the period — so the average is $812/yr, and the page's "avg.
-  // yearly recurring" column correctly shows the computed $812.
-  assert.equal(calculateRecurringStateFees(getStateBySlug("california"), 5), 4060);
+  // California's 5-year recurring for a 2027 formation is $3,660: the
+  // $400 SB 122 first-year tax, then $800/yr, plus the $20 Statement of
+  // Information filings — average $732/yr, which the page's "avg. yearly
+  // recurring" column correctly shows.
+  assert.equal(calculateRecurringStateFees(getStateBySlug("california"), 5), 3660);
   assert.equal(
     Math.round(calculateRecurringStateFees(getStateBySlug("california"), 5) / 5),
-    812,
-    "California average yearly recurring should be $812 (franchise tax + reports)",
+    732,
+    "California average yearly recurring should be $732 (franchise tax + reports)",
   );
   assert.equal(
     Math.round(calculateRecurringStateFees(getStateBySlug("arizona"), 5) / 5),

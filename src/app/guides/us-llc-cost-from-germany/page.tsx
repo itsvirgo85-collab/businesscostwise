@@ -44,7 +44,7 @@ export default function UsLlcCostFromGermanyPage() {
     },
     {
       question: "Can a founder in Germany get a US EIN for €0?",
-      answer: `The EIN itself is free — the IRS charges $0 — but the route matters for timing. The online application needs an SSN or ITIN, so a German founder files Form SS-4 by fax or mail with “Foreign” on Line 7b and allows about a week for fax processing. The confirmation letter then arrives by post; keep it with the approved formation document, because banks and payment providers ask for both when you open a US business account. Agencies charge $75–$300 to send the same free form.`,
+      answer: `The EIN itself is free — the IRS charges $0 — but the route matters for timing. The online application needs an SSN or ITIN, so a German founder files Form SS-4 by fax or mail with “Foreign” on Line 7d and allows about four business days for fax processing. The confirmation letter then arrives by post; keep it with the approved formation document, because banks and payment providers ask for both when you open a US business account. Agencies charge $75–$300 to send the same free form.`,
     },
     {
       question: "How do I form US LLC from Germany?",
@@ -63,7 +63,7 @@ export default function UsLlcCostFromGermanyPage() {
         headline="US LLC Cost from Germany (2026) — Filing Fees in EUR"
         description="Forming a US LLC from Germany? Year-1 and 5-year costs in EUR for Wyoming, Delaware and New Mexico, the German UG/GmbH benchmark, and a US EIN for €0."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-cost-from-germany"
       />
 
@@ -80,7 +80,7 @@ export default function UsLlcCostFromGermanyPage() {
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
-        A German UG or GmbH starts at the notary — a template deed, a Handelsregister entry of €225, and a Gewerbeanmeldung on top. A US LLC starts at a web form: no notary, no articles to notarise, no minimum share capital, and the filing goes straight to the Secretary of State. The calculator below is pre-loaded in euros with Wyoming, showing Year-1 and 5-year totals in EUR.
+        A German UG or GmbH starts at the notary — a template deed, a <a href="https://www.gesetze-im-internet.de/hreggebv/BJNR256200004.html" target="_blank" rel="noopener noreferrer" className="underline">Handelsregister entry of €225</a>, and a Gewerbeanmeldung on top. A US LLC starts at a web form: no notary, no articles to notarise, no minimum share capital, and the filing goes straight to the Secretary of State. The calculator below is pre-loaded in euros with Wyoming, showing Year-1 and 5-year totals in EUR.
       </p>
 
       <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
@@ -94,7 +94,7 @@ export default function UsLlcCostFromGermanyPage() {
           intro="Wyoming is the starting point below: a $60 annual report plus the agent, with no notary and no minimum capital anywhere in the process. Switch to New Mexico or Delaware to compare."
           stateNote="Wyoming, New Mexico and Delaware are the three states this guide prices. The full calculator covers all fifty."
           currencyNote={`Default rate €${f.rate} per $1, as of ${FX_RATE_DATE} (Bank of England spot rates and Federal Reserve H.10). Converted figures are estimates — set the rate field to the rate your bank quotes.`}
-          einNote="File IRS Form SS-4 by fax or mail and write “Foreign” where it asks for an SSN. The IRS charges $0 for an EIN, and fax processing takes about a week."
+          einNote="File IRS Form SS-4 by fax or mail and write “Foreign” on Line 7d. The IRS charges $0 for an EIN, and fax processing takes about four business days."
           agentHint="Typical range: $99–$199 per year. The $125 default is the mid-range figure."
           excludesBody="Taxes, bank fees, operating-agreement drafting and professional advice are not included. This tool shows operational and published state filing fees only — consult a qualified German Steuerberater or legal adviser regarding local tax and compliance rules, as the disclaimer below notes."
           resultNote={`Converted at €${f.rate} per $1 (${FX_RATE_DATE}). State fees are from verified state data; the euro figures are estimates.`}
@@ -115,7 +115,7 @@ export default function UsLlcCostFromGermanyPage() {
           Filing without a notary — what you actually submit
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          There is no German-style deed. The filing is the articles of organization, submitted online to the Secretary of State with the state fee — {f.nmFormation} in New Mexico or {f.wyFormation} in Wyoming — plus the name and address of your registered agent. No appointment, no notarised signatures, no Handelsregister entry. Once the state approves the filing, keep the approved copy with the EIN confirmation letter: banks and payment providers ask for the formation document when you open a US business account.
+          There is no German-style deed. The filing is the articles of organization, submitted online to the Secretary of State with the state fee — {f.nmFormation} in New Mexico or {f.wyFormation} in Wyoming — plus the name and address of your registered agent. No appointment, no notarised signatures, no Handelsregister entry. Once the state approves the filing, keep the approved copy with the EIN confirmation letter: banks and payment providers ask for the formation document when you open a US business account. The EIN that follows is <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">free from the IRS</a> — Form SS-4 by fax or mail, with “Foreign” on Line 7d.
         </p>
       </section>
 
@@ -125,8 +125,7 @@ export default function UsLlcCostFromGermanyPage() {
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
           For scale, forming a German UG or GmbH starts with a Handelsregister
-          entry of €225 (about €300 all-in including online publication, or
-          €360 if the contribution is in kind), plus a Gewerbeanmeldung of
+          entry of €225 (€300 all-in including the provision fee for making the entry available online, or €480 all-in if the contribution is in kind), plus a Gewerbeanmeldung of
           €15–€60. The notary costs roughly €105–€165 for a UG template deed
           and €276–€720 including VAT for a GmbH. A US LLC needs no notary and
           has $0 minimum share capital — the state filing fee is{" "}
@@ -134,7 +133,7 @@ export default function UsLlcCostFromGermanyPage() {
           a registered agent.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-        Back home, the notary and Handelsregister costs are one-off, but the comparison that matters is the yearly one: a US LLC in Wyoming pays a {f.wyAnnualReport} annual report plus the agent, while a New Mexico LLC pays only the agent. The agent ({f.agentPerYear} a year in the calculator) is the recurring line a German founder cannot avoid, because a foreign address does not qualify as a registered office.
+        Back home, the notary and Handelsregister costs are one-off, but the comparison that matters is the yearly one: a US LLC in <a href="https://sos.wyo.gov/Business/docs/businessfees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming pays a {f.wyAnnualReport} annual report</a> plus the agent, while a <a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico LLC</a> pays only the agent. The agent ({f.agentPerYear} a year in the calculator) is the recurring line a German founder cannot avoid, because a foreign address does not qualify as a registered office.
        Leave the agent out and the state-only five-year bill is {f.nmFiveYearStateOnly} in New Mexico, {f.wyFiveYearStateOnly} in Wyoming and {f.deFiveYearStateOnly} in Delaware. Delaware&apos;s {f.deAnnualTax} annual tax accounts for almost all of the difference.</p>
       </section>
 
@@ -189,7 +188,7 @@ export default function UsLlcCostFromGermanyPage() {
       </section>
 
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
-        A Delaware quote worth checking: several guides still show the old $300 annual tax, but Delaware charges {f.deAnnualTax} a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
+        A Delaware quote worth checking: several guides still show the old $300 annual tax, but <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware charges {f.deAnnualTax} a year</a> for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
       </p>
 
             <section className="mt-12 max-w-3xl">
@@ -207,6 +206,20 @@ export default function UsLlcCostFromGermanyPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://www.irs.gov/businesses/employer-identification-number" target="_blank" rel="noopener noreferrer" className="underline">IRS, Employer identification number</a> — an EIN is free direct from the IRS; applicants outside the US apply by phone, fax or mail on Form SS-4, writing “Foreign” on Line 7d of the current form (see the <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">Form SS-4 instructions</a>) (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/docs/businessfees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — Wyoming Articles of Organization $100 and annual report license tax $60 minimum (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC tax instructions</a> — Delaware LLC annual tax $400, due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+          <li><a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico Secretary of State, statutes governing business</a> — the New Mexico LLC Act (53-19-1 to 53-19-74 NMSA 1978); $50 Articles of Organization and no annual report fee in the Act&apos;s fee schedule (checked 14 Dec 2026).</li>
+          <li><a href="https://www.gesetze-im-internet.de/hreggebv/BJNR256200004.html" target="_blank" rel="noopener noreferrer" className="underline">Handelsregistergebührenverordnung (HRegGebV), gesetze-im-internet.de</a> — Handelsregister entry for a GmbH or UG €225 (fee no. 2100), €360 with a contribution in kind (no. 2101), plus a provision fee of one third (no. 6000) (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          State fees on this page are also in the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>; how they are checked is on the <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link> page, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link> prices all fifty states.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

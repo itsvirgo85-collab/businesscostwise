@@ -55,7 +55,7 @@ export default function UsLlcVsUkLtdCostPage() {
         headline="US LLC vs. UK Ltd Cost (2026) — 5-Year Fee Comparison"
         description="US LLC vs UK Ltd over 5 years in pure operational fees: UK Ltd £300 at Companies House vs New Mexico, Wyoming and Delaware LLCs with a registered agent."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-vs-uk-ltd-cost"
       />
 
@@ -76,7 +76,7 @@ export default function UsLlcVsUkLtdCostPage() {
       </p>
 
       <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
-        A UK Ltd costs £100 to incorporate and £300 over five years. A New Mexico LLC, agent included at {f.agentPerYear} a year, is {f.nmYear1Usd} ({f.nmYear1Local}) in year one and {f.nmFiveYearUsd} ({f.nmFiveYearLocal}) over five years; Wyoming is {f.wyYear1Usd} ({f.wyYear1Local}) and {f.wyFiveYearUsd} ({f.wyFiveYearLocal}); Delaware is {f.deYear1Usd} ({f.deYear1Local}) and {f.deFiveYearUsd} ({f.deFiveYearLocal}). Conversions use the {FX_RATE_DATE} rate of £{f.rate} per $1 — the calculator lets you change the rate to match your bank or card provider.
+        A UK Ltd costs <a href="https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees" target="_blank" rel="noopener noreferrer" className="underline">£100 to incorporate</a> and £300 over five years. A New Mexico LLC, agent included at {f.agentPerYear} a year, is {f.nmYear1Usd} ({f.nmYear1Local}) in year one and {f.nmFiveYearUsd} ({f.nmFiveYearLocal}) over five years; Wyoming is {f.wyYear1Usd} ({f.wyYear1Local}) and {f.wyFiveYearUsd} ({f.wyFiveYearLocal}); Delaware is {f.deYear1Usd} ({f.deYear1Local}) and {f.deFiveYearUsd} ({f.deFiveYearLocal}). Conversions use the {FX_RATE_DATE} rate of £{f.rate} per $1 — the calculator lets you change the rate to match your bank or card provider.
       </p>
 
       <div className="mt-10">
@@ -138,7 +138,7 @@ export default function UsLlcVsUkLtdCostPage() {
           </table>
         </div>
         <p className="mt-3 text-sm text-slate-500">
-        Before the agent, five years of state fees alone are {f.nmFiveYearStateOnly} in New Mexico, {f.wyFiveYearStateOnly} in Wyoming and {f.deFiveYearStateOnly} in Delaware — Delaware&apos;s {f.deAnnualTax} yearly tax is the gap. The UK side has no agent equivalent when you use your own UK address; a UK founder forming a US LLC cannot skip the agent, because a foreign address does not qualify as a registered office.
+        Before the agent, five years of state fees alone are {f.nmFiveYearStateOnly} in <a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico</a>, {f.wyFiveYearStateOnly} in <a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming</a> and {f.deFiveYearStateOnly} in Delaware — <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware&apos;s {f.deAnnualTax} yearly tax</a> is the gap. The UK side has no agent equivalent when you use your own UK address; a UK founder forming a US LLC cannot skip the agent, because a foreign address does not qualify as a registered office.
       </p>
       </section>
 
@@ -166,6 +166,19 @@ export default function UsLlcVsUkLtdCostPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees" target="_blank" rel="noopener noreferrer" className="underline">Companies House fees (GOV.UK)</a> — £100 online incorporation (£124 on paper), £50 confirmation statement and £13 online / £18 paper voluntary strike-off (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — $100 Articles of Organization and $60 minimum annual report license tax for an LLC (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC/LP/GP tax instructions</a> — $400 annual LLC tax due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+          <li><a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico Secretary of State, statutes governing business</a> — the Limited Liability Companies Act (53-19-1 to 53-19-74 NMSA 1978) behind the $50 formation fee and no annual report fee in the dataset (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          See also the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>, our <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link>, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

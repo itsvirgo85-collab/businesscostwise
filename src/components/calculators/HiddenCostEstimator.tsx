@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { STATE_FEES } from "@/data/stateFees";
-import { calculateRecurringStateFees } from "@/lib/stateCost";
+import { calculateFirstYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
 
 function parseNonNegative(value: string): number {
   if (value.trim() === "") return 0;
@@ -91,7 +91,7 @@ export default function HiddenCostEstimator() {
     if (!state) return null;
     const formation = state.formationFee ?? 0;
     const recurringYear1 = calculateRecurringStateFees(state, 1);
-    const officialOnly = formation + recurringYear1;
+    const officialOnly = calculateFirstYearStateCost(state);
     const addOns =
       (includeAgent ? parseNonNegative(agentCost) : 0) +
       (includeNameRes ? parseNonNegative(nameResCost) : 0) +

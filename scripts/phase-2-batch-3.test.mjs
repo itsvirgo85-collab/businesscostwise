@@ -157,7 +157,7 @@ for (const [key, cfg] of Object.entries(PAGES)) {
     const src = pageSrc(cfg.slug);
     if (key === "singapore") {
       assert.match(src, /ACRA/);
-      assert.match(src, /S\$15 for a name application plus S\$300 for/);
+      assert.match(src, /S\$15 for a name application(<\/a>)? plus S\$300 for/);
       assert.match(src, /S\$315 in total government fees/);
       assert.match(src, /S\$60 a/);
       assert.match(src, /annual return filing/);
@@ -166,10 +166,10 @@ for (const [key, cfg] of Object.entries(PAGES)) {
     }
     if (key === "dubai") {
       assert.match(src, /Free Zone/);
-      assert.match(src, /AED\s+5,500–12,500 a year/);
-      assert.match(src, /Meydan from AED 5,500/);
-      assert.match(src, /IFZA and RAKEZ from AED 5,750/);
-      assert.match(src, /DET Mainland\s+commercial licence starts from AED 12,000/);
+      // Week 4 (14 Dec 2026): Meydan's own site prices formation from
+      // AED 12,500; the old 5,500/5,750/12,000 figures were unverified.
+      assert.match(src, /Meydan Free Zone licence in Dubai starts from AED 12,500/);
+      assert.doesNotMatch(src, /AED 5,500|AED 5,750|AED 12,000/);
       assert.match(src, /Ejari office lease/);
     }
     if (key === "india") {

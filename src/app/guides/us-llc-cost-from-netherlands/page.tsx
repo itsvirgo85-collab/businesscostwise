@@ -44,7 +44,7 @@ export default function UsLlcCostFromNetherlandsPage() {
     },
     {
       question: "Can a Dutch founder get a US EIN for €0 without a formation agency?",
-      answer: `Yes — and the number itself is free. The online EIN application needs an SSN or ITIN, so a Dutch founder files Form SS-4 by fax or mail instead, entering “Foreign” on Line 7b. The IRS charges $0; agencies charge $75–$300 for filing the same form, and fax processing typically takes about a week.`,
+      answer: `Yes — and the number itself is free. The online EIN application needs an SSN or ITIN, so a Dutch founder files Form SS-4 by fax or mail instead, entering “Foreign” on Line 7d. The IRS charges $0; agencies charge $75–$300 for filing the same form, and fax processing typically takes about four business days.`,
     },
     {
       question: "How do I form US LLC from Netherlands?",
@@ -63,7 +63,7 @@ export default function UsLlcCostFromNetherlandsPage() {
         headline="US LLC Cost from the Netherlands (2026) — Filing Fees in EUR"
         description="Forming a US LLC from the Netherlands? Year-1 and 5-year costs in EUR for Wyoming, Delaware and New Mexico, the KvK €85.15 benchmark, and a US EIN for €0."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-cost-from-netherlands"
       />
 
@@ -80,7 +80,7 @@ export default function UsLlcCostFromNetherlandsPage() {
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
-        Registering a business in the Netherlands is a single KvK visit and a €85.15 one-off fee, with no annual KvK charge. A US LLC is a different shape of cost: the formation fee is comparably small, but a registered agent repeats every year. The calculator below is pre-loaded in euros with Wyoming, so you can see the Year-1 and 5-year totals in EUR before choosing a state.
+        Registering a business in the Netherlands is a single KvK visit and a <a href="https://www.kvk.nl/en/registration/registration-fee/" target="_blank" rel="noopener noreferrer" className="underline">€85.15 one-off fee</a>, with no annual KvK charge. A US LLC is a different shape of cost: the formation fee is comparably small, but a registered agent repeats every year. The calculator below is pre-loaded in euros with Wyoming, so you can see the Year-1 and 5-year totals in EUR before choosing a state.
       </p>
 
       <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
@@ -94,7 +94,7 @@ export default function UsLlcCostFromNetherlandsPage() {
           intro="Wyoming is the starting point below. Switch to New Mexico in the buttons to see the cheapest five-year total — it files no annual report at all — or to Delaware to compare."
           stateNote="The three states priced here are Wyoming, New Mexico and Delaware; the full calculator covers all fifty."
           currencyNote={`The euro figures use the default rate of €${f.rate} per $1 (${FX_RATE_DATE}). That is an estimate, not a bank rate — your bank converts at its own rate on the day you pay.`}
-          einNote="The IRS charges $0 for an EIN. Because the online application needs an SSN or ITIN, a Dutch founder files Form SS-4 by fax or mail with “Foreign” on Line 7b."
+          einNote="The IRS charges $0 for an EIN. Because the online application needs an SSN or ITIN, a Dutch founder files Form SS-4 by fax or mail with “Foreign” on Line 7d."
           agentHint="Most commercial agents charge $99–$199 a year — this guide uses $125."
           excludesBody="Taxes, bank fees, operating-agreement drafting and professional advice are not included. This tool shows operational and published state filing fees only — consult a qualified Dutch tax or legal adviser regarding Belastingdienst and local compliance, as the disclaimer below notes."
           resultNote={`Converted at €${f.rate} per $1 (${FX_RATE_DATE}) — state fees from verified state data, euro figures are estimates.`}
@@ -115,7 +115,7 @@ export default function UsLlcCostFromNetherlandsPage() {
           Getting the EIN by fax from the Netherlands
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          The online EIN application asks for a Social Security Number or ITIN, which a Dutch founder does not have — so the route is Form SS-4 by fax or mail, with “Foreign” written on Line 7b. The IRS charges $0 for the number itself; fax processing typically takes about a week, and the confirmation letter arrives by post. Agencies charge $75–$300 to file the same free form, so the only thing you are paying for is someone else sending the fax.
+          The online EIN application asks for a Social Security Number or ITIN, which a Dutch founder does not have — so the route is Form SS-4 by fax or mail, with “Foreign” written on Line 7d. <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">The IRS charges $0 for the number itself</a>; fax processing typically takes about four business days, and the confirmation letter arrives by post. Agencies charge $75–$300 to file the same free form, so the only thing you are paying for is someone else sending the fax.
         </p>
       </section>
 
@@ -125,7 +125,7 @@ export default function UsLlcCostFromNetherlandsPage() {
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
           For scale, the Dutch Chamber of Commerce (KvK) charges a one-off
-          registration fee of €85.15 (2026) to register a business, and there
+          registration fee of €85.15 to register a business, and there
           is no annual KvK fee. A US LLC is in the same range to set up — the
           state filing fee is {f.nmFormation} in New Mexico and{" "}
           {f.wyFormation} in Wyoming — but the ongoing cost is different: a US
@@ -133,7 +133,7 @@ export default function UsLlcCostFromNetherlandsPage() {
           calculator), while a KvK registration has no yearly renewal fee.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-        The contrast with home is the renewal. A KvK registration has no yearly fee at all; a US LLC always carries the agent ({f.agentPerYear} a year in the calculator), and Wyoming adds a {f.wyAnnualReport} annual report on top. New Mexico has no annual report, so the agent is the only recurring line there. A foreign address does not qualify as a registered office, so the agent cannot be skipped.
+        The contrast with home is the renewal. A KvK registration has no yearly fee at all; a US LLC always carries the agent ({f.agentPerYear} a year in the calculator), and <a href="https://sos.wyo.gov/Business/docs/businessfees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming adds a {f.wyAnnualReport} annual report</a> on top. <a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico has no annual report</a>, so the agent is the only recurring line there. A foreign address does not qualify as a registered office, so the agent cannot be skipped.
       </p>
       </section>
 
@@ -183,7 +183,7 @@ export default function UsLlcCostFromNetherlandsPage() {
       </section>
 
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
-        Before you compare quotes, check the Delaware line: several guides still show the old $300 annual tax, but Delaware charges {f.deAnnualTax} a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
+        Before you compare quotes, check the Delaware line: several guides still show the old $300 annual tax, but <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware charges {f.deAnnualTax} a year</a> for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
       </p>
 
             <section className="mt-12 max-w-3xl">
@@ -201,6 +201,20 @@ export default function UsLlcCostFromNetherlandsPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://www.irs.gov/businesses/employer-identification-number" target="_blank" rel="noopener noreferrer" className="underline">IRS, Employer identification number</a> — an EIN is free direct from the IRS; applicants outside the US apply by phone, fax or mail on Form SS-4, writing “Foreign” on Line 7d of the current form (see the <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">Form SS-4 instructions</a>) (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/docs/businessfees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — Wyoming Articles of Organization $100 and annual report license tax $60 minimum (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC tax instructions</a> — Delaware LLC annual tax $400, due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+          <li><a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico Secretary of State, statutes governing business</a> — the New Mexico LLC Act (53-19-1 to 53-19-74 NMSA 1978); $50 Articles of Organization and no annual report fee in the Act&apos;s fee schedule (checked 14 Dec 2026).</li>
+          <li><a href="https://www.kvk.nl/en/registration/registration-fee/" target="_blank" rel="noopener noreferrer" className="underline">KVK, Registration fee</a> — one-off €85.15 fee to register a new company or organisation in the Dutch Business Register (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          State fees on this page are also in the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>; how they are checked is on the <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link> page, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link> prices all fifty states.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

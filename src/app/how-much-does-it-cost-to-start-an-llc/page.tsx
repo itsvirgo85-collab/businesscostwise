@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STATE_FEES } from "@/data/stateFees";
-import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
+import { calculateFirstYearStateCost, calculateFiveYearStateCost } from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import YearOneVsFiveYearCalculator from "@/components/calculators/YearOneVsFiveYearCalculator";
@@ -57,7 +57,7 @@ export default function HowMuchDoesItCostPage() {
   );
   const yearOne = (slug: string) => {
     const s = verified.find((item) => item.slug === slug);
-    return s ? (s.formationFee ?? 0) + calculateRecurringStateFees(s, 1) : 0;
+    return s ? calculateFirstYearStateCost(s) : 0;
   };
   const cheapestFive = [...verified]
     .sort((a, b) => calculateFiveYearStateCost(a) - calculateFiveYearStateCost(b))
@@ -220,7 +220,7 @@ export default function HowMuchDoesItCostPage() {
       </p>
 
       <p className="mt-4 text-sm font-medium text-[#102A43]">
-        ✓ Fees verified Dec 2026 — every figure on this page comes from official state sources.
+        ✓ Fees checked 14 Dec 2026 for 2027 planning — every figure on this page comes from official state sources.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-3">

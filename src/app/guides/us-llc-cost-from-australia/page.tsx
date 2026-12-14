@@ -40,7 +40,7 @@ export default function UsLlcCostFromAustraliaPage() {
     },
     {
       question: "Can an Australian resident get a US EIN without an SSN or ITIN?",
-      answer: `Yes, and it costs $0. The IRS issues the EIN free: file Form SS-4 by fax or mail, write “Foreign” on Line 7b, and allow about a week for fax processing. No SSN or ITIN is needed — agencies charging $75–$300 are selling a convenience service for a free form.`,
+      answer: `Yes, and it costs $0. The IRS issues the EIN free: file Form SS-4 by fax or mail, write “Foreign” on Line 7d, and allow about a week for fax processing. No SSN or ITIN is needed — agencies charging $75–$300 are selling a convenience service for a free form.`,
     },
     {
       question: "What does closing a US LLC cost from Australia, versus ASIC deregistration?",
@@ -67,7 +67,7 @@ export default function UsLlcCostFromAustraliaPage() {
         headline="US LLC Cost from Australia (2026) — Filing Fees in AUD"
         description="Forming a US LLC from Australia? Year-1 and 5-year costs in AUD for Wyoming, New Mexico and Delaware, the ASIC A$636 benchmark, and a US EIN without an SSN."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-cost-from-australia"
       />
 
@@ -98,7 +98,7 @@ export default function UsLlcCostFromAustraliaPage() {
           intro="Wyoming is the starting point below: a $60 annual report plus the agent, and no Director ID or annual review fee anywhere in the process. Switch to New Mexico or Delaware to compare."
           stateNote="Wyoming, New Mexico and Delaware are the three states this guide prices. The full calculator covers all fifty."
           currencyNote={`Default rate A$${f.rate} per $1, as of ${FX_RATE_DATE} (Bank of England spot rates and Federal Reserve H.10). Converted figures are estimates — change the rate field to match your bank.`}
-          einNote="File Form SS-4 by fax or mail and write “Foreign” on Line 7b. The EIN is $0 from the IRS — no SSN or ITIN is needed."
+          einNote="File Form SS-4 by fax or mail and write “Foreign” on Line 7d. The EIN is $0 from the IRS — no SSN or ITIN is needed."
           agentHint="Typical range: $99–$199 per year — $125 is the mid-range default."
           excludesBody="Taxes, bank fees, operating-agreement drafting and professional advice are not included. This tool shows operational and published state filing fees only — consult a qualified Australian tax or legal adviser regarding ATO and cross-border compliance, as the disclaimer below notes."
           resultNote={`Converted at A$${f.rate} per $1 (${FX_RATE_DATE}). State fees are from verified state data; dollar figures are estimates.`}
@@ -167,7 +167,7 @@ export default function UsLlcCostFromAustraliaPage() {
           How this compares with registering a company with ASIC
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          For scale, ASIC charges A$636 to register a proprietary company
+          For scale, <a href="https://www.asic.gov.au/for-business-and-companies/forms-and-fees/all-fees/fees-for-commonly-lodged-documents" target="_blank" rel="noopener noreferrer" className="underline">ASIC charges A$636</a> to register a proprietary company
           (from 1 July 2026), A$342 a year for the annual review fee, and A$52
           for voluntary deregistration (Form 6010). A Director ID and an ABN
           are both $0. A US LLC has no equivalent annual review fee in New
@@ -176,7 +176,7 @@ export default function UsLlcCostFromAustraliaPage() {
           formation cost.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-        An Australian company pays its A$342 annual review fee every year. A Wyoming LLC pays a {f.wyAnnualReport} annual report plus its agent, while a New Mexico LLC pays only the agent. The agent ({f.agentPerYear} a year in the calculator) is the one recurring service an Australian founder cannot skip, because a foreign address does not qualify as a registered office.
+        An Australian company pays its A$342 annual review fee every year. <a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">A Wyoming LLC pays a {f.wyAnnualReport} annual report</a> plus its agent, while a New Mexico LLC pays only the agent. The agent ({f.agentPerYear} a year in the calculator) is the one recurring service an Australian founder cannot skip, because a foreign address does not qualify as a registered office.
       </p>
       <p className="mt-3 text-slate-700 leading-relaxed">
         One Australian-side line no US fee table covers: the ATO can treat a US LLC as a foreign hybrid company under Division 830 — ask a qualified Australian tax adviser how that treatment applies to your LLC.
@@ -188,11 +188,11 @@ export default function UsLlcCostFromAustraliaPage() {
           Director ID and ABN have no US equivalent
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          Every director of an Australian company needs a Director ID, and the company needs an ABN — both are $0, but both are mandatory. A US LLC has neither: no director register, no Director ID, no ABN, and no local director rule at all. The only US-side requirement is the registered agent, and the only number you apply for after formation is the EIN — Form SS-4 by fax or mail, $0 from the IRS, with “Foreign” on Line 7b if you have no SSN.
+          Every director of an Australian company needs a Director ID, and the company needs an ABN — both are $0, but both are mandatory. A US LLC has neither: no director register, no Director ID, no ABN, and no local director rule at all. The only US-side requirement is the registered agent, and the only number you apply for after formation is the EIN — <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">Form SS-4</a> by fax or mail, $0 from the IRS, with “Foreign” on Line 7d if you have no SSN.
         </p>
       </section>
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
-        One figure to check in rival quotes is Delaware’s annual tax: several guides still show the old $300 annual tax, but Delaware charges {f.deAnnualTax} a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
+        One figure to check in rival quotes is Delaware’s annual tax: several guides still show the old $300 annual tax, but <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware charges {f.deAnnualTax}</a> a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
       </p>
 
       <section className="mt-12 max-w-3xl">
@@ -210,6 +210,19 @@ export default function UsLlcCostFromAustraliaPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://www.asic.gov.au/for-business-and-companies/forms-and-fees/all-fees/fees-for-commonly-lodged-documents" target="_blank" rel="noopener noreferrer" className="underline">ASIC, fees for commonly lodged documents (INFO 30)</a> — the statutory company registration, annual review and voluntary deregistration fees behind the A$636, A$342 and A$52 figures (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">IRS, Instructions for Form SS-4</a> — EIN application by fax or mail, with “foreign” on Line 7d if the responsible party has no SSN or ITIN and is ineligible for one (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — $100 Articles of Organization and $60 minimum annual report license tax for an LLC (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC/LP/GP tax instructions</a> — $400 annual LLC tax due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          See also the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>, our <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link>, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

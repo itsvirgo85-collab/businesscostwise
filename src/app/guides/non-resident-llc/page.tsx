@@ -44,7 +44,7 @@ export default function NonResidentLlcPage() {
     {
       question: "How does a non-resident get an EIN without an SSN?",
       answer:
-        "File Form SS-4 with the IRS by fax or phone — the online EIN application requires an SSN or ITIN, so it does not work for non-residents without one. On the form, write “Foreign” where it asks for an SSN. Processing by fax typically takes about a week; by phone it can be issued during the call.",
+        "File Form SS-4 with the IRS by fax or phone — the online EIN application requires an SSN or ITIN, so it does not work for non-residents without one. On the form, write “Foreign” where it asks for an SSN. The IRS says a faxed application generally gets an EIN back in about 4 business days; by phone it can be issued during the call.",
     },
     {
       question: "EIN vs ITIN — which does a foreign LLC owner need?",
@@ -85,7 +85,7 @@ export default function NonResidentLlcPage() {
         headline="Can a Non-Resident Form an LLC in the USA? (2026)"
         description="Yes — no SSN or US address is needed to form an LLC. Learn how non-residents get an EIN, which states work best, and the Form 5472 reporting trap to avoid."
         datePublished="2026-11-15"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/non-resident-llc"
       />
 
@@ -102,7 +102,7 @@ export default function NonResidentLlcPage() {
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
-        Yes — and it is one of the most common questions from founders outside the US. No state requires citizenship, residency, or a Social Security Number to form an LLC. The hard parts are the EIN, the bank account, and the tax filings that come after.
+        Yes — and it is one of the most common questions from founders outside the US. No state requires citizenship, residency, or a Social Security Number to form an LLC — the <a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc" target="_blank" rel="noopener noreferrer" className="underline">IRS notes most states do not restrict LLC ownership and members may include foreign entities</a>. The hard parts are the EIN, the bank account, and the tax filings that come after.
       </p>
 
       <p className="mt-4 max-w-3xl text-slate-700 leading-relaxed">
@@ -129,9 +129,9 @@ export default function NonResidentLlcPage() {
         <h2 className="text-xl font-semibold text-[#102A43]">How to form an LLC as a non-resident, step by step</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-slate-700">
           <li><strong>Choose a state.</strong> Wyoming, Delaware, or New Mexico for a purely online business; the state where you will actually operate if you have a US presence.</li>
-          <li><strong>Appoint a registered agent</strong> with a physical address in that state — you cannot use your foreign address.</li>
+          <li><strong>Appoint a registered agent</strong> with a physical address in that state — you cannot use your foreign address. Wyoming, for example, requires the <a href="https://sos.wyo.gov/Forms/Business/FLLC/FLLC-ArticlesDomestication.pdf" target="_blank" rel="noopener noreferrer" className="underline">registered agent to have a physical address in Wyoming</a> (a PO Box alone is not acceptable).</li>
           <li><strong>File the Articles of Organization</strong> with the Secretary of State (online in most states; a registered agent or formation service can file for you).</li>
-          <li><strong>Get an EIN</strong> by filing Form SS-4 by fax or phone — the online application needs an SSN or ITIN, which you do not have.</li>
+          <li><strong>Get an EIN</strong> by filing Form SS-4 by fax or phone — the online application needs an SSN or ITIN, which you do not have. The <a href="https://www.irs.gov/businesses/employer-identification-number" target="_blank" rel="noopener noreferrer" className="underline">IRS international EIN applicant route</a> is by phone or by faxing/mailing Form SS-4 when your principal place of business is outside the U.S.</li>
           <li><strong>Write an operating agreement</strong> — banks will ask for it.</li>
           <li><strong>Open a US bank account</strong> — usually in person, with your passport, formation documents, EIN letter, and operating agreement.</li>
           <li><strong>File taxes every year</strong> — including Form 5472 with a pro forma Form 1120 if the LLC is foreign-owned and disregarded.</li>
@@ -141,14 +141,14 @@ export default function NonResidentLlcPage() {
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-semibold text-[#102A43]">The Form 5472 trap</h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          A foreign-owned single-member LLC is a “disregarded entity” for US tax purposes, which sounds like it means no filing. It means the opposite: the LLC must file Form 5472 with a pro forma Form 1120 each year, reporting reportable transactions with its foreign owner — including the initial capital contribution. The penalty is $25,000 per year for a missing or incomplete filing. Many non-resident owners learn about this only when the penalty letter arrives. If your LLC has a foreign owner, put this on your calendar before anything else.
+          A foreign-owned single-member LLC is a “disregarded entity” for US tax purposes, which sounds like it means no filing. It means the opposite: the LLC must file Form 5472 with a pro forma Form 1120 each year, reporting reportable transactions with its foreign owner — including the initial capital contribution. The penalty is $25,000 per year for a missing or incomplete filing, per the <a href="https://www.irs.gov/pub/irs-pdf/i5472.pdf" target="_blank" rel="noopener noreferrer" className="underline">IRS Instructions for Form 5472</a>, which also set out the pro forma Form 1120 requirement for a foreign-owned disregarded entity. Many non-resident owners learn about this only when the penalty letter arrives. If your LLC has a foreign owner, put this on your calendar before anything else.
         </p>
       </section>
 
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-semibold text-[#102A43]">EIN vs ITIN, in one paragraph</h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          The EIN is the LLC’s tax number; the ITIN is a personal tax number for an individual who cannot get an SSN. Most foreign owners need the EIN and never need an ITIN. You need an ITIN only if you personally must file a US tax return — for example, if you are the owner of a disregarded-entity LLC with US-source income to report. Do not apply for an ITIN “just in case”; it adds paperwork and a months-long wait for no benefit.
+          The EIN is the LLC’s tax number; the ITIN is a personal tax number for an individual who cannot get an SSN. Most foreign owners need the EIN and never need an ITIN. The <a href="https://www.irs.gov/tin/itin/individual-taxpayer-identification-number-itin" target="_blank" rel="noopener noreferrer" className="underline">IRS</a> issues an ITIN only where there is a federal tax purpose and you are not eligible for an SSN — in practice, you need an ITIN only if you personally must file a US tax return — for example, if you are the owner of a disregarded-entity LLC with US-source income to report. Do not apply for an ITIN “just in case”; it adds paperwork and a months-long wait for no benefit.
         </p>
       </section>
 
@@ -198,6 +198,21 @@ export default function NonResidentLlcPage() {
             </details>
           ))}
         </div>
+      </section>
+
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 text-sm space-y-2 text-slate-700">
+          <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc" target="_blank" rel="noopener noreferrer" className="underline">Internal Revenue Service — Limited liability company (LLC)</a> — most states do not restrict LLC ownership; members may include foreign entities (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/businesses/employer-identification-number" target="_blank" rel="noopener noreferrer" className="underline">Internal Revenue Service — Employer identification number</a> — international EIN applicants applying by phone or Form SS-4 by fax/mail; fax turnaround of about 4 business days (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/pub/irs-pdf/i5472.pdf" target="_blank" rel="noopener noreferrer" className="underline">Internal Revenue Service — Instructions for Form 5472</a> — foreign-owned disregarded entity filing Form 5472 with a pro forma Form 1120 and the $25,000 penalty (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/tin/itin/individual-taxpayer-identification-number-itin" target="_blank" rel="noopener noreferrer" className="underline">Internal Revenue Service — Individual taxpayer identification number (ITIN)</a> — ITIN issued only for a federal tax purpose where the person is not eligible for an SSN; it does not change immigration status or authorise work (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Forms/Business/FLLC/FLLC-ArticlesDomestication.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State — Foreign LLC Articles of Domestication</a> — registered agent must have a physical address in Wyoming; a PO Box alone is not acceptable (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-700">
+          See also: <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link> · <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

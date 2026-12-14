@@ -180,7 +180,7 @@ test("computed fee facts the narratives rely on", () => {
   assert.equal(minFormation.state, "Montana");
   assert.equal(minFormation.formationFee, 35);
   assert.equal(maxFormation.state, "Massachusetts");
-  assert.equal(maxFormation.formationFee, 500);
+  assert.equal(maxFormation.formationFee, 520);
   const fees = withFormation.map((s) => s.formationFee ?? 0).sort((a, b) => a - b);
   const median =
     fees.length % 2 === 1
@@ -193,7 +193,7 @@ test("computed fee facts the narratives rely on", () => {
   assert.equal(byFiveYear[0].fee.state, "Missouri");
   assert.equal(byFiveYear[0].total, 45);
   assert.equal(byFiveYear[byFiveYear.length - 1].fee.state, "California");
-  assert.equal(byFiveYear[byFiveYear.length - 1].total, 4130);
+  assert.equal(byFiveYear[byFiveYear.length - 1].total, 3730);
   assert.equal(calculateFiveYearStateCost(getStateBySlug("delaware")), 2110);
   assert.equal(getStateBySlug("delaware").franchiseTax, 400);
   assert.equal(getStateBySlug("alabama").formationFee, 200);

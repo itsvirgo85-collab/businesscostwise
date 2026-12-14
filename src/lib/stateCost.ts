@@ -20,6 +20,30 @@ function safeNonNegativeAmount(value: number): number {
   return Number.isFinite(value) ? Math.max(0, value) : 0;
 }
 
+/** How the formation filing is submitted. Dataset totals use "online". */
+export type FilingMethod = "online" | "mail";
+
+/**
+ * Formation fee for the chosen filing method. A mail fee is only used where
+ * a different mail/paper fee is stored in the verified data; otherwise the
+ * online fee is returned — a mail fee is never invented.
+ */
+export function formationFeeForMethod(state: StateFee, method: FilingMethod = "online"): number {
+  if (method === "mail" && state.formationFeeMail != null) {
+    return safeNonNegativeAmount(state.formationFeeMail);
+  }
+  return safeNonNegativeAmount(state.formationFee ?? 0);
+}
+
+/**
+ * Mail minus online formation fee, or null where no different mail fee is
+ * published in the verified data. Negative means mail is cheaper.
+ */
+export function mailFormationFeeDifference(state: StateFee): number | null {
+  if (state.formationFeeMail == null || state.formationFee == null) return null;
+  return state.formationFeeMail - state.formationFee;
+}
+
 /** Calculate optional user-entered costs without allowing negative or non-finite amounts. */
 export function calculateOptionalCosts(inputs: OptionalCostInputs): OptionalCostBreakdown {
   return {
@@ -39,19 +63,31 @@ export function calculateOptionalCosts(inputs: OptionalCostInputs): OptionalCost
  * initial filing during year one (for example, California's initial Statement
  * of Information due within 90 days). Variable taxes are not guessed.
  */
-export function calculateRecurringStateFees(state: StateFee, years: 1 | 3 | 5): number {
-  const currentYear = new Date().getFullYear();
+export function calculateRecurringStateFees(
+  state: StateFee,
+  years: 1 | 3 | 5,
+  // Totals are 2027-planning figures (dataset checked 14 Dec 2026): the
+  // projection starts in 2027 until the calendar passes it, so announced
+  // 2027 changes (CA SB 122, MT waiver, MI fee drop) are counted correctly.
+  referenceYear: number = Math.max(new Date().getFullYear(), 2027),
+): number {
   let annualReportOrFee = 0;
   if (state.annualFrequency === "annual") {
     const firstBillableYear = state.annualFeeFirstYearExempt ? 1 : 0;
     for (let offset = firstBillableYear; offset < years; offset += 1) {
-      const projectedYear = currentYear + offset;
+      const projectedYear = referenceYear + offset;
       const waiverApplies =
         state.annualFeeWaiverThroughYear != null &&
         projectedYear <= state.annualFeeWaiverThroughYear;
+      const changeApplies =
+        state.annualFeeChangeYear != null && projectedYear > state.annualFeeChangeYear;
       const fee = waiverApplies
         ? (state.annualFee ?? 0)
-        : (state.annualFeeAfterWaiver ?? state.annualFee ?? 0);
+        : changeApplies
+          ? (state.annualFeeAfterChange ?? state.annualFee ?? 0)
+          : state.annualFeeWaiverThroughYear != null
+            ? (state.annualFeeAfterWaiver ?? state.annualFee ?? 0)
+            : (state.annualFee ?? 0);
       annualReportOrFee += fee;
     }
   }
@@ -63,13 +99,41 @@ export function calculateRecurringStateFees(state: StateFee, years: 1 | 3 | 5): 
         : Math.floor(years / 2)
       : 0;
   const biennialReport = (state.annualFee ?? 0) * biennialPayments;
-  const annualEntityTax = (state.franchiseTax ?? 0) * years;
+  const firstYearTaxApplies =
+    state.franchiseTaxFirstYear != null &&
+    referenceYear >= (state.franchiseTaxFirstYearFromYear ?? referenceYear) &&
+    referenceYear <= (state.franchiseTaxFirstYearThroughYear ?? referenceYear);
+  const annualEntityTax =
+    (state.franchiseTax ?? 0) * years -
+    (firstYearTaxApplies ? (state.franchiseTax ?? 0) - (state.franchiseTaxFirstYear ?? 0) : 0);
 
   return annualReportOrFee + biennialReport + annualEntityTax;
 }
 
-export function calculateFiveYearStateCost(state: StateFee): number {
-  return (state.formationFee ?? 0) + calculateRecurringStateFees(state, 5);
+/**
+ * Minimum state fees over the horizon for the chosen filing method.
+ * Only the formation fee changes with method; recurring fees are counted
+ * the same way the dataset methodology counts them (online basis).
+ * Default "online" reproduces the dataset totals exactly.
+ */
+export function calculateStateCost(
+  state: StateFee,
+  years: 1 | 3 | 5,
+  method: FilingMethod = "online",
+): number {
+  return (
+    formationFeeForMethod(state, method) +
+    (state.requiredWithFormation ?? 0) +
+    calculateRecurringStateFees(state, years)
+  );
+}
+
+export function calculateFirstYearStateCost(state: StateFee, method: FilingMethod = "online"): number {
+  return calculateStateCost(state, 1, method);
+}
+
+export function calculateFiveYearStateCost(state: StateFee, method: FilingMethod = "online"): number {
+  return calculateStateCost(state, 5, method);
 }
 
 export interface RenewalSummary {

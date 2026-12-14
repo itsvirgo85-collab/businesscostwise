@@ -30,7 +30,7 @@ export default function AboutPage() {
     {
       question: "Who built Get LLC Cost Calculator?",
       answer:
-        "Get LLC Cost Calculator was founded by an independent researcher and product builder who repeatedly saw founders struggling to compare real LLC costs across states. The site exists so people can find clear, source-linked fee data and plain-language guides in one place.",
+        "Get LLC Cost Calculator was founded by an independent content creator, blogger and digital builder who repeatedly saw founders struggling to compare real LLC costs across states. The site exists so people can find clear, source-linked fee data and plain-language guides in one place.",
     },
     {
       question: "What is Get LLC Cost Calculator?",
@@ -70,8 +70,39 @@ export default function AboutPage() {
       "@id": "https://www.getllccostcalculator.com/#organization",
     },
     description:
-      "Independent researcher and product builder who created Get LLC Cost Calculator to give founders one trustworthy place for verified US LLC formation costs and structure guides.",
+      "Independent content creator, blogger and digital builder with approximately seven years of content-writing experience. Founder of Get LLC Cost Calculator, a resource for verified US LLC formation costs and structure guides.",
   };
+
+  const authorAreas = [
+    {
+      title: "Content Writing & Digital Publishing",
+      body: "Approximately seven years of content-writing experience, with an interest in producing informative articles, website content, educational resources and reader-focused digital publications.",
+    },
+    {
+      title: "Search Engine Optimization (SEO)",
+      body: "Practical experience and ongoing learning in on-page SEO, content optimization, search intent analysis, topical relevance, internal linking, website structure and organic search visibility.",
+    },
+    {
+      title: "Keyword Research & Search Intent Analysis",
+      body: "Exploring keyword opportunities, search trends, long-tail keywords, keyword clustering, competitor content and search intent to identify topics that can serve readers’ needs.",
+    },
+    {
+      title: "Niche Research & Content Strategy",
+      body: "Researching website niches, analyzing search competition, discovering underserved topics, evaluating content opportunities and planning focused content structures.",
+    },
+    {
+      title: "Website Development & Blogging",
+      body: "Building and managing websites, working with web technologies, publishing content, improving website usability and exploring lightweight web-based solutions.",
+    },
+    {
+      title: "Online Calculators & Practical Digital Tools",
+      body: "Developing free online calculators and interactive tools designed to simplify everyday calculations and provide accessible solutions to common user problems.",
+    },
+    {
+      title: "Content Research & Information Analysis",
+      body: "Researching information from relevant sources, organizing findings, reviewing available evidence, and presenting complex subjects in a straightforward and understandable format.",
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -105,8 +136,36 @@ export default function AboutPage() {
 
       <section className="mt-12">
         <h2 className="text-2xl font-bold text-[#102A43]">About the author</h2>
+        <p className="mt-3 text-lg font-semibold text-[#102A43]">Founder & Editor</p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          Get LLC Cost Calculator is maintained by an independent researcher and product builder focused on practical tools for small-business decisions. The work centers on official state fee schedules, clear documentation of what is and is not included in cost estimates, and continuous improvement of the guides people use most.
+          The author is an independent content creator, blogger and digital builder with approximately seven years of experience in content writing across various offline projects. His professional journey began with developing written content, organizing information and communicating ideas in a clear and engaging way. Over time, his interest in research, technology and digital publishing led him to expand his work into website development, blogging, and search engine optimization (SEO).
+        </p>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Today, his work revolves around content creation, SEO research, keyword analysis, niche research and developing practical online resources. Through continuous learning and hands-on projects, he has gained experience in understanding search intent, researching competitive topics, identifying content opportunities and creating websites designed around users’ information needs.
+        </p>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          On this site, that research approach is applied to US LLC costs: state fees are checked against official state sources and linked, so readers can verify every figure themselves.
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold text-[#102A43]">Areas of interest and practical experience</h3>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {authorAreas.map((area) => (
+            <div key={area.title} className="rounded-xl border border-slate-200 bg-white p-5">
+              <h4 className="font-semibold text-[#102A43]">{area.title}</h4>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{area.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="mt-8 text-xl font-bold text-[#102A43]">Professional approach</h3>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          He believes that useful digital content should prioritize accuracy, clarity, transparency, and user experience. Rather than focusing exclusively on search engine rankings, he values creating resources that answer genuine questions and help readers understand the subjects they are exploring.
+        </p>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          His approach combines writing experience, research, practical website development and continuous learning. He regularly explores evolving SEO practices, digital publishing techniques, web technologies, and new opportunities to create useful online resources.
+        </p>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Through his websites and independent projects, he aims to make information more accessible, simplify everyday tasks and build practical digital resources that provide lasting value to readers.
         </p>
       </section>
 

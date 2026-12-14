@@ -63,7 +63,7 @@ export default function UsLlcCostFromNewZealandPage() {
         headline="US LLC Cost from New Zealand (2026) — Official Fees in NZD"
         description="Forming a US LLC from New Zealand? Year-1 and 5-year costs in NZD for Wyoming, Delaware and New Mexico, the NZ$118.74 benchmark, and agency fees in the hundreds."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-cost-from-new-zealand"
       />
 
@@ -94,7 +94,7 @@ export default function UsLlcCostFromNewZealandPage() {
           intro="Wyoming is the starting point below: the state this guide works through first, with a $60 annual report plus the agent. Switch to New Mexico or Delaware to compare."
           stateNote="Wyoming, New Mexico and Delaware are the three states this guide prices. The full calculator covers all fifty."
           currencyNote={`Default rate NZ$${f.rate} per $1, as of ${FX_RATE_DATE} (Bank of England spot rates and Federal Reserve H.10). Converted figures are estimates — the calculator lets you swap in the rate your bank actually gives you.`}
-          einNote="The IRS charges $0 for an EIN: file Form SS-4 by fax or mail with “Foreign” on Line 7b. No SSN is needed, and no third-party service is required."
+          einNote="The IRS charges $0 for an EIN: file Form SS-4 by fax or mail with “Foreign” on Line 7d. No SSN is needed, and no third-party service is required."
           agentHint="Agents typically charge $99–$199 a year, and $125 is the default in the calculator."
           excludesBody="Taxes, bank fees, operating-agreement drafting and professional advice are not included. This tool shows operational and published state filing fees only — consult a qualified New Zealand tax or legal adviser regarding IRD and cross-border compliance, as the disclaimer below notes."
           resultNote={`Converted at NZ$${f.rate} per $1 (${FX_RATE_DATE}). State fees are from verified state data; dollar figures are estimates.`}
@@ -106,6 +106,9 @@ export default function UsLlcCostFromNewZealandPage() {
         />
       </div>
 
+      <p className="mt-6 max-w-3xl text-sm text-slate-500">
+        The EIN itself is $0: the <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">IRS Instructions for Form SS-4</a> cover applying by fax or mail, with “Foreign” on Line 7d where the responsible party has no SSN or ITIN.
+      </p>
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
         The calculator above covers Wyoming, Delaware and New Mexico in NZD. For the full version, open the <Link href="/tools/non-resident-llc-cost-calculator?currency=NZD" className="text-[#1769AA] hover:underline">Non-Resident LLC Cost Calculator in NZD</Link> — it covers every state and lets you adjust the agent price, the exchange rate and the EIN option. The general <Link href="/guides/non-resident-llc" className="text-[#1769AA] hover:underline">non-resident LLC guide</Link> covers the filing steps in order.
       </p>
@@ -124,8 +127,7 @@ export default function UsLlcCostFromNewZealandPage() {
           How this compares with forming a company in New Zealand
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          For scale, the New Zealand Companies Office charges NZ$118.74 plus
-          GST to incorporate a company (NZ$136.55 including GST), NZ$10 plus
+          For scale, the <a href="https://companies-register.companiesoffice.govt.nz/help-centre/managing-your-online-account/schedule-of-fees/" target="_blank" rel="noopener noreferrer" className="underline">New Zealand Companies Office charges NZ$118.74 plus GST</a> to incorporate a company (NZ$136.55 including GST), NZ$10 plus
           GST to reserve a company name (NZ$11.50 including GST), and NZ$49.74
           plus GST a year for the annual return (NZ$57.20 including GST).
           MBIE reviewed these fees in 2025, but no new amounts had been
@@ -133,7 +135,7 @@ export default function UsLlcCostFromNewZealandPage() {
           of fees on the day you file, in case it has moved.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-        On the home side, a New Zealand company pays NZ$49.74 plus GST a year for its annual return. A Wyoming LLC pays a {f.wyAnnualReport} annual report plus the agent, and a New Mexico LLC pays no annual report at all — the {f.agentPerYear}-a-year agent is the only line that repeats every year, and it is the one a New Zealand founder cannot drop, because a foreign address does not qualify.
+        On the home side, a New Zealand company pays NZ$49.74 plus GST a year for its annual return. <a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">A Wyoming LLC pays a {f.wyAnnualReport} annual report</a> plus the agent, and a New Mexico LLC pays no annual report at all — the {f.agentPerYear}-a-year agent is the only line that repeats every year, and it is the one a New Zealand founder cannot drop, because a foreign address does not qualify.
        Strip the agent out and five years of state fees alone are {f.nmFiveYearStateOnly} in New Mexico, {f.wyFiveYearStateOnly} in Wyoming and {f.deFiveYearStateOnly} in Delaware; the Delaware gap is its {f.deAnnualTax} yearly tax, not the formation fee.</p>
       <p className="mt-3 text-slate-700 leading-relaxed">
         One New Zealand-side line the US fee tables do not cover: the IRD treats a US LLC as a foreign company, and it can fall under New Zealand’s controlled foreign company (CFC) rules — check with a qualified New Zealand tax adviser before you choose a structure.
@@ -186,7 +188,7 @@ export default function UsLlcCostFromNewZealandPage() {
       </section>
 
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
-        When you compare quotes, check the Delaware line: several guides still show the old $300 annual tax, but Delaware charges {f.deAnnualTax} a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
+        When you compare quotes, check the Delaware line: several guides still show the old $300 annual tax, but <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware charges {f.deAnnualTax}</a> a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
       </p>
 
             <section className="mt-12 max-w-3xl">
@@ -204,6 +206,19 @@ export default function UsLlcCostFromNewZealandPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://companies-register.companiesoffice.govt.nz/help-centre/managing-your-online-account/schedule-of-fees/" target="_blank" rel="noopener noreferrer" className="underline">New Zealand Companies Office, schedule of fees</a> — NZ$118.74 plus GST company incorporation, NZ$10 plus GST name reservation and NZ$49.74 plus GST annual return (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">IRS, Instructions for Form SS-4</a> — EIN application by fax or mail, with “foreign” on Line 7d if the responsible party has no SSN or ITIN and is ineligible for one (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — $100 Articles of Organization and $60 minimum annual report license tax for an LLC (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC/LP/GP tax instructions</a> — $400 annual LLC tax due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          See also the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>, our <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link>, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

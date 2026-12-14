@@ -7,21 +7,21 @@ import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: { absolute: "LLC Cost by State 2026 — All 50 States + DC" },
+  title: { absolute: "LLC Cost by State 2027 — All 50 States + DC" },
   description:
     "LLC costs by state for all 50 states + DC: verified formation fees and recurring annual or biennial costs, with official source links and multi-year context.",
   alternates: { canonical: "/llc-cost-by-state" },
   openGraph: {
-    title: "LLC Cost by State 2026 — All 50 States + DC",
+    title: "LLC Cost by State 2027 — All 50 States + DC",
     description:
       "LLC costs by state for all 50 states + DC: verified formation fees and recurring annual or biennial costs, with official source links and multi-year context.",
     type: "article",
     url: "/llc-cost-by-state",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "LLC Costs by State 2026 — All 50 States + DC" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "LLC Costs by State 2027 — All 50 States + DC" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LLC Cost by State 2026 — All 50 States + DC",
+    title: "LLC Cost by State 2027 — All 50 States + DC",
     description:
       "LLC costs by state for all 50 states + DC: verified formation fees and recurring annual or biennial costs, with official source links and multi-year context.",
     images: ["/twitter-image"],
@@ -144,7 +144,7 @@ export default function LLCCostByStatePage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        LLC Cost by State (2026)
+        LLC Cost by State (2027)
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
@@ -216,6 +216,12 @@ export default function LLCCostByStatePage() {
           className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-[#1769AA]"
         >
           Most expensive states
+        </Link>
+        <Link
+          href="/llc-fees-2027-dataset"
+          className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-[#1769AA]"
+        >
+          2027 fee dataset (CSV)
         </Link>
         <Link
           href="/hidden-costs-of-forming-an-llc"

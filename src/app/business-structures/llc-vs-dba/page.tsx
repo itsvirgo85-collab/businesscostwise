@@ -41,7 +41,7 @@ export default function LlcVsDbaPage() {
     {
       question: "How much does a DBA cost?",
       answer:
-        "Usually $10–$100 to register with your county or state, depending on where you are. Compare that with LLC formation fees of $35–$500 plus annual costs. A DBA is cheaper because it does almost nothing — it is a name registration, not a legal entity.",
+        "Usually $10–$100 to register with your county or state, depending on where you are. Compare that with LLC formation fees of $35–$520 plus annual costs. A DBA is cheaper because it does almost nothing — it is a name registration, not a legal entity.",
     },
     {
       question: "Does a DBA protect my personal assets?",
@@ -91,7 +91,7 @@ export default function LlcVsDbaPage() {
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">What it is</td><td className="py-2 pr-4">A separate legal entity</td><td className="py-2">A registered trade name</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Liability protection</td><td className="py-2 pr-4">Yes — personal assets are generally shielded</td><td className="py-2">None</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Taxes</td><td className="py-2 pr-4">Pass-through by default; can elect S-corp</td><td className="py-2">No change — taxed as you are now</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Typical cost</td><td className="py-2 pr-4">$35–$500 to form, plus annual fees</td><td className="py-2">$10–$100 to register</td></tr>
+              <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Typical cost</td><td className="py-2 pr-4">$35–$520 to form, plus annual fees</td><td className="py-2">$10–$100 to register</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Business bank account</td><td className="py-2 pr-4">Yes, in the LLC’s name</td><td className="py-2">Usually yes, under your name + DBA</td></tr>
               <tr><td className="py-2 pr-4 font-medium">Name protection</td><td className="py-2 pr-4">Name reserved in your state</td><td className="py-2">Lets you use the name; does not stop others using it elsewhere</td></tr>
             </tbody>

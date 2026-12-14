@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STATE_FEES } from "@/data/stateFees";
+import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: { absolute: "Cheapest States to Form an LLC — 5-Year Cost Rankings" },
+  title: { absolute: "Cheapest States to Form an LLC 2027 — 5-Year Cost Rankings" },
   description:
-    "Cheapest states to form an LLC in 2026, ranked by formation fees and 5-year totals. Compare recurring costs and official sources before you file your paperwork.",
+    "Cheapest states to form an LLC in 2027, ranked by formation fees and 5-year totals. Compare recurring costs and official sources before you file your paperwork.",
   alternates: { canonical: "/cheapest-states-to-form-an-llc" },
   openGraph: {
-    title: "Cheapest States to Form an LLC — 5-Year Cost Rankings",
+    title: "Cheapest States to Form an LLC 2027 — 5-Year Cost Rankings",
     description:
-      "Cheapest states to form an LLC in 2026, ranked by formation fees and 5-year totals. Compare recurring costs and official sources before you file your paperwork.",
+      "Cheapest states to form an LLC in 2027, ranked by formation fees and 5-year totals. Compare recurring costs and official sources before you file your paperwork.",
     type: "article",
     url: "/cheapest-states-to-form-an-llc",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Cheapest States to Form an LLC in 2026" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Cheapest States to Form an LLC in 2027" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cheapest States to Form an LLC — 5-Year Cost Rankings",
+    title: "Cheapest States to Form an LLC 2027 — 5-Year Cost Rankings",
     description:
-      "Cheapest states to form an LLC in 2026, ranked by formation fees and 5-year totals. Compare recurring costs and official sources before you file your paperwork.",
+      "Cheapest states to form an LLC in 2027, ranked by formation fees and 5-year totals. Compare recurring costs and official sources before you file your paperwork.",
     images: ["/twitter-image"],
   },
 };
@@ -31,30 +32,18 @@ export default function CheapestStatesPage() {
 
   const byFormation = [...verified].sort((a, b) => (a.formationFee ?? 999) - (b.formationFee ?? 999));
 
-  const withFiveYear = verified.map((s) => {
-    const formation = s.formationFee ?? 0;
-    let yearly = 0;
-    if (s.annualFrequency === "annual") {
-      yearly = s.annualFee ?? 0;
-      if (s.franchiseTax) yearly += s.franchiseTax;
-    } else if (s.annualFrequency === "biennial") {
-      yearly = (s.annualFee ?? 0) / 2;
-    } else if (s.franchiseTax) {
-      // States with no annual/biennial report but a yearly franchise/entity tax
-      // (e.g. Delaware’s $400 annual LLC tax).
-      yearly = s.franchiseTax;
-    }
-    if (s.slug === "california" && s.franchiseTax) yearly = s.franchiseTax + (s.annualFee ?? 0);
-    const fiveYear = formation + yearly * 5;
-    return { ...s, yearlyApprox: yearly, fiveYear };
-  });
+  const withFiveYear = verified.map((s) => ({
+    ...s,
+    yearlyApprox: calculateRecurringStateFees(s, 5) / 5,
+    fiveYear: calculateFiveYearStateCost(s),
+  }));
 
   const byFiveYear = [...withFiveYear].sort((a, b) => a.fiveYear - b.fiveYear).slice(0, 12);
   const topCheapestFormation = byFormation.slice(0, 10);
 
   const faqs = [
     {
-      question: "What is the cheapest state to form an LLC in 2026?",
+      question: "What is the cheapest state to form an LLC in 2027?",
       answer:
         "Montana currently has one of the lowest official formation fees at $35. Several other states charge $40–$50. The cheapest states for long-term ownership are often those with little or no annual report fee. Always confirm on the official state website.",
     },
@@ -97,7 +86,7 @@ export default function CheapestStatesPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        Cheapest States to Form an LLC in 2026
+        Cheapest States to Form an LLC in 2027
       </h1>
 
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">
@@ -105,12 +94,16 @@ export default function CheapestStatesPage() {
       </p>
 
       <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-        <strong>Important:</strong> A low formation fee does not always mean the lowest total cost. California charges only about $70 to form but $800 per year in franchise tax. Always check the recurring column and confirm on the official state website before filing.
+        <strong>Important:</strong> A low formation fee does not always mean the lowest total cost. California charges only about $70 to form but $800 a year in annual LLC tax ($400 in the first taxable year for 2027–2029 formations under SB 122). Always check the recurring column and confirm on the official state website before filing.
       </div>
 
       <p className="mt-4 text-sm text-slate-500">
         <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">
           How we source and verify fees →
+        </Link>{" "}
+        ·{" "}
+        <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+          Download the 2027 fee dataset (CSV/JSON) →
         </Link>
       </p>
 

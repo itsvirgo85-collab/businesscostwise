@@ -63,7 +63,7 @@ export default function UsLlcCostFromSingaporePage() {
         headline="US LLC Cost from Singapore (2026) — Filing Fees in SGD"
         description="Forming a US LLC from Singapore? Year-1 and 5-year costs in SGD for Wyoming, Delaware and New Mexico, the ACRA S$315 benchmark, and US LLC dissolution costs."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-cost-from-singapore"
       />
 
@@ -80,7 +80,7 @@ export default function UsLlcCostFromSingaporePage() {
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
-        Incorporating in Singapore means ACRA, a locally resident director, and a company secretary — S$315 in government fees before any of that. A US LLC needs none of those three: no resident director, no secretary, no name-application step. The calculator below is pre-loaded in Singapore dollars with Wyoming, so Year-1 and 5-year totals are in SGD.
+        Incorporating in Singapore means ACRA, a locally resident director, and a company secretary — <a href="https://www.acra.gov.sg/register/public-accounting-entity/public-accounting-corporation/registering/" target="_blank" rel="noopener noreferrer" className="underline">S$315 in government fees</a> before any of that. A US LLC needs none of those three: no resident director, no secretary, no name-application step. The calculator below is pre-loaded in Singapore dollars with Wyoming, so Year-1 and 5-year totals are in SGD.
       </p>
 
       <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
@@ -94,7 +94,7 @@ export default function UsLlcCostFromSingaporePage() {
           intro="Wyoming is the starting point below. Switch to New Mexico in the buttons to see the state that files no annual return at all — the agent is its only yearly line — or to Delaware to compare."
           stateNote="The three states priced here are Wyoming, New Mexico and Delaware; the full calculator covers all fifty."
           currencyNote={`Default rate ${f.rate} SGD per $1, as of ${FX_RATE_DATE} (Bank of England spot rates and Federal Reserve H.10). Converted figures are estimates — the calculator lets you overwrite the rate.`}
-          einNote="An EIN costs $0 from the IRS: file Form SS-4 by fax or mail, writing “Foreign” on Line 7b if you have no SSN. The online application needs an SSN or ITIN."
+          einNote="An EIN costs $0 from the IRS: file Form SS-4 by fax or mail, writing “Foreign” on Line 7d if you have no SSN. The online application needs an SSN or ITIN."
           agentHint="Typical range: $99–$199 per year. The calculator's default is $125."
           excludesBody="Taxes, bank fees, operating-agreement drafting and professional advice are not included. This tool shows operational and published state filing fees only — consult a qualified Singapore tax or legal adviser regarding IRAS and cross-border compliance, as the disclaimer below notes."
           resultNote={`Converted at ${f.rate} SGD per $1 (${FX_RATE_DATE}). State fees are from verified state data; dollar figures are estimates.`}
@@ -159,7 +159,7 @@ export default function UsLlcCostFromSingaporePage() {
           How this compares with incorporating in Singapore
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          For scale, ACRA charges S$15 for a name application plus S$300 for
+          For scale, <a href="https://www.acra.gov.sg/resources/guides-forms/apply-for-new-business-entity-name/" target="_blank" rel="noopener noreferrer" className="underline">ACRA charges S$15 for a name application</a> plus S$300 for
           company registration — S$315 in total government fees — and S$60 a
           year for the annual return filing. A late annual return carries a
           penalty of S$300 if filed within 3 months of the due date, or S$600
@@ -175,11 +175,11 @@ export default function UsLlcCostFromSingaporePage() {
           The annual return you do not file
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          A Singapore company files a S$60 annual return with ACRA every year, and a late one carries a penalty of S$300 if filed within three months of the due date, or S$600 after that. The US side is thinner: a Wyoming LLC files a {f.wyAnnualReport} annual report and a New Mexico LLC files no annual report at all. The only yearly US line that never goes away is the registered agent — and a missed report can still bring a late fee, so the deadline is worth a calendar reminder.
+          A Singapore company files a S$60 annual return with ACRA every year, and a late one carries a <a href="https://www.acra.gov.sg/news-events/news-announcements/file-your-annual-lodgments-on-time/" target="_blank" rel="noopener noreferrer" className="underline">penalty of S$300 if filed within three months of the due date, or S$600 after that</a>. The US side is thinner: a <a href="https://sos.wyo.gov/Business/docs/businessfees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming LLC files a {f.wyAnnualReport} annual report</a> and a <a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico LLC files no annual report at all</a>. The only yearly US line that never goes away is the registered agent — and a missed report can still bring a late fee, so the deadline is worth a calendar reminder. The EIN is separate again: it is <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">free from the IRS</a> on Form SS-4 by fax or mail, with “Foreign” on Line 7d.
         </p>
       </section>
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
-        The Delaware line is the one rival quotes most often get wrong: several guides still show the old $300 annual tax, but Delaware charges {f.deAnnualTax} a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
+        The Delaware line is the one rival quotes most often get wrong: several guides still show the old $300 annual tax, but <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware charges {f.deAnnualTax} a year</a> for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
       </p>
 
       <section className="mt-12 max-w-3xl">
@@ -197,6 +197,20 @@ export default function UsLlcCostFromSingaporePage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://www.irs.gov/businesses/employer-identification-number" target="_blank" rel="noopener noreferrer" className="underline">IRS, Employer identification number</a> — an EIN is free direct from the IRS; applicants outside the US apply by phone, fax or mail on Form SS-4, writing “Foreign” on Line 7d of the current form (see the <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">Form SS-4 instructions</a>) (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/docs/businessfees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — Wyoming Articles of Organization $100 and annual report license tax $60 minimum (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC tax instructions</a> — Delaware LLC annual tax $400, due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+          <li><a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico Secretary of State, statutes governing business</a> — the New Mexico LLC Act (53-19-1 to 53-19-74 NMSA 1978); $50 Articles of Organization and no annual report fee in the Act&apos;s fee schedule (checked 14 Dec 2026).</li>
+          <li><a href="https://www.acra.gov.sg/resources/guides-forms/apply-for-new-business-entity-name/" target="_blank" rel="noopener noreferrer" className="underline">ACRA, Applying for a new business entity name</a> — S$15 name application fee; ACRA&apos;s fee breakdown puts local-company incorporation at S$300, S$315 in total (<a href="https://www.acra.gov.sg/register/public-accounting-entity/public-accounting-corporation/registering/" target="_blank" rel="noopener noreferrer" className="underline">ACRA registration fees</a>), and a late annual return penalty of S$300 within three months or S$600 after (<a href="https://www.acra.gov.sg/news-events/news-announcements/file-your-annual-lodgments-on-time/" target="_blank" rel="noopener noreferrer" className="underline">ACRA annual lodgment penalties</a>) (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          State fees on this page are also in the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>; how they are checked is on the <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link> page, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link> prices all fifty states.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

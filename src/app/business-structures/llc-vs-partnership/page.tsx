@@ -46,7 +46,7 @@ export default function LlcVsPartnershipPage() {
     {
       question: "Which is cheaper, an LLC or a partnership?",
       answer:
-        "A general partnership is cheaper to start — often $0 in state filing fees, since it can exist without any filing. An LLC costs $35–$500 to form plus annual fees. The LLC costs more because it buys something the partnership does not offer: limited liability for all members.",
+        "A general partnership is cheaper to start — often $0 in state filing fees, since it can exist without any filing. An LLC costs $35–$520 to form plus annual fees. The LLC costs more because it buys something the partnership does not offer: limited liability for all members.",
     },
     {
       question: "Do partnerships need an operating agreement?",
@@ -89,7 +89,7 @@ export default function LlcVsPartnershipPage() {
             </thead>
             <tbody className="text-slate-700">
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Liability</td><td className="py-2 pr-4">Members generally shielded</td><td className="py-2">Every partner personally liable — including for a partner’s mistakes</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Formation</td><td className="py-2 pr-4">File Articles of Organization ($35–$500)</td><td className="py-2">No filing needed in most states</td></tr>
+              <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Formation</td><td className="py-2 pr-4">File Articles of Organization ($35–$520)</td><td className="py-2">No filing needed in most states</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Default tax treatment</td><td className="py-2 pr-4">Partnership (pass-through)</td><td className="py-2">Partnership (pass-through)</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">S-corp election</td><td className="py-2 pr-4">Yes, with Form 2553</td><td className="py-2">No — must convert first</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">Governing document</td><td className="py-2 pr-4">Operating agreement</td><td className="py-2">Partnership agreement</td></tr>

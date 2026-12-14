@@ -40,7 +40,7 @@ export default function UsLlcCostFromIndiaPage() {
     },
     {
       question: "Can an Indian resident get a US EIN for ₹0 without an SSN?",
-      answer: `Yes. The IRS charges $0 (₹0) for an EIN: file Form SS-4 by fax or mail and write “Foreign” on Line 7b, since you have no SSN. No third-party filing fee is needed — agencies that charge for EIN filing are selling a convenience service for a free IRS form.`,
+      answer: `Yes. The IRS charges $0 (₹0) for an EIN: file Form SS-4 by fax or mail and write “Foreign” on Line 7d, since you have no SSN. No third-party filing fee is needed — agencies that charge for EIN filing are selling a convenience service for a free IRS form.`,
     },
     {
       question: "What is the difference between a registered agent address and a US virtual mailbox?",
@@ -63,7 +63,7 @@ export default function UsLlcCostFromIndiaPage() {
         headline="US LLC Cost from India (2026) — Filing Fees in INR"
         description="Forming a US LLC from India? Year-1 and 5-year costs in INR for Wyoming, Delaware and New Mexico, the MCA SPICe+ ₹0 benchmark, and a US EIN for ₹0 without an SSN."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-cost-from-india"
       />
 
@@ -80,7 +80,7 @@ export default function UsLlcCostFromIndiaPage() {
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
-        Incorporating in India runs through the MCA and its SPICe+ form — the government filing fee is ₹0 up to ₹15 lakh of authorised capital, plus stamp duty, a ₹1,000 name reservation and DSC charges. A US LLC has no stamp-duty layer and no DSC: the state filing fee plus a registered agent is the whole formation cost. The calculator below is pre-loaded in rupees with Wyoming, so Year-1 and 5-year totals are in INR.
+        Incorporating in India runs through the MCA and its SPICe+ form — the <a href="https://sansad.in/getFile/annex/270/AU381_Ff7hlQ.pdf?source=pqars" target="_blank" rel="noopener noreferrer" className="underline">government filing fee is ₹0 up to ₹15 lakh of authorised capital</a>, plus stamp duty, a ₹1,000 name reservation and DSC charges. A US LLC has no stamp-duty layer and no DSC: the state filing fee plus a registered agent is the whole formation cost. The calculator below is pre-loaded in rupees with Wyoming, so Year-1 and 5-year totals are in INR.
       </p>
 
       <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
@@ -94,7 +94,7 @@ export default function UsLlcCostFromIndiaPage() {
           intro="Wyoming is the starting point below because its yearly bill is a single $60 annual report plus the agent. Switch to Delaware or New Mexico with the buttons to see their totals in rupees."
           stateNote="Wyoming, Delaware and New Mexico are the three states this guide prices. The full calculator covers all fifty."
           currencyNote={`Default rate ${f.rate} INR per $1, as of ${FX_RATE_DATE} (Bank of England spot rates and Federal Reserve H.10). Converted figures are estimates — your bank's rate is the one that matters.`}
-          einNote="File IRS Form SS-4 by fax or mail and write “Foreign” where it asks for an SSN — no SSN or ITIN is needed. The IRS charges $0 for an EIN; agencies charge $75–$300 to file the same free form."
+          einNote="File IRS Form SS-4 by fax or mail and write “Foreign” on Line 7d — no SSN or ITIN is needed. The IRS charges $0 for an EIN; agencies charge $75–$300 to file the same free form."
           agentHint="Budget $99–$199 a year for the agent; the calculator is set to $125, the middle of the range."
           excludesBody="Taxes, bank fees, operating-agreement drafting and professional advice are not included. This tool shows operational and published state filing fees only — an Indian founder should still check FEMA and ODI rules with a qualified Chartered Accountant, as the disclaimer below notes."
           resultNote={`Converted at ${f.rate} INR per $1 (${FX_RATE_DATE}). State fees are from verified state data; the rupee figures are estimates.`}
@@ -173,7 +173,7 @@ export default function UsLlcCostFromIndiaPage() {
           a New Mexico LLC pays no annual report fee at all.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-        Yearly filings tell the same story. An Indian company files annual returns with the MCA every year; a Wyoming LLC files a {f.wyAnnualReport} annual report plus its agent, and a New Mexico LLC files no annual report at all. The agent ({f.agentPerYear} a year in the calculator) is the recurring line an Indian founder cannot drop, because a foreign address does not qualify as a registered office.
+        Yearly filings tell the same story. An Indian company files annual returns with the MCA every year; a <a href="https://sos.wyo.gov/Business/docs/businessfees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming LLC files a {f.wyAnnualReport} annual report</a> plus its agent, and a <a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico LLC files no annual report at all</a>. The agent ({f.agentPerYear} a year in the calculator) is the recurring line an Indian founder cannot drop, because a foreign address does not qualify as a registered office.
       </p>
       </section>
 
@@ -182,11 +182,11 @@ export default function UsLlcCostFromIndiaPage() {
           Paying US fees from India
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          The state filing fee and the agent are both paid in US dollars — usually by card or wire from an Indian bank, which converts the rupees at its own rate. Before you pay, set the calculator’s rate field to the rate your bank quotes, so the INR totals match the debit you will actually see. The agent renews in dollars once a year. The only other dollar payment in year one is the EIN — $0 from the IRS if you file Form SS-4 yourself.
+          The state filing fee and the agent are both paid in US dollars — usually by card or wire from an Indian bank, which converts the rupees at its own rate. Before you pay, set the calculator’s rate field to the rate your bank quotes, so the INR totals match the debit you will actually see. The agent renews in dollars once a year. The only other dollar payment in year one is the EIN — <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">$0 from the IRS if you file Form SS-4 yourself</a>.
         </p>
       </section>
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
-        The Delaware figure to check in any quote: several guides still show the old $300 annual tax, but Delaware charges {f.deAnnualTax} a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
+        The Delaware figure to check in any quote: several guides still show the old $300 annual tax, but <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware charges {f.deAnnualTax} a year</a> for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
       </p>
 
       <section className="mt-12 max-w-3xl">
@@ -204,6 +204,20 @@ export default function UsLlcCostFromIndiaPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://www.irs.gov/businesses/employer-identification-number" target="_blank" rel="noopener noreferrer" className="underline">IRS, Employer identification number</a> — an EIN is free direct from the IRS; applicants outside the US apply by phone, fax or mail on Form SS-4, writing “Foreign” on Line 7d of the current form (see the <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">Form SS-4 instructions</a>) (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/docs/businessfees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — Wyoming Articles of Organization $100 and annual report license tax $60 minimum (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC tax instructions</a> — Delaware LLC annual tax $400, due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+          <li><a href="https://www.sos.nm.gov/business-services/statutes-governing-business-in-nm/" target="_blank" rel="noopener noreferrer" className="underline">New Mexico Secretary of State, statutes governing business</a> — the New Mexico LLC Act (53-19-1 to 53-19-74 NMSA 1978); $50 Articles of Organization and no annual report fee in the Act&apos;s fee schedule (checked 14 Dec 2026).</li>
+          <li><a href="https://sansad.in/getFile/annex/270/AU381_Ff7hlQ.pdf?source=pqars" target="_blank" rel="noopener noreferrer" className="underline">Ministry of Corporate Affairs, Rajya Sabha Unstarred Question No. 381 (answered 3 Feb 2026)</a> — no fee for incorporation of a company with authorised capital up to ₹15 lakh; SPICe+ covers name reservation and incorporation (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          State fees on this page are also in the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>; how they are checked is on the <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link> page, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link> prices all fifty states.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

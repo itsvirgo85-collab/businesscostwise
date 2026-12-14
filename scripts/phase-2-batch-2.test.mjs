@@ -129,13 +129,13 @@ for (const [key, cfg] of Object.entries(PAGES)) {
     }
     if (key === "canada") {
       assert.match(src, /Corporations Canada/);
-      assert.match(src, /\$200 CAD to incorporate/);
+      assert.match(src, /\$200 CAD(<\/a>)? to incorporate/);
       assert.match(src, /\$12 a year for the annual return/);
       assert.match(src, /\$100 for express service/);
     }
     if (key === "australia") {
       assert.match(src, /ASIC/);
-      assert.match(src, /A\$636 to register/);
+      assert.match(src, /A\$636(<\/a>)? to register/);
       assert.match(src, /A\$342 a year for the annual review fee/);
       assert.match(src, /A\$52\n?\s*for voluntary deregistration/);
       assert.match(src, /Form 6010/);

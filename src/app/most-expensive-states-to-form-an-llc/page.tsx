@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STATE_FEES } from "@/data/stateFees";
+import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: { absolute: "Most Expensive States to Form an LLC 2026" },
+  title: { absolute: "Most Expensive States to Form an LLC 2027" },
   description:
-    "Most expensive states to form and keep an LLC in 2026: high formation fees, annual reports and franchise taxes, including California's $800 yearly tax.",
+    "Most expensive states to form and keep an LLC in 2027: high formation fees, annual reports and franchise taxes, including California's $800 yearly tax.",
   alternates: { canonical: "/most-expensive-states-to-form-an-llc" },
   openGraph: {
-    title: "Most Expensive States to Form an LLC 2026",
+    title: "Most Expensive States to Form an LLC 2027",
     description:
-      "Most expensive states to form and keep an LLC in 2026: high formation fees, annual reports and franchise taxes, including California's $800 yearly tax.",
+      "Most expensive states to form and keep an LLC in 2027: high formation fees, annual reports and franchise taxes, including California's $800 yearly tax.",
     type: "article",
     url: "/most-expensive-states-to-form-an-llc",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Most Expensive States to Form an LLC 2026" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Most Expensive States to Form an LLC 2027" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Most Expensive States to Form an LLC 2026",
+    title: "Most Expensive States to Form an LLC 2027",
     description:
-      "Most expensive states to form and keep an LLC in 2026: high formation fees, annual reports and franchise taxes, including California's $800 yearly tax.",
+      "Most expensive states to form and keep an LLC in 2027: high formation fees, annual reports and franchise taxes, including California's $800 yearly tax.",
     images: ["/twitter-image"],
   },
 };
@@ -33,23 +34,11 @@ export default function MostExpensiveStatesPage() {
     .sort((a, b) => (b.formationFee ?? 0) - (a.formationFee ?? 0))
     .slice(0, 12);
 
-  const withYearly = verified.map((s) => {
-    let yearly = 0;
-    if (s.annualFrequency === "annual") {
-      yearly = (s.annualFee ?? 0) + (s.franchiseTax ?? 0);
-    } else if (s.annualFrequency === "biennial") {
-      yearly = (s.annualFee ?? 0) / 2;
-    } else if (s.franchiseTax) {
-      // States with no annual/biennial report but a yearly franchise/entity tax
-      // (e.g. Delaware’s $400 annual LLC tax).
-      yearly = s.franchiseTax;
-    }
-    if (s.slug === "california") {
-      yearly = (s.franchiseTax ?? 800) + (s.annualFee ?? 0);
-    }
-    const fiveYear = (s.formationFee ?? 0) + yearly * 5;
-    return { ...s, yearly, fiveYear };
-  });
+  const withYearly = verified.map((s) => ({
+    ...s,
+    yearly: calculateRecurringStateFees(s, 5) / 5,
+    fiveYear: calculateFiveYearStateCost(s),
+  }));
 
   const byYearly = [...withYearly].sort((a, b) => b.yearly - a.yearly).slice(0, 12);
   const byFiveYear = [...withYearly].sort((a, b) => b.fiveYear - a.fiveYear).slice(0, 12);
@@ -94,7 +83,7 @@ export default function MostExpensiveStatesPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        Most Expensive States to Form & Keep an LLC (2026)
+        Most Expensive States to Form & Keep an LLC (2027)
       </h1>
 
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">
@@ -311,7 +300,7 @@ export default function MostExpensiveStatesPage() {
         <ul className="mt-3 space-y-2 text-sm">
           <li>
             <Link href="/cheapest-states-to-form-an-llc" className="text-[#1769AA] hover:underline">
-              Cheapest States to Form an LLC 2026
+              Cheapest States to Form an LLC 2027
             </Link>
           </li>
           <li>

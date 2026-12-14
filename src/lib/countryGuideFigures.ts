@@ -1,6 +1,6 @@
 import { getStateBySlug, STATE_FEES } from "../data/stateFees.ts";
 import { getDissolutionFee } from "../data/dissolutionFees.ts";
-import { calculateRecurringStateFees } from "./stateCost.ts";
+import { calculateFiveYearStateCost, calculateRecurringStateFees } from "./stateCost.ts";
 import {
   DEFAULT_AGENT_COST_PER_YEAR,
   FX_RATE_DATE,
@@ -83,7 +83,7 @@ function withAgentTotals(slug: string) {
 
 function stateOnlyFiveYear(slug: string): number {
   const state = getStateBySlug(slug)!;
-  return (state.formationFee ?? 0) + calculateRecurringStateFees(state, 5);
+  return calculateFiveYearStateCost(state);
 }
 
 export function countryGuideFigures(

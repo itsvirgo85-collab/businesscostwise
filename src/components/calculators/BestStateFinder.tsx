@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { STATE_FEES, type StateFee } from "@/data/stateFees";
-import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
+import { calculateFirstYearStateCost, calculateFiveYearStateCost } from "@/lib/stateCost";
 
 function parseNonNegative(value: string): number {
   if (value.trim() === "") return 0;
@@ -23,7 +23,7 @@ interface Recommendation {
 }
 
 function oneYearCost(s: StateFee): number {
-  return (s.formationFee ?? 0) + calculateRecurringStateFees(s, 1);
+  return calculateFirstYearStateCost(s);
 }
 
 export default function BestStateFinder() {

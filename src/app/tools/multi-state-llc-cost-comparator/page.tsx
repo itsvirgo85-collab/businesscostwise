@@ -54,11 +54,11 @@ export default function MultiStateComparatorPage() {
     },
     {
       question: "What is the cheapest state to form an LLC over five years?",
-      answer: "Missouri at $45, then Arizona, Mississippi and New Mexico at $50 each over five years, on our data. Texas is $300 over five years and Wyoming $400. California is the most expensive at $4,130. Run the comparator above with the 5-year view to see the full ranking for the states you are considering.",
+      answer: "Missouri at $45, then Arizona, Mississippi and New Mexico at $50 each over five years, on our data. Texas is $300 over five years and Wyoming $400. California is the most expensive at $3,730 for a 2027 formation. Run the comparator above with the 5-year view to see the full ranking for the states you are considering.",
     },
     {
       question: "How does LLC formation cost in California compare with Texas side by side?",
-      answer: "California costs $70 to form and $890 in year one ($800 franchise tax plus the $20 Statement of Information), reaching $4,130 over five years. Texas costs $300 to form, $0 a year after that, and $300 over five years. California costs about 14 times more over five years — but if you live and work in California, you would still have to register a Texas LLC as a foreign LLC in California and pay the $800 franchise tax anyway.",
+      answer: "California costs $70 to form and $490 in year one for a 2027 formation ($400 first-year annual tax under SB 122 plus the $20 Statement of Information), reaching $3,730 over five years. Texas costs $300 to form, $0 a year after that, and $300 over five years. California costs about 12 times more over five years — but if you live and work in California, you would still have to register a Texas LLC as a foreign LLC in California and pay the $800 franchise tax anyway.",
     },
     {
       question: "What is the best state to form an LLC for the lowest yearly cost?",

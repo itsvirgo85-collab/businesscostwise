@@ -28,12 +28,14 @@ test("Delaware annual LLC tax is counted in every projected year", () => {
   assert.equal(calculateFiveYearStateCost(de), 2110);
 });
 
-test("California initial biennial statement is counted in year one and then every two years", () => {
+test("California SB 122 first-year tax is $400 for 2027 formations, then $800", () => {
   const ca = state("California");
-  assert.equal(calculateRecurringStateFees(ca, 1), 820);
-  assert.equal(calculateRecurringStateFees(ca, 3), 2440);
-  assert.equal(calculateRecurringStateFees(ca, 5), 4060);
-  assert.equal(calculateFiveYearStateCost(ca), 4130);
+  assert.equal(ca.franchiseTaxFirstYear, 400);
+  // 2027 planning: $20 initial statement + $400 first-year tax in year 1.
+  assert.equal(calculateRecurringStateFees(ca, 1), 420);
+  assert.equal(calculateRecurringStateFees(ca, 3), 2040);
+  assert.equal(calculateRecurringStateFees(ca, 5), 3660);
+  assert.equal(calculateFiveYearStateCost(ca), 3730);
 });
 
 test("Arkansas franchise tax is counted once, not duplicated", () => {
@@ -72,10 +74,12 @@ test("Alabama Business Privilege Tax is disclosed as variable, not a flat $0", (
 
 test("Indiana and Kansas use their current 2026 filing fees and frequencies", () => {
   const inState = state("Indiana");
-  assert.equal(inState.formationFee, 100);
-  assert.equal(inState.annualFee, 20);
+  assert.equal(inState.formationFee, 95);
+  assert.equal(inState.formationFeeMail, 100);
+  assert.equal(inState.annualFee, 31);
   assert.equal(inState.annualFrequency, "biennial");
-  assert.equal(calculateFiveYearStateCost(inState), 140);
+  assert.match(inState.verificationNote, /CONFLICT/);
+  assert.equal(calculateFiveYearStateCost(inState), 157);
 
   const ks = state("Kansas");
   assert.equal(ks.formationFee, 85);
@@ -91,7 +95,8 @@ test("Louisiana 2026 formation fee and Hawaii online report fee are reflected", 
   assert.equal(calculateFiveYearStateCost(la), 300);
 
   const hi = state("Hawaii");
-  assert.equal(hi.formationFee, 51);
+  assert.equal(hi.formationFee, 50);
+  assert.equal(hi.requiredWithFormation, 1);
   assert.equal(hi.annualFee, 12.5);
   assert.equal(calculateFiveYearStateCost(hi), 113.5);
 });
@@ -103,9 +108,9 @@ test("Missouri, Nebraska and New Jersey use current online state filing fees", (
   assert.equal(calculateFiveYearStateCost(mo), 45);
 
   const ne = state("Nebraska");
-  assert.equal(ne.annualFee, 30);
+  assert.equal(ne.annualFee, 28);
   assert.equal(ne.annualFrequency, "biennial");
-  assert.equal(calculateFiveYearStateCost(ne), 160);
+  assert.equal(calculateFiveYearStateCost(ne), 156);
 
   const nj = state("New Jersey");
   assert.equal(nj.formationFee, 100);
@@ -117,10 +122,10 @@ test("Montana annual report waiver applies through 2027 and standard fee resumes
   const mt = state("Montana");
   assert.equal(mt.annualFee, 0);
   assert.equal(mt.annualFeeWaiverThroughYear, 2027);
-  assert.equal(mt.annualFeeAfterWaiver, 35);
-  const currentYear = new Date().getFullYear();
-  const expected = (years) => Array.from({ length: years }, (_, i) => currentYear + i)
-    .reduce((sum, year) => sum + (year <= 2027 ? 0 : 35), 0);
+  assert.equal(mt.annualFeeAfterWaiver, 20);
+  const referenceYear = Math.max(new Date().getFullYear(), 2027);
+  const expected = (years) => Array.from({ length: years }, (_, i) => referenceYear + i)
+    .reduce((sum, year) => sum + (year <= 2027 ? 0 : 20), 0);
   assert.equal(calculateRecurringStateFees(mt, 1), expected(1));
   assert.equal(calculateRecurringStateFees(mt, 3), expected(3));
   assert.equal(calculateRecurringStateFees(mt, 5), expected(5));
@@ -133,9 +138,10 @@ test("Vermont, Washington and Wisconsin use current state fee schedules", () => 
   assert.equal(calculateFiveYearStateCost(vt), 380);
 
   const wa = state("Washington");
-  assert.equal(wa.formationFee, 180);
+  assert.equal(wa.formationFee, 200);
+  assert.equal(wa.formationFeeMail, 180);
   assert.equal(wa.annualFee, 70);
-  assert.equal(calculateFiveYearStateCost(wa), 530);
+  assert.equal(calculateFiveYearStateCost(wa), 550);
 
   const wi = state("Wisconsin");
   assert.equal(wi.formationFee, 130);
@@ -167,8 +173,9 @@ test("Rhode Island annual report is not charged in the formation year", () => {
   const ri = state("Rhode Island");
   assert.equal(ri.annualFeeFirstYearExempt, true);
   assert.equal(calculateRecurringStateFees(ri, 1), 400);
-  assert.equal(calculateRecurringStateFees(ri, 5), 2200);
-  assert.equal(calculateFiveYearStateCost(ri), 2350);
+  assert.equal(ri.annualFee, 52.5);
+  assert.equal(calculateRecurringStateFees(ri, 5), 2210);
+  assert.equal(calculateFiveYearStateCost(ri), 2360);
 });
 
 test("state fee dataset has unique records and official source metadata", () => {
@@ -262,19 +269,47 @@ test("all state records produce finite non-negative recurring and five-year esti
 
 test("Washington deferred initial report fee is optional and never double-counted by default", () => {
   const wa = state("Washington");
-  assert.equal(wa.formationFee, 180);
+  assert.equal(wa.formationFee, 200);
   assert.equal(wa.deferredInitialReportFee, 10);
   assert.equal(calculateDeferredInitialReportFee(wa, false), 0);
   assert.equal(calculateDeferredInitialReportFee(wa, true), 10);
   assert.equal(calculateDeferredInitialReportFee(state("Florida"), true), 0);
-  assert.equal(calculateFiveYearStateCost(wa), 530);
+  assert.equal(calculateFiveYearStateCost(wa), 550);
 });
 
 
-test("West Virginia online filing and annual report include the $1 portal fee", () => {
+test("West Virginia includes the $30 registration tax; $1 portal fee flagged unconfirmed", () => {
   const wv = state("West Virginia");
-  assert.equal(wv.formationFee, 101);
-  assert.equal(wv.annualFee, 26);
-  assert.equal(calculateRecurringStateFees(wv, 1), 26);
-  assert.equal(calculateFiveYearStateCost(wv), 231);
+  assert.equal(wv.formationFee, 100);
+  assert.equal(wv.requiredWithFormation, 30);
+  assert.equal(wv.annualFee, 25);
+  assert.match(wv.verificationNote, /CONFLICT/);
+  assert.equal(calculateRecurringStateFees(wv, 1), 25);
+  assert.equal(calculateFiveYearStateCost(wv), 255);
+});
+
+test("Week 2 corrections: KY LLET, GA/MA/NH/NC online totals, NV/NY/AL required charges, MI drop", () => {
+  const ky = state("Kentucky");
+  assert.equal(ky.franchiseTax, 175);
+  assert.equal(calculateFiveYearStateCost(ky), 990);
+  assert.equal(state("Georgia").formationFee, 110);
+  assert.equal(state("Georgia").annualFee, 60);
+  assert.equal(calculateFiveYearStateCost(state("Georgia")), 410);
+  assert.equal(state("Massachusetts").formationFee, 520);
+  assert.equal(state("Massachusetts").annualFee, 520);
+  assert.equal(calculateFiveYearStateCost(state("Massachusetts")), 3120);
+  assert.equal(state("New Hampshire").formationFee, 102);
+  assert.equal(state("North Carolina").annualFee, 202);
+  const nv = state("Nevada");
+  assert.equal(nv.formationFee, 75);
+  assert.equal(nv.requiredWithFormation, 350);
+  assert.equal(calculateFiveYearStateCost(nv), 2175);
+  const ny = state("New York");
+  assert.equal(ny.requiredWithFormation, 50);
+  assert.match(ny.notes, /IT-204-LL/);
+  assert.equal(calculateFiveYearStateCost(ny), 268);
+  assert.equal(state("Alabama").requiredWithFormation, 25);
+  const mi = state("Michigan");
+  assert.equal(mi.annualFeeAfterChange, 15);
+  assert.equal(calculateFiveYearStateCost(mi), 135);
 });

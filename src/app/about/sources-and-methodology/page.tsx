@@ -130,6 +130,34 @@ export default function SourcesMethodologyPage() {
       </section>
 
       <section className="mt-12">
+        <h2 className="text-xl font-semibold text-[#102A43]">The 2027 dataset and guide citations</h2>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          On 14 December 2026 every jurisdiction was re-checked against its official source for our{" "}
+          <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+            LLC Fees by State 2027 dataset
+          </Link>{" "}
+          (version 2027.1, downloadable as CSV and JSON). It is a dataset checked on that date for 2027
+          planning — not a claim that every state has published a 2027 fee schedule. Where a state has
+          officially announced a 2027 change (for example California&apos;s first-year annual tax of $400
+          for LLCs whose first taxable year begins in 2027–2029, or Delaware&apos;s $400 annual tax), the
+          dataset records the change and its effective date; elsewhere it shows the latest published fee.
+          48 of 51 jurisdictions are verified; Indiana, New Mexico and West Virginia carry a visible
+          verification flag until their official evidence is complete.
+        </p>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Totals are minimum state fees for a single-member LLC formed online: formation fee, charges
+          required with formation, annual or biennial report fees, and flat franchise or minimum taxes.
+          Registered-agent services, newspaper publication, local licences, expedited processing and
+          income-based taxes are excluded and noted rather than estimated.
+        </p>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Our guides follow the same rule: fee and process claims cite the official source behind them
+          (IRS, state filing offices and tax agencies, or the equivalent official body for a guide&apos;s
+          home country), with a sources list on each guide checked on 14 December 2026.
+        </p>
+      </section>
+
+      <section className="mt-12">
         <h2 className="text-xl font-semibold text-[#102A43]">What the calculators include</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-700">
           <li>State formation / Articles of Organization (or Certificate of Formation) filing fees</li>
@@ -169,6 +197,12 @@ export default function SourcesMethodologyPage() {
             contact form
           </Link>{" "}
           or email info@getllccostcalculator.com with the state, fee type, and official source URL. Reader reports help the monitoring process catch edge cases faster.
+          When a figure changes, we update the dataset version and record the old figure, new figure,
+          effective date and official source in the change log on the{" "}
+          <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+            dataset page
+          </Link>{" "}
+          — published figures are never silently overwritten.
         </p>
       </section>
 
@@ -205,6 +239,11 @@ export default function SourcesMethodologyPage() {
           <li>
             <Link href="/llc-cost-by-state" className="text-[#1769AA] hover:underline">
               LLC Costs by State table
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+              LLC Fees by State 2027 — verified dataset (CSV/JSON download &amp; change log)
             </Link>
           </li>
           <li>

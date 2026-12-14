@@ -1,4 +1,4 @@
-import { calculateRecurringStateFees } from "./stateCost.ts";
+import { calculateFirstYearStateCost, calculateFiveYearStateCost, calculateRecurringStateFees } from "./stateCost.ts";
 import type { StateFee } from "../data/stateFees.ts";
 
 /**
@@ -155,7 +155,7 @@ function safeAmount(value: number): number {
 export function calculateNonResidentCost(
   inputs: NonResidentInputs,
 ): NonResidentTotals {
-  const formation = safeAmount(inputs.state.formationFee ?? 0);
+  const formation = safeAmount(inputs.state.formationFee ?? 0) + safeAmount(inputs.state.requiredWithFormation ?? 0);
   const recurringYear1 = calculateRecurringStateFees(inputs.state, 1);
   const recurringFiveYear = calculateRecurringStateFees(inputs.state, 5);
   const agentPerYear = inputs.includeRegisteredAgent
@@ -201,11 +201,7 @@ export function calculateStateOnlyTotals(state: StateFee): {
   fiveYearUsd: number;
 } {
   return {
-    year1Usd:
-      safeAmount(state.formationFee ?? 0) +
-      calculateRecurringStateFees(state, 1),
-    fiveYearUsd:
-      safeAmount(state.formationFee ?? 0) +
-      calculateRecurringStateFees(state, 5),
+    year1Usd: calculateFirstYearStateCost(state),
+    fiveYearUsd: calculateFiveYearStateCost(state),
   };
 }

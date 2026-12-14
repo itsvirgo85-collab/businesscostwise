@@ -16,9 +16,10 @@ function state(slug) {
   return match;
 }
 
-test("Hawaii formation fee is $51 ($50 articles + $1 archives fee), annual stays $12.50", () => {
+test("Hawaii formation is $50 + $1 required archives fee, annual stays $12.50", () => {
   const hi = state("hawaii");
-  assert.equal(hi.formationFee, 51);
+  assert.equal(hi.formationFee, 50);
+  assert.equal(hi.requiredWithFormation, 1);
   assert.equal(hi.annualFee, 12.5);
   assert.equal(hi.annualFrequency, "annual");
   assert.match(hi.notes, /\$51 total/);

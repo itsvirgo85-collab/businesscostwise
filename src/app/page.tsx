@@ -178,7 +178,7 @@ export default function HomePage() {
   const faqs = [
     {
       question: "How much does it cost to start an LLC?",
-      answer: "State filing fees typically range from about $35 to $500. Your full budget can also include annual reports, franchise taxes, registered agent services, and local costs. See the complete cost guide and use the free calculator for a state-specific estimate.",
+      answer: "State filing fees typically range from about $35 to $520 online. Your full budget can also include annual reports, franchise taxes, registered agent services, and local costs. See the complete cost guide and use the free calculator for a state-specific estimate.",
     },
     {
       question: "What is the cheapest state to form an LLC?",

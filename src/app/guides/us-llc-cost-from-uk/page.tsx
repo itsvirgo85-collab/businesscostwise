@@ -63,7 +63,7 @@ export default function UsLlcCostFromUkPage() {
         headline="US LLC Cost from the UK (2026) — Year-1 &amp; 5-Year Fees in GBP"
         description="Forming a US LLC from the UK? Year-1 and 5-year costs in GBP for Wyoming, Delaware and New Mexico, the Companies House £100 benchmark, and UK Ltd strike-off costs."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-cost-from-uk"
       />
 
@@ -94,7 +94,7 @@ export default function UsLlcCostFromUkPage() {
           intro="Wyoming is the starting point below: a $60 annual report plus the agent. Switch to New Mexico in the buttons to see the cheapest five-year total, or to Delaware to compare."
           stateNote="This guide prices Wyoming, Delaware and New Mexico — switch states with the buttons. The full calculator covers all fifty."
           currencyNote={`Default rate £${f.rate} per $1, as of ${FX_RATE_DATE} (Bank of England spot rates and Federal Reserve H.10). Converted figures are estimates — set the rate field to the rate your bank quotes.`}
-          einNote="The IRS charges $0 for an EIN. File Form SS-4 by fax or mail with “Foreign” on Line 7b — the online form needs an SSN or ITIN, which a UK founder does not have."
+          einNote="The IRS charges $0 for an EIN. File Form SS-4 by fax or mail with “Foreign” on Line 7d — the online form needs an SSN or ITIN, which a UK founder does not have."
           agentHint="A commercial agent runs $99–$199 a year — $125 is the default here, and the only recurring service you cannot skip."
           excludesBody="Taxes, bank fees, operating-agreement drafting and professional advice are not included. This tool shows operational and published state filing fees only — consult a qualified UK tax or legal adviser regarding HMRC and cross-border compliance, as the disclaimer below notes."
           resultNote={`Converted at £${f.rate} per $1 (${FX_RATE_DATE}). State fees are from verified state data; pound figures are estimates.`}
@@ -106,6 +106,9 @@ export default function UsLlcCostFromUkPage() {
         />
       </div>
 
+      <p className="mt-6 max-w-3xl text-sm text-slate-500">
+        The EIN itself is $0: the <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">IRS Instructions for Form SS-4</a> cover applying by fax or mail, with “Foreign” on Line 7d where the responsible party has no SSN or ITIN.
+      </p>
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
         The calculator above covers Wyoming, Delaware and New Mexico in GBP. The full <Link href="/tools/non-resident-llc-cost-calculator?currency=GBP" className="text-[#1769AA] hover:underline">Non-Resident LLC Cost Calculator in GBP</Link> prices every state and lets you change the agent cost, the exchange rate and the EIN option. The general <Link href="/guides/non-resident-llc" className="text-[#1769AA] hover:underline">non-resident LLC guide</Link> covers the filing steps.
       </p>
@@ -171,7 +174,7 @@ export default function UsLlcCostFromUkPage() {
           How this compares with forming a company in the UK
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          For scale, Companies House charges £100 to incorporate a company
+          For scale, <a href="https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees" target="_blank" rel="noopener noreferrer" className="underline">Companies House charges £100</a> to incorporate a company
           online (£124 on paper) and £50 a year for the annual confirmation
           statement. A voluntary strike-off (form DS01) costs £13 online or
           £18 on paper. A US LLC has no equivalent confirmation-statement
@@ -181,7 +184,7 @@ export default function UsLlcCostFromUkPage() {
           all.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-        The yearly routine is lighter on the US side in one respect and heavier in another. A UK Ltd files a £50 confirmation statement every year; a Wyoming LLC files a {f.wyAnnualReport} annual report plus its agent, and a New Mexico LLC files no annual report at all. The agent ({f.agentPerYear} a year in the calculator) is the line a UK founder cannot skip, because a foreign address does not qualify as a registered office.
+        The yearly routine is lighter on the US side in one respect and heavier in another. A UK Ltd files a £50 confirmation statement every year; <a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">a Wyoming LLC files a {f.wyAnnualReport} annual report</a> plus its agent, and a New Mexico LLC files no annual report at all. The agent ({f.agentPerYear} a year in the calculator) is the line a UK founder cannot skip, because a foreign address does not qualify as a registered office.
       </p>
       </section>
 
@@ -194,7 +197,7 @@ export default function UsLlcCostFromUkPage() {
         </p>
       </section>
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
-        If a quote looks cheaper than the calculator above, check its Delaware line: several guides still show the old $300 annual tax, but Delaware charges {f.deAnnualTax} a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
+        If a quote looks cheaper than the calculator above, check its Delaware line: several guides still show the old $300 annual tax, but <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware charges {f.deAnnualTax}</a> a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
       </p>
 
       <section className="mt-12 max-w-3xl">
@@ -212,6 +215,19 @@ export default function UsLlcCostFromUkPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees" target="_blank" rel="noopener noreferrer" className="underline">Companies House fees (GOV.UK)</a> — £100 online incorporation (£124 on paper), £50 confirmation statement and £13 online / £18 paper voluntary strike-off (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">IRS, Instructions for Form SS-4</a> — EIN application by fax or mail, with “foreign” on Line 7d if the responsible party has no SSN or ITIN and is ineligible for one (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — $100 Articles of Organization and $60 minimum annual report license tax for an LLC (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC/LP/GP tax instructions</a> — $400 annual LLC tax due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          See also the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>, our <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link>, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

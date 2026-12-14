@@ -12,6 +12,7 @@
 - [Annual Report Requirements by State](https://www.getllccostcalculator.com/annual-report-requirements-by-state)
 - [Cheapest States to Form an LLC](https://www.getllccostcalculator.com/cheapest-states-to-form-an-llc)
 - [Most Expensive States to Form an LLC](https://www.getllccostcalculator.com/most-expensive-states-to-form-an-llc)
+- [LLC Fees by State 2027 Dataset — CSV/JSON download, methodology and change log; checked 14 Dec 2026 for 2027 planning](https://www.getllccostcalculator.com/llc-fees-2027-dataset)
 
 ## Tools
 

@@ -46,6 +46,11 @@ export const COSTS_BY_STATE_SECTION: NavSection = {
       href: "/most-expensive-states-to-form-an-llc",
       description: "High fees, annual reports, and franchise taxes ranked.",
     },
+    {
+      label: "2027 Fee Dataset",
+      href: "/llc-fees-2027-dataset",
+      description: "Verified 2027 LLC fees for all 50 states + DC — free CSV/JSON download and change log.",
+    },
   ],
 };
 

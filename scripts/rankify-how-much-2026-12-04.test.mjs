@@ -145,7 +145,7 @@ test("computed fee facts the narratives rely on", () => {
   assert.equal(minFormation.state, "Montana");
   assert.equal(minFormation.formationFee, 35);
   assert.equal(maxFormation.state, "Massachusetts");
-  assert.equal(maxFormation.formationFee, 500);
+  assert.equal(maxFormation.formationFee, 520);
   const cheapestThree = [...withFormation]
     .sort((a, b) => (a.formationFee ?? 999) - (b.formationFee ?? 999))
     .slice(0, 3);
@@ -163,7 +163,7 @@ test("computed fee facts the narratives rely on", () => {
   assert.equal(byFiveYear[0].fee.state, "Missouri");
   assert.equal(byFiveYear[0].total, 45);
   assert.equal(byFiveYear[byFiveYear.length - 1].fee.state, "California");
-  assert.equal(byFiveYear[byFiveYear.length - 1].total, 4130);
+  assert.equal(byFiveYear[byFiveYear.length - 1].total, 3730);
   assert.equal(calculateFiveYearStateCost(getStateBySlug("delaware")), 2110);
   assert.equal(calculateFiveYearStateCost(getStateBySlug("wyoming")), 400);
   assert.equal(calculateFiveYearStateCost(getStateBySlug("new-mexico")), 50);

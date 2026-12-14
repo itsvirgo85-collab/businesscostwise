@@ -63,7 +63,7 @@ export default function RealEstateLlcPage() {
         headline="LLC for Rental Property & Real Estate (2026)"
         description="An LLC shields your personal assets from rental property lawsuits. Compare one LLC per property vs a holding company vs a Series LLC, formation and yearly costs."
         datePublished="2026-11-15"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/llc-for-real-estate"
       />
 
@@ -80,7 +80,7 @@ export default function RealEstateLlcPage() {
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
-        Rental property is one of the clearest cases for an LLC. Tenants, visitors, and contractors all interact with a physical asset you own — and any of them can sue. An LLC keeps that risk on the company’s side of the wall, away from your home and savings.
+        Rental property is one of the clearest cases for an LLC. Tenants, visitors, and contractors all interact with a physical asset you own — and any of them can sue. An LLC keeps that risk on the company’s side of the wall, away from your home and savings — the <a href="https://legacy.sba.gov/business-guide/launch-your-business/choose-business-structure" target="_blank" rel="noopener noreferrer" className="underline">U.S. Small Business Administration</a> puts it as protecting personal assets such as your house and savings accounts from LLC bankruptcy or lawsuits in most instances.
       </p>
 
       <section className="mt-10 max-w-3xl">
@@ -97,7 +97,7 @@ export default function RealEstateLlcPage() {
             <tbody className="text-slate-700">
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">One LLC per property</td><td className="py-2 pr-4">Strongest — a claim on one property cannot easily reach the others</td><td className="py-2">Highest — a fee, report, and return per LLC</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4 font-medium">One LLC, all properties</td><td className="py-2 pr-4">Good — your personal assets are shielded, but all properties sit in one pot</td><td className="py-2">Lowest — one company to run</td></tr>
-              <tr><td className="py-2 pr-4 font-medium">Series LLC</td><td className="py-2 pr-4">Strong in theory — each series is segregated</td><td className="py-2">Middle — one filing, but only in ~20 states, and banks may be unfamiliar</td></tr>
+              <tr><td className="py-2 pr-4 font-medium">Series LLC</td><td className="py-2 pr-4">Strong in theory — each series is segregated</td><td className="py-2">Middle — one filing, but only in ~20 states, and banks may be unfamiliar (Delaware, for example, lists an <a href="https://corp.delaware.gov/corpformsllc09/" target="_blank" rel="noopener noreferrer" className="underline">LLC Registered Series Formation form</a>)</td></tr>
             </tbody>
           </table>
         </div>
@@ -106,12 +106,15 @@ export default function RealEstateLlcPage() {
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-semibold text-[#102A43]">The costs to budget for</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-700">
-          <li>Formation fee in the state where the property sits ($35–$500, plus annual report or franchise tax)</li>
+          <li>Formation fee in the state where the property sits ($35–$520 online in our <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>, plus annual report or franchise tax — for example, see the <Link href="/llc-cost-by-state/georgia" className="text-[#1769AA] hover:underline">Georgia LLC cost page</Link> if the property is in Georgia)</li>
           <li>Registered agent, if you do not live in that state</li>
           <li>Insurance in the LLC’s name — landlord policy, plus umbrella coverage</li>
           <li>Transfer costs if moving a property you already own (deed, possible transfer tax, lender consent)</li>
           <li>Separate bank account and bookkeeping per LLC — commingling money is the fastest way to lose the liability shield</li>
         </ul>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          On tax, the default is pass-through: the <a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc" target="_blank" rel="noopener noreferrer" className="underline">IRS classifies a one-member LLC as disregarded and a multi-member LLC as a partnership</a> unless it elects corporate treatment, and <a href="https://www.irs.gov/taxtopics/tc414" target="_blank" rel="noopener noreferrer" className="underline">IRS Topic No. 414</a> covers reporting rental income and deductible rental expenses such as depreciation and repairs.
+        </p>
       </section>
 
       <figure className="mt-10 max-w-3xl">
@@ -141,6 +144,20 @@ export default function RealEstateLlcPage() {
             </details>
           ))}
         </div>
+      </section>
+
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 text-sm space-y-2 text-slate-700">
+          <li><a href="https://legacy.sba.gov/business-guide/launch-your-business/choose-business-structure" target="_blank" rel="noopener noreferrer" className="underline">U.S. Small Business Administration — Choose a business structure</a> — LLCs protecting personal assets from bankruptcy or lawsuits in most instances, and profits/losses passing through to personal income (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc" target="_blank" rel="noopener noreferrer" className="underline">Internal Revenue Service — Limited liability company (LLC)</a> — default federal tax classification: one member disregarded, two or more members partnership, unless corporate treatment is elected (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/taxtopics/tc414" target="_blank" rel="noopener noreferrer" className="underline">Internal Revenue Service — Topic No. 414, Rental income and expenses</a> — rental income reporting and deductible rental expenses including depreciation and repairs (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/corpformsllc09/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations — LLC forms</a> — Delaware offering an LLC Registered Series Formation form (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-700">
+          See also: <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link> · <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

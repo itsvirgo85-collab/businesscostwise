@@ -40,7 +40,7 @@ export default function UsLlcCostFromCanadaPage() {
     },
     {
       question: "Can Canadians get a US EIN without an SSN?",
-      answer: `Yes. The IRS issues an EIN for $0 — write “Foreign” on Line 7b of Form SS-4 and submit it by fax or mail. No SSN or ITIN is needed, and no third-party service is required. Agencies charge $75–$300 to do the same filing, but the number itself is free from the IRS.`,
+      answer: `Yes. The IRS issues an EIN for $0 — write “Foreign” on Line 7d of Form SS-4 and submit it by fax or mail. No SSN or ITIN is needed, and no third-party service is required. Agencies charge $75–$300 to do the same filing, but the number itself is free from the IRS.`,
     },
     {
       question: "What is the difference between foreign qualification and forming a new US LLC?",
@@ -63,7 +63,7 @@ export default function UsLlcCostFromCanadaPage() {
         headline="US LLC Cost from Canada (2026) — Filing &amp; Annual Fees in CAD"
         description="Forming a US LLC from Canada? Year-1 and 5-year costs in CAD for Wyoming, Delaware and New Mexico, the Corporations Canada $200 benchmark, and a US EIN."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-cost-from-canada"
       />
 
@@ -94,7 +94,7 @@ export default function UsLlcCostFromCanadaPage() {
           intro="Wyoming is the starting point below. Switch to Delaware in the buttons to see the other side of the Wyoming-versus-Delaware question this guide works through, or to New Mexico to compare."
           stateNote="This guide prices Wyoming, Delaware and New Mexico — switch states with the buttons. The full calculator covers all fifty."
           currencyNote={`Default rate C$${f.rate} per $1, as of ${FX_RATE_DATE} (Bank of England spot rates and Federal Reserve H.10). Converted figures are estimates — the calculator lets you change the rate to match your bank.`}
-          einNote="The IRS issues an EIN for $0 — write “Foreign” on Line 7b of Form SS-4 and submit it by fax or mail. No SSN or ITIN is needed."
+          einNote="The IRS issues an EIN for $0 — write “Foreign” on Line 7d of Form SS-4 and submit it by fax or mail. No SSN or ITIN is needed."
           agentHint="Commercial agents typically charge $99–$199 a year; this calculator uses $125."
           excludesBody="Taxes, bank fees, operating-agreement drafting and professional advice are not included. This tool shows operational and published state filing fees only — consult a qualified Canadian tax or legal adviser regarding CRA and cross-border compliance, as the disclaimer below notes."
           resultNote={`Converted at C$${f.rate} per $1 (${FX_RATE_DATE}). State fees are from verified state data; dollar figures are estimates.`}
@@ -106,6 +106,9 @@ export default function UsLlcCostFromCanadaPage() {
         />
       </div>
 
+      <p className="mt-6 max-w-3xl text-sm text-slate-500">
+        The EIN itself is $0: the <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">IRS Instructions for Form SS-4</a> cover applying by fax or mail, with “Foreign” on Line 7d where the responsible party has no SSN or ITIN.
+      </p>
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
         The calculator above covers Wyoming, Delaware and New Mexico in CAD. The full <Link href="/tools/non-resident-llc-cost-calculator?currency=CAD" className="text-[#1769AA] hover:underline">Non-Resident LLC Cost Calculator in CAD</Link> covers every state and lets you adjust the agent price, the exchange rate and the EIN option. The general <Link href="/guides/non-resident-llc" className="text-[#1769AA] hover:underline">non-resident LLC guide</Link> walks through the filing steps.
       </p>
@@ -163,7 +166,7 @@ export default function UsLlcCostFromCanadaPage() {
           How this compares with incorporating federally in Canada
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          For scale, Corporations Canada charges $200 CAD to incorporate
+          For scale, <a href="https://ised-isde.canada.ca/cc/lgcy/index.html" target="_blank" rel="noopener noreferrer" className="underline">Corporations Canada charges $200 CAD</a> to incorporate
           federally online, $12 a year for the annual return, and an extra
           $100 for express service. A US LLC has no equivalent annual-return
           charge in New Mexico at all — the state filing fee ({f.nmFormation}{" "}
@@ -171,7 +174,7 @@ export default function UsLlcCostFromCanadaPage() {
           is the whole formation cost.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-        A federal Canadian corporation files a $12 annual return every year. A Wyoming LLC pays a {f.wyAnnualReport} annual report plus its agent, and a New Mexico LLC pays only the agent. The agent ({f.agentPerYear} a year in the calculator) is the recurring service a Canadian founder cannot skip, because a foreign address does not qualify as a registered office.
+        A federal Canadian corporation files a $12 annual return every year. <a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">A Wyoming LLC pays a {f.wyAnnualReport} annual report</a> plus its agent, and a New Mexico LLC pays only the agent. The agent ({f.agentPerYear} a year in the calculator) is the recurring service a Canadian founder cannot skip, because a foreign address does not qualify as a registered office.
       </p>
       <p className="mt-3 text-slate-700 leading-relaxed">
         A US LLC that operates in a Canadian province also pays that province’s extra-provincial registration: Ontario charges $330 for an Extra-Provincial Licence (a one-off fee; the Initial Return and the Ontario annual return are free), while British Columbia charges $380 plus $43.39 a year. Those provincial fees sit on top of the US state fees above, so compare them province by province before you count the total.
@@ -187,7 +190,7 @@ export default function UsLlcCostFromCanadaPage() {
         </p>
       </section>
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
-        Quotes that look too cheap usually carry the old Delaware figure: several guides still show the old $300 annual tax, but Delaware charges {f.deAnnualTax} a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
+        Quotes that look too cheap usually carry the old Delaware figure: several guides still show the old $300 annual tax, but <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware charges {f.deAnnualTax}</a> a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
       </p>
 
       <section className="mt-12 max-w-3xl">
@@ -205,6 +208,19 @@ export default function UsLlcCostFromCanadaPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://ised-isde.canada.ca/cc/lgcy/index.html" target="_blank" rel="noopener noreferrer" className="underline">Corporations Canada, Online Filing Centre</a> — $200 incorporation, $12 annual return and $100 additional express service (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">IRS, Instructions for Form SS-4</a> — EIN application by fax or mail, with “foreign” on Line 7d if the responsible party has no SSN or ITIN and is ineligible for one (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — $100 Articles of Organization and $60 minimum annual report license tax for an LLC (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC/LP/GP tax instructions</a> — $400 annual LLC tax due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          See also the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>, our <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link>, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

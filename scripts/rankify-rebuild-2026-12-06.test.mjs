@@ -92,7 +92,7 @@ test("calculator page: title / OG / Twitter in sync", () => {
 });
 
 test("calculator page: Dec 2026 stamp and 5-year strip are present and dynamic", () => {
-  assert.match(calculator, /Fees verified Dec 2026/);
+  assert.match(calculator, /Fees checked 14 Dec 2026/);
   assert.match(calculator, /5-year range:/);
   assert.match(calculator, /cheapestFiveYear\[0\]\.fee\.state/);
   assert.match(calculator, /priciestFiveYear\[0\]\.fee\.state/);
@@ -106,11 +106,11 @@ test("calculator page: Dec 2026 stamp and 5-year strip are present and dynamic",
   assert.equal(byFiveYear[0].fee.state, "Missouri");
   assert.equal(byFiveYear[0].total, 45);
   assert.equal(byFiveYear[byFiveYear.length - 1].fee.state, "California");
-  assert.equal(byFiveYear[byFiveYear.length - 1].total, 4130);
+  assert.equal(byFiveYear[byFiveYear.length - 1].total, 3730);
   assert.equal(byFiveYear[byFiveYear.length - 2].fee.state, "Massachusetts");
-  assert.equal(byFiveYear[byFiveYear.length - 2].total, 3000);
+  assert.equal(byFiveYear[byFiveYear.length - 2].total, 3120);
   assert.equal(byFiveYear[byFiveYear.length - 3].fee.state, "Rhode Island");
-  assert.equal(byFiveYear[byFiveYear.length - 3].total, 2350);
+  assert.equal(byFiveYear[byFiveYear.length - 3].total, 2360);
 });
 
 test("calculator page: registered-agent comparison is dynamic (Delaware + Wyoming)", () => {
@@ -143,7 +143,7 @@ test("calculator page: no hardcoded state-fee literals in the changed sections",
   const spans = [
     ["metadata", sectionBetween(calculator, "export const metadata", "\n};")],
     ["intro", sectionBetween(calculator, "Use this LLC cost calculator", "</p>")],
-    ["stamp+strip", sectionBetween(calculator, "Fees verified Dec 2026", '<div className="mt-6 flex flex-wrap gap-3')],
+    ["stamp+strip", sectionBetween(calculator, "Fees checked 14 Dec 2026", '<div className="mt-6 flex flex-wrap gap-3')],
     ["5-year section", sectionBetween(calculator, "LLC cost calculator: 5-year total by state", "</section>")],
     ["agent comparison", sectionBetween(calculator, "Same state, with and without a registered agent", "</section>")],
   ];
@@ -157,13 +157,13 @@ test("calculator page: no hardcoded state-fee literals in the changed sections",
 // --- #2 /how-much-does-it-cost-to-start-an-llc ---
 
 test("how-much page: Dec 2026 stamp and mean formation fee are present", () => {
-  assert.match(howMuch, /Fees verified Dec 2026/);
+  assert.match(howMuch, /Fees checked 14 Dec 2026/);
   assert.match(howMuch, /meanFormationFee/);
   assert.match(howMuch, /mean across all 50 states \+ DC is /);
   const verified = STATE_FEES.filter((s) => s.status === "verified" && s.formationFee != null);
   const fees = verified.map((s) => s.formationFee);
   const mean = Math.round(fees.reduce((a, b) => a + b, 0) / fees.length);
-  assert.equal(mean, 128, `mean formation fee should be 128, got ${mean}`);
+  assert.equal(mean, 122, `mean formation fee should be 122, got ${mean}`);
 });
 
 test("how-much page: leftover hardcoded literals are now dynamic", () => {
@@ -188,7 +188,7 @@ test("how-much page: leftover hardcoded literals are now dynamic", () => {
   assert.equal(getStateBySlug("texas").formationFee, 300);
   assert.equal(getStateBySlug("new-york").formationFee, 200);
   assert.equal(getStateBySlug("nevada").annualFee, 350);
-  assert.equal(getStateBySlug("massachusetts").annualFee, 500);
+  assert.equal(getStateBySlug("massachusetts").annualFee, 520);
   assert.equal(getStateBySlug("california").franchiseTax, 800);
 });
 

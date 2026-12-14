@@ -63,7 +63,7 @@ export default function OperatingAgreementPage() {
         headline="What Is an Operating Agreement? Do I Need One? (2026)"
         description="An operating agreement sets who owns what, who decides, and how profits split. Five states require one; every multi-member LLC should have one anyway."
         datePublished="2026-11-15"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/what-is-an-operating-agreement"
       />
 
@@ -99,14 +99,14 @@ export default function OperatingAgreementPage() {
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-semibold text-[#102A43]">Articles of Organization vs operating agreement</h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          People confuse these two constantly. The Articles are a short public filing that creates the LLC. The operating agreement is a longer private contract that governs it. You file the first; you keep the second in your own records (and show it to your bank). Neither replaces the other.
+          People confuse these two constantly. The Articles are a short public filing that creates the LLC. The operating agreement is a longer private contract that governs it. You file the first; you keep the second in your own records (and show it to your bank). Neither replaces the other. The <a href="https://legacy.sba.gov/business-guide/launch-your-business/register-your-business" target="_blank" rel="noopener noreferrer" className="underline">U.S. Small Business Administration</a> describes the operating agreement the same way — it defines how key business decisions are made and each member’s duties, powers, and responsibilities — and recommends creating one even if your state does not mandate it.
         </p>
       </section>
 
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-semibold text-[#102A43]">Do you need one?</h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          Five states require it — California, Delaware, Maine, Missouri, and New York. Everywhere else it is optional but strongly recommended for multi-member LLCs, and worth having even for a single-member LLC: banks often ask for it, it reinforces the separation between you and the company, and it answers questions in writing before they become arguments.
+          Five states require it — California, Delaware, Maine, Missouri, and New York. <a href="https://www.sos.ca.gov/business-programs/business-entities/starting-business/types" target="_blank" rel="noopener noreferrer" className="underline">California’s Secretary of State</a> states an operating agreement among the members is required and is kept at the LLC’s records office, not filed with the state; <a href="https://dos.ny.gov/forming-limited-liability-company-new-york" target="_blank" rel="noopener noreferrer" className="underline">New York’s Department of State</a> requires a written operating agreement adopted before, at, or within 90 days after filing the Articles of Organization, and it is likewise not filed with the Department. Everywhere else it is optional but strongly recommended for multi-member LLCs, and worth having even for a single-member LLC: banks often ask for it, it reinforces the separation between you and the company, and it answers questions in writing before they become arguments.
         </p>
       </section>
 
@@ -137,6 +137,19 @@ export default function OperatingAgreementPage() {
             </details>
           ))}
         </div>
+      </section>
+
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 text-sm space-y-2 text-slate-700">
+          <li><a href="https://legacy.sba.gov/business-guide/launch-your-business/register-your-business" target="_blank" rel="noopener noreferrer" className="underline">U.S. Small Business Administration — Register your business</a> — operating agreement defining decision-making and members’ duties/powers, recommended even where not mandated; Articles of Organization as the state filing (checked 14 Dec 2026).</li>
+          <li><a href="https://www.sos.ca.gov/business-programs/business-entities/starting-business/types" target="_blank" rel="noopener noreferrer" className="underline">California Secretary of State — Starting a Business: Entity Types</a> — operating agreement required in California and kept at the LLC’s records office, not filed with the Secretary of State (checked 14 Dec 2026).</li>
+          <li><a href="https://dos.ny.gov/forming-limited-liability-company-new-york" target="_blank" rel="noopener noreferrer" className="underline">New York Department of State — Forming a Limited Liability Company</a> — written operating agreement required within 90 days after filing Articles of Organization, not filed with the Department of State (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-700">
+          See also: <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link> · <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link> · <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC Cost Calculator</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">

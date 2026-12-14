@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStateBySlug, getVerifiedStates } from "@/data/stateFees";
 import { STATE_HIGHLIGHTS } from "@/data/stateHighlights";
-import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
+import { calculateFirstYearStateCost, calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import YearOneVsFiveYearCalculator from "@/components/calculators/YearOneVsFiveYearCalculator";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const shortDescription = `How much does it cost to form an LLC in ${displayName}? ${feeText}, recurring fees, 5-year totals, with official government source links.`;
 
   return {
-    title: { absolute: `LLC Cost in ${displayName} 2026 — Filing & Annual Fees` },
+    title: { absolute: `LLC Cost in ${displayName} 2027 — $${s.formationFee} Formation Fee & Annual Fees` },
     description: description.length <= 164 ? description : shortDescription,
     alternates: { canonical: `/llc-cost-by-state/${s.slug}` },
     openGraph: {
@@ -54,7 +54,7 @@ export default async function StateCostPage({ params }: Props) {
 
   const yearlyApprox = calculateRecurringStateFees(s, 5) / 5;
   const fiveYear = calculateFiveYearStateCost(s);
-  const firstYearStateCost = (s.formationFee ?? 0) + calculateRecurringStateFees(s, 1);
+  const firstYearStateCost = calculateFirstYearStateCost(s);
   const delawareFee = getStateBySlug("delaware")!;
   const newMexicoFee = getStateBySlug("new-mexico")!;
 
@@ -83,7 +83,7 @@ export default async function StateCostPage({ params }: Props) {
           : "no recurring filing fee";
   const costProfile =
     s.formationFee != null
-      ? `Cost profile: ${s.state} charges a $${s.formationFee} formation fee, ${formationPosition} (national formation fees run $35–$500), with ${recurringSummary}. The estimated 5-year state cost is $${Math.round(fiveYear).toLocaleString()}.`
+      ? `Cost profile: ${s.state} charges a $${s.formationFee} formation fee, ${formationPosition} (national formation fees run $35–$520 online), with ${recurringSummary}. The estimated 5-year state cost is $${Math.round(fiveYear).toLocaleString()}.`
       : `Cost profile: ${s.state} has ${recurringSummary}. The estimated 5-year state cost is $${Math.round(fiveYear).toLocaleString()}.`;
 
   const annualReportAnswer =
@@ -240,7 +240,7 @@ export default async function StateCostPage({ params }: Props) {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43]">
-        LLC Cost in {s.state} (2026)
+        LLC Cost in {s.state} (2027)
       </h1>
 
       <p className="mt-3 text-slate-600 leading-relaxed">
@@ -268,7 +268,20 @@ export default async function StateCostPage({ params }: Props) {
           <p className="mt-1 text-3xl font-bold text-[#102A43]">
             {s.formationFee != null ? `$${s.formationFee}` : "Not verified"}
           </p>
-          <p className="mt-1 text-xs text-slate-500">One-time state filing</p>
+          <p className="mt-1 text-xs text-slate-500">One-time state filing (online)</p>
+          {s.requiredWithFormation != null && s.requiredWithFormation > 0 && (
+            <p className="mt-2 text-sm font-semibold text-[#102A43]">
+              + ${s.requiredWithFormation}{" "}
+              <span className="text-xs font-normal text-slate-500">
+                required with formation — {s.requiredWithFormationLabel}
+              </span>
+            </p>
+          )}
+          {s.formationFeeMail != null && (
+            <p className="mt-1 text-xs text-slate-500">
+              By mail/paper: ${s.formationFeeMail}
+            </p>
+          )}
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
@@ -303,7 +316,13 @@ export default async function StateCostPage({ params }: Props) {
         <div className="mt-4 rounded-lg border border-orange-200 bg-orange-50 p-4 text-sm text-orange-900">
           <strong>Franchise / privilege tax:</strong> ${s.franchiseTax}
           {s.slug === "california" &&
-            " (California minimum annual franchise tax — applies even with $0 income according to state rules)"}
+            " a year — reduced to $400 in the first taxable year for LLCs whose first taxable year begins in 2027–2029 (SB 122); totals here assume a 2027 formation"}
+        </div>
+      )}
+
+      {s.verificationNote && (
+        <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <strong>Verification flag:</strong> {s.verificationNote}
         </div>
       )}
 
@@ -385,13 +404,13 @@ export default async function StateCostPage({ params }: Props) {
                   <td className="px-4 py-3">${newMexicoFee.formationFee}</td>
                   <td className="px-4 py-3">$0</td>
                   <td className="px-4 py-3">
-                    ${Math.round((newMexicoFee.formationFee ?? 0) + calculateRecurringStateFees(newMexicoFee, 1)).toLocaleString()}
+                    ${Math.round(calculateFirstYearStateCost(newMexicoFee)).toLocaleString()}
                   </td>
                   <td className="px-4 py-3 font-semibold">
                     ${Math.round(calculateFiveYearStateCost(newMexicoFee)).toLocaleString()}
                   </td>
                   <td className="px-4 py-3">
-                    ${Math.round((newMexicoFee.formationFee ?? 0) + calculateRecurringStateFees(newMexicoFee, 1)) + 125}
+                    ${Math.round(calculateFirstYearStateCost(newMexicoFee)) + 125}
                   </td>
                   <td className="px-4 py-3 font-semibold">
                     ${Math.round(calculateFiveYearStateCost(newMexicoFee)) + 625}
@@ -402,13 +421,13 @@ export default async function StateCostPage({ params }: Props) {
                   <td className="px-4 py-3">${delawareFee.formationFee}</td>
                   <td className="px-4 py-3">${delawareFee.franchiseTax}</td>
                   <td className="px-4 py-3">
-                    ${Math.round((delawareFee.formationFee ?? 0) + calculateRecurringStateFees(delawareFee, 1)).toLocaleString()}
+                    ${Math.round(calculateFirstYearStateCost(delawareFee)).toLocaleString()}
                   </td>
                   <td className="px-4 py-3 font-semibold">
                     ${Math.round(calculateFiveYearStateCost(delawareFee)).toLocaleString()}
                   </td>
                   <td className="px-4 py-3">
-                    ${Math.round((delawareFee.formationFee ?? 0) + calculateRecurringStateFees(delawareFee, 1)) + 125}
+                    ${Math.round(calculateFirstYearStateCost(delawareFee)) + 125}
                   </td>
                   <td className="px-4 py-3 font-semibold">
                     ${Math.round(calculateFiveYearStateCost(delawareFee)) + 625}

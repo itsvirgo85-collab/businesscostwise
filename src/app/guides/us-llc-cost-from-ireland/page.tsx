@@ -40,7 +40,7 @@ export default function UsLlcCostFromIrelandPage() {
     },
     {
       question: "How does an Irish founder get a US EIN without an SSN?",
-      answer: `The online EIN application asks for a Social Security Number or ITIN, which an Irish founder does not have — so the online route is closed and the paper route is the only one. File Form SS-4 by fax or mail, write “Foreign” on Line 7b where it asks for a Social Security Number, and the IRS issues the EIN for $0. Agencies charge $75–$300 to file the same free form; fax processing typically takes about a week.`,
+      answer: `The online EIN application asks for a Social Security Number or ITIN, which an Irish founder does not have — so the online route is closed and the paper route is the only one. File Form SS-4 by fax or mail, write “Foreign” on Line 7d where it asks for a Social Security Number, and the IRS issues the EIN for $0. Agencies charge $75–$300 to file the same free form; fax processing typically takes about a week.`,
     },
     {
       question: "Can an Irish founder close a US LLC from Ireland, and what does it cost?",
@@ -63,7 +63,7 @@ export default function UsLlcCostFromIrelandPage() {
         headline="US LLC Cost from Ireland (2026) — Filing Fees in EUR"
         description="Forming a US LLC from Ireland? Year-1 and 5-year costs in EUR for Wyoming, Delaware and New Mexico, the CRO €50 benchmark, and agency fees in the hundreds."
         datePublished="2026-11-19"
-        dateModified="2026-11-20"
+        dateModified="2026-12-14"
         url="https://www.getllccostcalculator.com/guides/us-llc-cost-from-ireland"
       />
 
@@ -94,7 +94,7 @@ export default function UsLlcCostFromIrelandPage() {
           intro="Wyoming is the starting point below. Delaware — the incorporation state Irish founders most often meet when dealing with US companies — is one click away in the buttons, as is New Mexico with its cheaper yearly bill."
           stateNote="Wyoming, Delaware and New Mexico are the three states priced on this page — the full calculator covers all fifty."
           currencyNote={`Converted at the default rate of €${f.rate} per $1 (${FX_RATE_DATE}). Euro totals are estimates: the calculator's rate field exists so you can overwrite it with the rate your Irish bank quotes.`}
-          einNote="File Form SS-4 by fax or mail and write “Foreign” on Line 7b where it asks for a Social Security Number. The IRS issues EINs for $0 — the online application does not work without an SSN or ITIN."
+          einNote="File Form SS-4 by fax or mail and write “Foreign” on Line 7d where it asks for a Social Security Number. The IRS issues EINs for $0 — the online application does not work without an SSN or ITIN."
           agentHint="Typical range: $99–$199 per year; the calculator defaults to $125."
           excludesBody="Taxes, bank fees, operating-agreement drafting and professional advice are not included. This tool shows operational and published state filing fees only — consult a qualified Irish tax or legal adviser regarding Revenue and local compliance, as the disclaimer below notes."
           resultNote={`Euro figures are estimates converted at €${f.rate} per $1 (${FX_RATE_DATE}); the underlying state fees are from verified state data.`}
@@ -106,6 +106,9 @@ export default function UsLlcCostFromIrelandPage() {
         />
       </div>
 
+      <p className="mt-6 max-w-3xl text-sm text-slate-500">
+        The EIN itself is $0: the <a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">IRS Instructions for Form SS-4</a> cover applying by fax or mail, with “Foreign” on Line 7d where the responsible party has no SSN or ITIN.
+      </p>
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
         The calculator above is a cut-down version covering Wyoming, Delaware and New Mexico in EUR. Open the <Link href="/tools/non-resident-llc-cost-calculator?currency=EUR" className="text-[#1769AA] hover:underline">Non-Resident LLC Cost Calculator in EUR</Link> to compare every state and change the agent price, the exchange rate and the EIN option, or read the general <Link href="/guides/non-resident-llc" className="text-[#1769AA] hover:underline">non-resident LLC guide</Link> for the filing steps.
       </p>
@@ -124,8 +127,7 @@ export default function UsLlcCostFromIrelandPage() {
           How this compares with forming a company in Ireland
         </h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          For scale, the Irish Companies Registration Office (CRO) charges
-          €50 to incorporate a company online with Form A1, and €25 to reserve
+          For scale, the <a href="https://cro.ie/Publications/Fees/Company/" target="_blank" rel="noopener noreferrer" className="underline">Irish Companies Registration Office (CRO) charges</a> €50 to incorporate a company online with Form A1, and €25 to reserve
           a company name — the reservation fee is credited if the company is
           filed within 28 days. An Irish company without an EEA-resident
           director must also put up a Section 137 bond of €25,000. A US LLC
@@ -134,7 +136,7 @@ export default function UsLlcCostFromIrelandPage() {
           in Wyoming) plus a registered agent is the whole formation cost.
         </p>
         <p className="mt-3 text-slate-700 leading-relaxed">
-        The yearly rhythm is what differs most. An Irish company files a €20 annual return with the CRO every year; a Wyoming LLC files a {f.wyAnnualReport} annual report plus its agent, and a New Mexico LLC files nothing annually — the agent is the only recurring line. That agent ({f.agentPerYear} a year in the calculator) is unavoidable for an Irish founder, because a foreign address does not qualify as a registered office.
+        The yearly rhythm is what differs most. An Irish company files a €20 annual return with the CRO every year; <a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">a Wyoming LLC files a {f.wyAnnualReport} annual report</a> plus its agent, and a New Mexico LLC files nothing annually — the agent is the only recurring line. That agent ({f.agentPerYear} a year in the calculator) is unavoidable for an Irish founder, because a foreign address does not qualify as a registered office.
        Count state fees alone and five years come to {f.nmFiveYearStateOnly} in New Mexico, {f.wyFiveYearStateOnly} in Wyoming and {f.deFiveYearStateOnly} in Delaware — Delaware&apos;s {f.deAnnualTax} yearly tax is the whole reason its total runs higher.</p>
       </section>
 
@@ -184,7 +186,7 @@ export default function UsLlcCostFromIrelandPage() {
       </section>
 
       <p className="mt-6 max-w-3xl text-sm text-slate-500">
-        Check the Delaware line in any quote you compare: several guides still show the old $300 annual tax, but Delaware charges {f.deAnnualTax} a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
+        Check the Delaware line in any quote you compare: several guides still show the old $300 annual tax, but <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware charges {f.deAnnualTax}</a> a year for tax year 2026 — first payable 1 June 2027 — on {f.deFormation} formation.
       </p>
 
             <section className="mt-12 max-w-3xl">
@@ -202,6 +204,19 @@ export default function UsLlcCostFromIrelandPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-lg font-semibold text-[#102A43]">Sources</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          <li><a href="https://cro.ie/Publications/Fees/Company/" target="_blank" rel="noopener noreferrer" className="underline">Companies Registration Office (CRO), company fees</a> — €50 electronic Form A1 new-company fee and €20 electronic annual return (Form B1) (checked 14 Dec 2026).</li>
+          <li><a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener noreferrer" className="underline">IRS, Instructions for Form SS-4</a> — EIN application by fax or mail, with “foreign” on Line 7d if the responsible party has no SSN or ITIN and is ineligible for one (checked 14 Dec 2026).</li>
+          <li><a href="https://sos.wyo.gov/Business/Docs/BusinessFees.pdf" target="_blank" rel="noopener noreferrer" className="underline">Wyoming Secretary of State, Business Division filing fee schedule</a> — $100 Articles of Organization and $60 minimum annual report license tax for an LLC (checked 14 Dec 2026).</li>
+          <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener noreferrer" className="underline">Delaware Division of Corporations, LLC/LP/GP tax instructions</a> — $400 annual LLC tax due on or before 1 June, with no annual report (checked 14 Dec 2026).</li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">
+          See also the <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">2027 LLC fee dataset</Link>, our <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">sources and methodology</Link>, and the <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC cost calculator</Link>.
+        </p>
       </section>
 
       <section className="mt-12 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6">
