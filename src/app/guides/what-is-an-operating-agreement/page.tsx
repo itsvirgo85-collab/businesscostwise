@@ -4,6 +4,7 @@ import Link from "next/link";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import ArticleJsonLd from "@/components/seo/ArticleJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import CountryGuideLinks from "@/components/CountryGuideLinks";
 
 export const metadata: Metadata = {
   title: { absolute: "What Is an Operating Agreement? Do I Need One? (2026)" },
@@ -161,6 +162,8 @@ export default function OperatingAgreementPage() {
           <li><Link href="/guides/how-to-dissolve-an-llc" className="text-[#1769AA] hover:underline">How to Dissolve an LLC</Link></li>
         </ul>
       </section>
+
+      <CountryGuideLinks />
 
       <p className="mt-10 max-w-3xl text-xs leading-relaxed text-slate-500">
         Educational information only. Not legal advice. Templates are a starting point, not a substitute for legal advice on a complex ownership structure.

@@ -4,6 +4,7 @@ import Link from "next/link";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import ArticleJsonLd from "@/components/seo/ArticleJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import CountryGuideLinks from "@/components/CountryGuideLinks";
 
 export const metadata: Metadata = {
   title: { absolute: "LLC for Rental Property & Real Estate (2026)" },
@@ -169,6 +170,8 @@ export default function RealEstateLlcPage() {
           <li><Link href="/tools/best-state-to-form-an-llc" className="text-[#1769AA] hover:underline">Best State to Form an LLC Finder</Link></li>
         </ul>
       </section>
+
+      <CountryGuideLinks />
 
       <p className="mt-10 max-w-3xl text-xs leading-relaxed text-slate-500">
         Educational information only. Not legal or tax advice. Series LLC availability and mortgage due-on-sale rules vary; confirm with your lender, insurer, and a local attorney before transferring property.

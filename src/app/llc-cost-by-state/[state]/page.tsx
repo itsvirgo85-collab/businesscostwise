@@ -115,9 +115,10 @@ export default async function StateCostPage({ params }: Props) {
   const newMexicoFee = getStateBySlug("new-mexico")!;
 
   // Striking-distance batch (22 Dec 2026): the nine priority state pages
-  // cross-link to the next two priority siblings (circular), so each of the
-  // nine receives two in-cluster links with fee-bearing anchors. Fees come
-  // from stateFees.ts — never literals.
+  // cross-link to their four nearest priority siblings (circular, two on
+  // each side), so every link is reciprocal and each of the nine receives
+  // four in-cluster links with fee-bearing anchors. Fees come from
+  // stateFees.ts — never literals.
   const prioritySlugs = [
     "new-hampshire",
     "michigan",
@@ -133,9 +134,14 @@ export default async function StateCostPage({ params }: Props) {
   const prioritySiblings =
     priorityIndex === -1
       ? []
-      : [1, 2]
-          .map((offset) =>
-            getStateBySlug(prioritySlugs[(priorityIndex + offset) % prioritySlugs.length]),
+      : [-2, -1, 1, 2]
+          .map(
+            (offset) =>
+              getStateBySlug(
+                prioritySlugs[
+                  (priorityIndex + offset + prioritySlugs.length) % prioritySlugs.length
+                ],
+              ),
           )
           .filter(
             (sibling): sibling is NonNullable<typeof sibling> =>
@@ -146,6 +152,23 @@ export default async function StateCostPage({ params }: Props) {
   const currentIndex = verifiedSorted.findIndex((item) => item.slug === s.slug);
   const prevState = verifiedSorted[(currentIndex - 1 + verifiedSorted.length) % verifiedSorted.length];
   const nextState = verifiedSorted[(currentIndex + 1) % verifiedSorted.length];
+
+  // Worked example from the verified dataset (22 Dec 2026 audit batch):
+  // where this state ranks on 5-year state cost among all 51 jurisdictions,
+  // how it compares with the median, and its nearest neighbours in that
+  // ranking. Every figure is computed from stateFees.ts — no literals, no
+  // invented content — so each state page carries its own numbers.
+  const rankedByFiveYear = [...getVerifiedStates()]
+    .map((item) => ({ item, total: calculateFiveYearStateCost(item) }))
+    .sort((a, b) => a.total - b.total || a.item.state.localeCompare(b.item.state));
+  const rankIndex = rankedByFiveYear.findIndex((entry) => entry.item.slug === s.slug);
+  const fiveYearRank = rankIndex + 1;
+  const medianFiveYear = rankedByFiveYear[Math.floor(rankedByFiveYear.length / 2)].total;
+  const medianDiff = Math.round(fiveYear - medianFiveYear);
+  const cheaperNeighbour = rankIndex > 0 ? rankedByFiveYear[rankIndex - 1] : null;
+  const pricierNeighbour =
+    rankIndex < rankedByFiveYear.length - 1 ? rankedByFiveYear[rankIndex + 1] : null;
+  const threeYear = (s.formationFee ?? 0) + (s.requiredWithFormation ?? 0) + calculateRecurringStateFees(s, 3);
 
   const formationPosition =
     s.formationFee != null && s.formationFee <= 50
@@ -652,6 +675,76 @@ export default async function StateCostPage({ params }: Props) {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold text-[#102A43]">
+          Worked example: {s.state} LLC over five years
+        </h2>
+        <p className="mt-2 text-sm text-slate-700 leading-relaxed">
+          Forming in {s.state} in 2027 costs $
+          {Math.round(firstYearStateCost).toLocaleString()} in state fees in
+          year one
+          {s.formationFee != null && (
+            <>
+              {" "}
+              (the ${s.formationFee} formation fee
+              {(s.requiredWithFormation ?? 0) > 0 &&
+                ` plus $${s.requiredWithFormation} required with formation`}
+              {calculateRecurringStateFees(s, 1) > 0 &&
+                ` plus $${Math.round(calculateRecurringStateFees(s, 1)).toLocaleString()} in first-year recurring charges`}
+              )
+            </>
+          )}
+          , rising to ${Math.round(threeYear).toLocaleString()} by the end of
+          year three and ${Math.round(fiveYear).toLocaleString()} by the end
+          of year five. That 5-year total ranks {s.state} #{fiveYearRank} of{" "}
+          {rankedByFiveYear.length} jurisdictions in our verified dataset
+          (cheapest first) —{" "}
+          {medianDiff === 0
+            ? `exactly the $${Math.round(medianFiveYear).toLocaleString()} national median`
+            : `$${Math.abs(medianDiff).toLocaleString()} ${medianDiff < 0 ? "below" : "above"} the $${Math.round(medianFiveYear).toLocaleString()} national median`}
+          .
+          {cheaperNeighbour && (
+            <>
+              {" "}
+              The next-cheaper state is{" "}
+              <Link
+                href={`/llc-cost-by-state/${cheaperNeighbour.item.slug}`}
+                className="text-[#1769AA] hover:underline"
+              >
+                {cheaperNeighbour.item.state} at $
+                {Math.round(cheaperNeighbour.total).toLocaleString()} over five
+                years
+              </Link>
+              .
+            </>
+          )}
+          {pricierNeighbour && (
+            <>
+              {" "}
+              The next-pricier state is{" "}
+              <Link
+                href={`/llc-cost-by-state/${pricierNeighbour.item.slug}`}
+                className="text-[#1769AA] hover:underline"
+              >
+                {pricierNeighbour.item.state} at $
+                {Math.round(pricierNeighbour.total).toLocaleString()} over five
+                years
+              </Link>
+              .
+            </>
+          )}{" "}
+          See the full ranking on the{" "}
+          <Link href="/cheapest-states-to-form-an-llc" className="text-[#1769AA] hover:underline">
+            cheapest states to form an LLC
+          </Link>{" "}
+          page, or the underlying figures in the{" "}
+          <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+            2027 LLC fee dataset
+          </Link>
+          .
+        </p>
       </section>
 
       <div className="mt-8">

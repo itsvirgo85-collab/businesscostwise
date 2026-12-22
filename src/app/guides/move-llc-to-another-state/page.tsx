@@ -4,6 +4,7 @@ import Link from "next/link";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import ArticleJsonLd from "@/components/seo/ArticleJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import CountryGuideLinks from "@/components/CountryGuideLinks";
 
 export const metadata: Metadata = {
   title: { absolute: "How to Move an LLC to Another State (2026)" },
@@ -171,6 +172,8 @@ export default function MoveLlcPage() {
           <li><Link href="/llc-cost-by-state" className="text-[#1769AA] hover:underline">LLC Costs by State</Link></li>
         </ul>
       </section>
+
+      <CountryGuideLinks />
 
       <p className="mt-10 max-w-3xl text-xs leading-relaxed text-slate-500">
         Educational information only. Not legal advice. Domestication availability and exit requirements vary by state; confirm both states’ rules before filing.

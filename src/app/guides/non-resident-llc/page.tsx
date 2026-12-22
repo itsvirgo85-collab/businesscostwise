@@ -4,6 +4,7 @@ import Link from "next/link";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import ArticleJsonLd from "@/components/seo/ArticleJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import CountryGuideLinks from "@/components/CountryGuideLinks";
 
 export const metadata: Metadata = {
   title: { absolute: "Can a Non-Resident Form an LLC in the USA? (2026)" },
@@ -235,6 +236,8 @@ export default function NonResidentLlcPage() {
           <li><Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC Cost Calculator</Link></li>
         </ul>
       </section>
+
+      <CountryGuideLinks />
 
       <p className="mt-10 max-w-3xl text-xs leading-relaxed text-slate-500">
         Educational information only. Not legal or tax advice. US tax rules for foreign owners are complex and the penalties are large — work with a CPA experienced in non-resident filings.

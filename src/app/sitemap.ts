@@ -19,7 +19,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Indexing/ranking fix batch 21 Dec 2026 (meta trims on 3 pages).
   const fixLastMod = new Date("2026-12-21");
   const fixPaths = new Set(["/llc-cost-calculator", "/llc-fees-2027-dataset", "/annual-report-requirements-by-state"]);
-  const phase1StateSlugs = new Set(["ohio", "florida", "texas", "california", "illinois", "georgia", "delaware", "montana", "nevada", "wyoming"]);
+  // IndexLantern audit batch 22 Dec 2026: reciprocal country-guide links on
+  // the six topical guides; all state pages gained the worked-example
+  // ranking section (state lastmod below).
+  const auditLastMod = new Date("2026-12-22");
+  const auditPaths = new Set([
+    "/guides/franchise-tax-explained",
+    "/guides/how-to-dissolve-an-llc",
+    "/guides/llc-for-real-estate",
+    "/guides/move-llc-to-another-state",
+    "/guides/what-is-an-operating-agreement",
+    "/guides/non-resident-llc",
+  ]);
 
   const staticPaths: {
     path: string;
@@ -91,7 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = staticPaths.map((p) => ({
     url: `${base}${p.path}`,
-    lastModified: fixPaths.has(p.path) ? fixLastMod : p.phase1 ? phase1LastMod : p.updated ? updatedLastMod : staticLastMod,
+    lastModified: auditPaths.has(p.path) ? auditLastMod : fixPaths.has(p.path) ? fixLastMod : p.phase1 ? phase1LastMod : p.updated ? updatedLastMod : staticLastMod,
     changeFrequency: p.changeFrequency,
     priority: p.priority,
   }));
@@ -99,7 +110,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const statePages: MetadataRoute.Sitemap = STATE_FEES.filter((s) => s.status === "verified").map(
     (s) => ({
       url: `${base}/llc-cost-by-state/${s.slug}`,
-      lastModified: phase1StateSlugs.has(s.slug) ? phase1LastMod : new Date(s.verifiedAt),
+      // All state pages changed 22 Dec 2026 (worked-example ranking section).
+      lastModified: auditLastMod,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })

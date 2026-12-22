@@ -127,7 +127,9 @@ test("registered agent push: 2027 title/H1/direct answer/FAQs, no provider named
 test("sitemap: only Phase 2 pages join the 2026-12-15 lastmod set", () => {
   assert.match(
     sitemap,
-    /phase1StateSlugs = new Set\(\["ohio", "florida", "texas", "california", "illinois", "georgia", "delaware", "montana", "nevada", "wyoming"\]\)/,
+    // 22 Dec 2026 audit batch superseded the Phase 1-3 state lastmod set:
+    // every state page changed, so all carry the audit date.
+    /const auditLastMod = new Date\("2026-12-22"\)/,
   );
   assert.match(
     sitemap,

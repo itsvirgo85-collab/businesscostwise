@@ -67,7 +67,9 @@ test("hub: exact-phrase title, cost-of-llc-by-state FAQ, Phase 1-3 links", () =>
 test("sitemap: Phase 3 pages join the 2026-12-15 lastmod set", () => {
   assert.match(
     sitemap,
-    /phase1StateSlugs = new Set\(\["ohio", "florida", "texas", "california", "illinois", "georgia", "delaware", "montana", "nevada", "wyoming"\]\)/,
+    // 22 Dec 2026 audit batch superseded the Phase 1-3 state lastmod set:
+    // every state page changed, so all carry the audit date.
+    /const auditLastMod = new Date\("2026-12-22"\)/,
   );
   assert.match(sitemap, /\{ path: "\/llc-cost-by-state", updated: true, phase1: true,/);
   assert.match(sitemap, /\{ path: "\/hidden-costs-of-forming-an-llc", phase1: true,/);

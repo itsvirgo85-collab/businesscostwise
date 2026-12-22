@@ -10,10 +10,11 @@ test("static sitemap URLs do not claim a fresh lastmod on every request", () => 
   assert.doesNotMatch(staticPagesBlock, /lastModified:\s*now/);
 });
 
-test("verified state sitemap URLs retain their actual data verification date", () => {
-  // Phase 1 pages changed 15 Dec 2026 carry that change date; every other
-  // state page keeps its data verification date.
-  assert.match(sitemapSource, /phase1StateSlugs\.has\(s\.slug\) \? phase1LastMod : new Date\(s\.verifiedAt\)/);
+test("state sitemap URLs carry the audit-batch change date", () => {
+  // 22 Dec 2026 audit batch changed every state page (worked-example
+  // ranking section), so all state URLs carry that true change date.
+  assert.match(sitemapSource, /const auditLastMod = new Date\("2026-12-22"\)/);
+  assert.match(sitemapSource, /lastModified: auditLastMod,/);
 });
 
 test("the Contact page remains included in the sitemap", () => {

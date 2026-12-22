@@ -4,6 +4,7 @@ import Link from "next/link";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import ArticleJsonLd from "@/components/seo/ArticleJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import CountryGuideLinks from "@/components/CountryGuideLinks";
 
 export const metadata: Metadata = {
   title: { absolute: "What Is a Franchise Tax? Which States Charge It? (2026)" },
@@ -174,6 +175,8 @@ export default function FranchiseTaxPage() {
           <li><Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">LLC Cost Calculator — 5-year totals by state</Link></li>
         </ul>
       </section>
+
+      <CountryGuideLinks />
 
       <p className="mt-10 max-w-3xl text-xs leading-relaxed text-slate-500">
         Educational information only. Not tax advice. Franchise tax rules and thresholds change; confirm current figures with the state tax authority before relying on them.
