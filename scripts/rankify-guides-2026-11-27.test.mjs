@@ -110,7 +110,7 @@ test("computed fee facts the narratives rely on", () => {
 test("FAQ lists stay in sync with FaqJsonLd (same array renders both)", () => {
   for (const [name, src, count] of [
     ["how-to-form-an-llc", formation, 12],
-    ["llc-cost-by-state", costByState, 6],
+    ["llc-cost-by-state", costByState, 8],
   ]) {
     assert.match(src, /<FaqJsonLd faqs=\{faqs\} \/>/, `${name}: FaqJsonLd not fed from the faqs array`);
     const questions = src.match(/question: /g) ?? [];

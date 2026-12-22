@@ -7,14 +7,14 @@ import AnnualReportCalculator from "@/components/calculators/AnnualReportCalcula
 import AnnualReportTable from "@/components/calculators/AnnualReportTable";
 
 export const metadata: Metadata = {
-  title: { absolute: "LLC Annual Report Fee Calculator by State 2027 — $0 States" },
+  title: { absolute: "LLC Annual Fees by State 2027 — Annual Report Fee Calculator" },
   description:
-    "LLC annual report fees for all 50 states + DC: check any state's fee, frequency and 5-year renewal total, which states charge $0, and missed-deadline penalties.",
+    "LLC annual fees by state for all 50 states + DC: annual report fee, frequency, 5-year renewal total, $0 states and missed-deadline penalties.",
   alternates: { canonical: "/annual-report-requirements-by-state" },
   openGraph: {
-    title: "LLC Annual Report Fee Calculator by State 2027 — $0 States",
+    title: "LLC Annual Fees by State 2027 — Annual Report Fee Calculator",
     description:
-      "LLC annual report fees for all 50 states + DC: check any state's fee, frequency and 5-year renewal total, which states charge $0, and missed-deadline penalties.",
+      "LLC annual fees by state for all 50 states + DC: annual report fee, frequency, 5-year renewal total, $0 states and missed-deadline penalties.",
     type: "article",
     url: "/annual-report-requirements-by-state",
     images: [
@@ -22,15 +22,15 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "LLC Annual Report Fees by State 2027 — $0 States & Deadlines",
+        alt: "LLC Annual Fees by State 2027 — Report Fees, $0 States & Deadlines",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LLC Annual Report Fee Calculator by State 2027 — $0 States",
+    title: "LLC Annual Fees by State 2027 — Annual Report Fee Calculator",
     description:
-      "LLC annual report fees for all 50 states + DC: check any state's fee, frequency and 5-year renewal total, which states charge $0, and missed-deadline penalties.",
+      "LLC annual fees by state for all 50 states + DC: annual report fee, frequency, 5-year renewal total, $0 states and missed-deadline penalties.",
     images: ["/twitter-image"],
   },
 };
@@ -51,7 +51,35 @@ export default function AnnualReportPage() {
 
   const withFranchise = verified.filter((s) => (s.franchiseTax ?? 0) > 0);
 
+  // Phase 2 push (15 Dec 2026): direct-answer stats computed from
+  // stateFees.ts — never literals.
+  const florida = verified.find((s) => s.slug === "florida");
+  const illinois = verified.find((s) => s.slug === "illinois");
+  const annualFeesSorted = verified
+    .filter((s) => s.annualFrequency === "annual" && s.annualFee != null)
+    .map((s) => s.annualFee as number)
+    .sort((a, b) => a - b);
+  const medianAnnualFee =
+    annualFeesSorted.length === 0
+      ? 0
+      : annualFeesSorted.length % 2 === 1
+        ? annualFeesSorted[Math.floor(annualFeesSorted.length / 2)]
+        : (annualFeesSorted[annualFeesSorted.length / 2 - 1] +
+            annualFeesSorted[annualFeesSorted.length / 2]) /
+          2;
+  const priciestAnnual = verified
+    .filter((s) => s.annualFrequency === "annual" && s.annualFee != null)
+    .sort((a, b) => (b.annualFee ?? 0) - (a.annualFee ?? 0))[0];
+
   const faqs = [
+    {
+      question: "What are LLC annual fees by state in 2027?",
+      answer: `LLC annual fees by state run from $0 in ${noRecurring.length} jurisdictions (${noRecurring.map((s) => s.state).join(", ")}) to $${priciestAnnual?.annualFee} a year in ${priciestAnnual?.state} for the annual report itself, with a median annual report fee of $${medianAnnualFee} among states that charge one every year. Franchise/entity taxes sit on top in some states, such as $${california?.franchiseTax} a year in California and $${delaware?.franchiseTax} a year in Delaware. Formation fees are separate — see the LLC cost by state table for those.`,
+    },
+    {
+      question: "Which state has the highest LLC annual fee?",
+      answer: `${priciestAnnual?.state} has the highest annual report fee at $${priciestAnnual?.annualFee} a year. Counting franchise/entity taxes, California is the most expensive state to keep an LLC in, at $${california?.franchiseTax} a year in annual LLC tax plus a $${california?.annualFee} Statement of Information every two years. Check the table above for every state's fee and frequency.`,
+    },
     {
       question: "What is an LLC annual report?",
       answer:
@@ -98,6 +126,21 @@ export default function AnnualReportPage() {
         `Several states charge $0 in annual Secretary of State report fees, including ${zeroReportStates.join(", ")}. Some still require the filing itself even though the fee is $0. Even in $0-report states, budget for a registered agent if you have no physical street address in that state.`,
     },
     {
+      question: "What are the California LLC annual fees?",
+      answer:
+        `California LLC annual fees are the $${california?.franchiseTax} annual LLC tax ($${california?.franchiseTaxFirstYear} in the first taxable year for LLCs whose first taxable year begins in 2027–2029, under SB 122), plus a $${california?.annualFee} Statement of Information every two years. Additional income-based LLC fees can apply at higher California-source income and are not included in the fixed-fee estimate. See the California state page for year-one and 5-year totals.`,
+    },
+    {
+      question: "What are the Florida LLC annual fees?",
+      answer:
+        `The Florida LLC annual fee is the $${florida?.annualFee} annual report, due each year to keep the LLC active. A late annual report adds a $400 penalty, so file on time. See the Florida state page for formation, year-one and 5-year totals.`,
+    },
+    {
+      question: "What are the Illinois LLC annual fees?",
+      answer:
+        `The Illinois LLC annual fee is the $${illinois?.annualFee} annual report, due each year in the anniversary month of formation. See the Illinois state page for formation, year-one and 5-year totals.`,
+    },
+    {
       question: "What happens operationally if I miss a US state annual report deadline?",
       answer:
         "Missing an annual report deadline triggers an automatic state late penalty — from $25 plus interest in Arkansas to $400 in Florida and $200 plus 1.5% monthly interest in Delaware. If left unpaid, the Secretary of State marks the LLC “Delinquent” or “Administratively Dissolved,” and restoring good standing requires a reinstatement filing plus all back-owed annual fees.",
@@ -117,11 +160,30 @@ export default function AnnualReportPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        LLC Annual Report Requirements by State (2027)
+        LLC Annual Fees by State (2027)
       </h1>
 
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">
         <strong>Short answer:</strong> Most U.S. states require LLCs to file an annual or biennial report and pay a fee. A smaller group of states currently charge little or nothing for the report itself. Some states also impose franchise or privilege taxes that can be much larger than the report fee. This page groups states by frequency and highlights material recurring taxes.
+      </p>
+
+      <p className="mt-4 text-slate-700 leading-relaxed">
+        <strong>Direct answer:</strong> LLC annual fees by state run from $0 in{" "}
+        {noRecurring.length} jurisdictions to ${priciestAnnual?.annualFee} a
+        year in {priciestAnnual?.state} for the annual report itself, with a
+        median annual report fee of ${medianAnnualFee} among states that charge
+        one every year. Franchise/entity taxes sit on top in some states —
+        ${california?.franchiseTax} a year in California and $
+        {delaware?.franchiseTax} a year in Delaware. Compare every figure in
+        the{" "}
+        <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+          2027 fee dataset
+        </Link>{" "}
+        or price a full total with the{" "}
+        <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">
+          LLC cost calculator
+        </Link>
+        .
       </p>
 
       <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
@@ -272,6 +334,21 @@ export default function AnnualReportPage() {
             <Link href="/cheapest-states-to-form-an-llc" className="text-[#1769AA] hover:underline">
               Cheapest States to Form an LLC
             </Link>
+          </li>
+          <li>
+            <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+              2027 LLC Fee Dataset (all 51 jurisdictions)
+            </Link>
+          </li>
+          <li>
+            Popular state pages:{" "}
+            <Link href="/llc-cost-by-state/ohio" className="text-[#1769AA] hover:underline">Ohio</Link>,{" "}
+            <Link href="/llc-cost-by-state/florida" className="text-[#1769AA] hover:underline">Florida</Link>,{" "}
+            <Link href="/llc-cost-by-state/texas" className="text-[#1769AA] hover:underline">Texas</Link>,{" "}
+            <Link href="/llc-cost-by-state/california" className="text-[#1769AA] hover:underline">California</Link>,{" "}
+            <Link href="/llc-cost-by-state/illinois" className="text-[#1769AA] hover:underline">Illinois</Link>,{" "}
+            <Link href="/llc-cost-by-state/georgia" className="text-[#1769AA] hover:underline">Georgia</Link>,{" "}
+            <Link href="/llc-cost-by-state/delaware" className="text-[#1769AA] hover:underline">Delaware</Link>
           </li>
           <li>
             <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">

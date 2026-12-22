@@ -14,12 +14,12 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 export const metadata: Metadata = {
   title: { absolute: "LLC Cost Calculator by State 2027: Online vs Mail" },
   description:
-    "Free LLC cost calculator for all 50 states + DC. Online vs mail formation fees, required-with-formation charges, annual reports and franchise taxes with year 1 and 5-year totals, official source links and a shareable result link.",
+    "Free LLC cost calculator for all 50 states + DC: online vs mail fees, required charges, annual reports and franchise taxes, with year 1 and 5-year totals.",
   alternates: { canonical: "/llc-cost-calculator" },
   openGraph: {
     title: "LLC Cost Calculator by State 2027: Online vs Mail",
     description:
-      "Free LLC cost calculator for all 50 states + DC. Online vs mail formation fees, required-with-formation charges, annual reports and franchise taxes with year 1 and 5-year totals, official source links and a shareable result link.",
+      "Free LLC cost calculator for all 50 states + DC: online vs mail fees, required charges, annual reports and franchise taxes, with year 1 and 5-year totals.",
     type: "website",
     url: "/llc-cost-calculator",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "LLC Cost Calculator by State 2027: Online vs Mail" }],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "LLC Cost Calculator by State 2027: Online vs Mail",
     description:
-      "Free LLC cost calculator for all 50 states + DC. Online vs mail formation fees, required-with-formation charges, annual reports and franchise taxes with year 1 and 5-year totals, official source links and a shareable result link.",
+      "Free LLC cost calculator for all 50 states + DC: online vs mail fees, required charges, annual reports and franchise taxes, with year 1 and 5-year totals.",
     images: ["/twitter-image"],
   },
 };
@@ -108,6 +108,10 @@ export default function LLCCostCalculatorPage() {
     {
       question: "What is the cheapest state to form an LLC with no annual fee?",
       answer: "On five-year cost, Missouri ($45 total), Arizona ($50), Mississippi ($50) and New Mexico ($50) are the cheapest in our data, and none of them charges an annual report fee. But forming out of state only saves money if you do not also have to register as a foreign LLC at home — that second filing usually wipes out the saving, which is why most owners form in their home state.",
+    },
+    {
+      question: "How much does an LLC cost in Ohio, Florida, Texas and Illinois?",
+      answer: `From the verified data behind this calculator: Ohio $${yearOneTotal("ohio")} in year one and $${fiveYearTotal("ohio").toLocaleString()} over five years (no annual report); Florida $${yearOneTotal("florida")} in year one and $${fiveYearTotal("florida").toLocaleString()} over five years; Texas $${yearOneTotal("texas")} in year one and $${fiveYearTotal("texas").toLocaleString()} over five years before any franchise tax above the no-tax-due threshold; Illinois $${yearOneTotal("illinois")} in year one and $${fiveYearTotal("illinois").toLocaleString()} over five years. Select any state in the calculator for its exact breakdown.`,
     },
     {
       question: "How much does it cost to form an LLC in California?",
@@ -405,7 +409,61 @@ export default function LLCCostCalculatorPage() {
           .
         </p>
       </section>
-      <section className="mt-12 max-w-3xl">
+            <section className="mt-14 max-w-3xl">
+        <h2 className="text-xl font-semibold text-[#102A43]">
+          LLC cost calculator results for popular states
+        </h2>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Year-one and 5-year state-fee totals for the states readers price most
+          often, from the same verified data as the calculator above. Open a
+          state page for its full fee breakdown and official source links, or
+          compare all 51 jurisdictions in the{" "}
+          <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+            2027 fee dataset
+          </Link>
+          .
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <tr>
+                <th className="px-4 py-3 font-medium">State</th>
+                <th className="px-4 py-3 font-medium">Formation fee</th>
+                <th className="px-4 py-3 font-medium">Year 1 (state fees)</th>
+                <th className="px-4 py-3 font-medium">5-year (state fees)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {["ohio", "florida", "texas", "california", "illinois"].map((slug) => {
+                const s = getStateBySlug(slug)!;
+                return (
+                  <tr key={slug}>
+                    <td className="px-4 py-3 font-semibold">
+                      <Link href={`/llc-cost-by-state/${slug}`} className="text-[#1769AA] hover:underline">
+                        {s.state} LLC cost
+                      </Link>
+                    </td>
+                    <td className="px-4 py-3">${s.formationFee}</td>
+                    <td className="px-4 py-3">${yearOneTotal(slug).toLocaleString()}</td>
+                    <td className="px-4 py-3 font-semibold">${fiveYearTotal(slug).toLocaleString()}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm text-slate-600">
+          California year one assumes a 2027 formation with the reduced
+          first-year annual tax. Texas excludes franchise tax above the
+          no-tax-due threshold. See{" "}
+          <Link href="/how-much-does-it-cost-to-start-an-llc" className="text-[#1769AA] hover:underline">
+            how much does an LLC cost
+          </Link>{" "}
+          for the full breakdown by cost category.
+        </p>
+      </section>
+
+      <section className="mt-14 max-w-3xl">
         <h2 className="text-xl font-semibold text-[#102A43]">Frequently asked questions</h2>
         <div className="mt-6 space-y-4">
           {faqs.map((f, i) => (

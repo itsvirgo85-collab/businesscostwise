@@ -4,28 +4,30 @@ import Link from "next/link";
 import RegisteredAgentCalculator from "@/components/calculators/RegisteredAgentCalculator";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { getStateBySlug } from "@/data/stateFees";
 
 export const metadata: Metadata = {
-  title: { absolute: "Registered Agent Cost Calculator (2026)" },
+  title: { absolute: "Registered Agent Cost Calculator 2027 — Yearly Prices" },
   description:
-    "Every LLC needs a registered agent in place. Compare commercial service costs vs serving as your own agent, with multi-year totals and the privacy trade-offs.",
+    "How much does it cost to have a registered agent in 2027? Compare commercial service costs ($50–$300 a year) vs serving as your own agent at $0, with 5-year totals.",
   alternates: { canonical: "/tools/registered-agent-cost-calculator" },
   openGraph: {
-    title: "Registered Agent Cost Calculator (2026)",
+    title: "Registered Agent Cost Calculator 2027 — Yearly Prices",
     description:
-      "Every LLC needs a registered agent in place. Compare commercial service costs vs serving as your own agent, with multi-year totals and the privacy trade-offs.",
+      "How much does it cost to have a registered agent in 2027? Compare commercial service costs ($50–$300 a year) vs serving as your own agent at $0, with 5-year totals.",
     type: "website",
     url: "/tools/registered-agent-cost-calculator",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Registered Agent Cost Calculator (2026)",
+    title: "Registered Agent Cost Calculator 2027 — Yearly Prices",
     description:
-      "Every LLC needs a registered agent in place. Compare commercial service costs vs serving as your own agent, with multi-year totals and the privacy trade-offs.",
+      "How much does it cost to have a registered agent in 2027? Compare commercial service costs ($50–$300 a year) vs serving as your own agent at $0, with 5-year totals.",
   },
 };
 
 export default function RegisteredAgentPage() {
+  const delaware = getStateBySlug("delaware");
   const faqs = [
     {
       question: "How much does a registered agent cost?",
@@ -74,6 +76,16 @@ export default function RegisteredAgentPage() {
         "At this site's default of $125 a year, a registered agent costs $625 over five years. Across the mid-range prices on this page, $99 to $199 a year, the five-year total runs $495 to $995. Serving as your own agent costs $0 over five years, but your address goes on the public record. Use the calculator above for your rate.",
     },
     {
+      question: "How much does it cost to have a registered agent?",
+      answer:
+        "It costs $50–$300 a year for a commercial registered agent service, with mid-range services around $99–$199 a year and this site's calculator defaulting to $125 a year ($625 over five years). Serving as your own agent costs $0 where you have a qualifying in-state street address and are available during business hours. The price is set by the service, not by the state, and no provider is recommended here — compare renewal prices, not first-year offers.",
+    },
+    {
+      question: "What is the registered agent cost in Delaware?",
+      answer:
+        `A registered agent in Delaware costs the same $50–$300 a year as in most states — the price is set by the service, not by Delaware. It sits next to Delaware's $${delaware?.franchiseTax} annual LLC tax, so budget the agent on top of the state tax. You can be your own agent for $0 only with a Delaware street address and availability during business hours, which rules it out for most out-of-state founders. See the Delaware state page for the full state-fee picture.`,
+    },
+    {
       question: "What is the renewal cost for a registered agent?",
       answer:
         "The renewal price is what you pay each year after any first-year promotion ends, and it is often higher than the first year. Some formation companies include the first year free and then charge $99 to $199 a year at renewal. At this site's default of $125 a year, renewal costs $125 a year, or $625 over five years.",
@@ -96,11 +108,27 @@ export default function RegisteredAgentPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        Registered Agent Cost Calculator 2026
+        Registered Agent Cost Calculator 2027
       </h1>
 
       <p className="mt-4 max-w-3xl text-lg text-slate-600 leading-relaxed">
         Every LLC in every US state must maintain a registered agent with a physical street address in that state. The agent’s job is to receive official legal and tax documents during normal business hours.
+      </p>
+
+      <p className="mt-3 max-w-3xl text-slate-700 leading-relaxed">
+        <strong>Direct answer:</strong> a commercial registered agent costs
+        $50–$300 a year in 2027 (mid-range $99–$199; this calculator defaults
+        to $125 a year, $625 over five years), or $0 if you serve as your own
+        agent with a qualifying in-state address. Add it to your state fees
+        with the{" "}
+        <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">
+          LLC cost calculator
+        </Link>{" "}
+        and compare recurring state charges on{" "}
+        <Link href="/annual-report-requirements-by-state" className="text-[#1769AA] hover:underline">
+          LLC annual fees by state
+        </Link>
+        .
       </p>
 
       <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
@@ -144,7 +172,7 @@ export default function RegisteredAgentPage() {
       </section>
 
       <section className="mt-10 max-w-3xl">
-        <h2 className="text-xl font-semibold text-[#102A43]">Typical commercial pricing (2026)</h2>
+        <h2 className="text-xl font-semibold text-[#102A43]">Typical commercial pricing (2027)</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-700">
           <li>Budget services: often $50–$125 per year</li>
           <li>Mid-range / reputable providers: $99–$199 per year</li>
@@ -259,6 +287,21 @@ export default function RegisteredAgentPage() {
           <li>
             <Link href="/llc-cost-by-state" className="text-[#1769AA] hover:underline">
               LLC Costs by State
+            </Link>
+          </li>
+          <li>
+            <Link href="/annual-report-requirements-by-state" className="text-[#1769AA] hover:underline">
+              LLC Annual Fees by State
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-cost-by-state/delaware" className="text-[#1769AA] hover:underline">
+              Delaware LLC Cost
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+              2027 LLC Fee Dataset
             </Link>
           </li>
         </ul>

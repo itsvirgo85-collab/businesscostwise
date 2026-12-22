@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STATE_FEES } from "@/data/stateFees";
+import { calculateFiveYearStateCost, calculateRecurringStateFees } from "@/lib/stateCost";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import HiddenCostEstimator from "@/components/calculators/HiddenCostEstimator";
 
 export const metadata: Metadata = {
-  title: { absolute: "Hidden Costs of Forming an LLC (2026 Calculator & Breakdown)" },
+  title: { absolute: "Hidden Costs of Forming an LLC (2027 Calculator & Breakdown)" },
   description:
     "The filing fee is only the start: annual reports, franchise taxes, publication, and agent fees can add hundreds a year. See the real Year-1 cost by state.",
   alternates: { canonical: "/hidden-costs-of-forming-an-llc" },
   openGraph: {
-    title: "Hidden Costs of Forming an LLC (2026 Calculator & Breakdown)",
+    title: "Hidden Costs of Forming an LLC (2027 Calculator & Breakdown)",
     description:
       "The filing fee is only the start: annual reports, franchise taxes, publication, and agent fees can add hundreds a year. See the real Year-1 cost by state.",
     type: "article",
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Hidden Costs of Forming an LLC (2026 Calculator & Breakdown)",
+        alt: "Hidden Costs of Forming an LLC (2027 Calculator & Breakdown)",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hidden Costs of Forming an LLC (2026 Calculator & Breakdown)",
+    title: "Hidden Costs of Forming an LLC (2027 Calculator & Breakdown)",
     description:
       "The filing fee is only the start: annual reports, franchise taxes, publication, and agent fees can add hundreds a year. See the real Year-1 cost by state.",
     images: ["/twitter-image"],
@@ -39,6 +40,26 @@ export default function HiddenCostsPage() {
   const newMexico = verified.find((s) => s.slug === "new-mexico");
   const wyoming = verified.find((s) => s.slug === "wyoming");
   const delaware = verified.find((s) => s.slug === "delaware");
+  const california = verified.find((s) => s.slug === "california");
+
+  // Phase 3 push (15 Dec 2026): direct-answer figures computed from the
+  // verified dataset — no fee literal is hardcoded here.
+  const formationFees = verified
+    .map((s) => s.formationFee)
+    .filter((f): f is number => f != null)
+    .sort((a, b) => a - b);
+  const medianFormation = formationFees[Math.floor(formationFees.length / 2)];
+  const minFormation = formationFees[0];
+  const maxFormation = formationFees[formationFees.length - 1];
+  const fiveYearTotals = verified
+    .map((s) => calculateFiveYearStateCost(s))
+    .sort((a, b) => a - b);
+  const medianFiveYear = fiveYearTotals[Math.floor(fiveYearTotals.length / 2)];
+  const yearlyRecurring = verified
+    .map((s) => calculateRecurringStateFees(s, 5) / 5)
+    .sort((a, b) => a - b);
+  const medianYearlyRecurring = yearlyRecurring[Math.floor(yearlyRecurring.length / 2)];
+  const statesOver200Yearly = yearlyRecurring.filter((y) => y >= 200).length;
 
   const highRecurring = verified
     .map((s) => {
@@ -59,14 +80,21 @@ export default function HiddenCostsPage() {
 
   const faqs = [
     {
+      question: "What are the hidden costs of forming an LLC?",
+      answer: `Beyond the formation filing fee (median $${medianFormation} across all 50 states + DC, ranging $${minFormation}–$${maxFormation} online), the hidden costs are recurring annual or biennial report fees, franchise or privilege taxes, registered agent fees if you hire one, newspaper publication in a few states, and local business licenses. In our verified 2027 data the median LLC costs about $${Math.round(medianFiveYear).toLocaleString()} in state fees over five years — far more than the one-time filing fee alone.`,
+    },
+    {
+      question: "How much do hidden LLC costs add per year?",
+      answer: `It depends on the state. The median recurring state charge is about $${Math.round(medianYearlyRecurring)} a year, but ${statesOver200Yearly} states average $200 or more a year in report fees and franchise taxes, and California's $${california?.franchiseTax} annual LLC tax is the largest single recurring charge. A commercial registered agent, if you hire one, typically adds $50–$300 a year on top. Compare your state on the LLC annual fees by state page.`,
+    },
+    {
       question: "What are the most common hidden costs of an LLC?",
       answer:
         "The most common ones are annual or biennial report fees, franchise or privilege taxes, registered agent fees, and (in a few states) newspaper publication requirements. Local business licenses and optional expedited processing also add cost.",
     },
     {
       question: "Why is California considered expensive for LLCs?",
-      answer:
-        "California has a relatively modest formation fee, but it imposes an $800 minimum annual franchise tax on most LLCs regardless of income. That recurring cost makes long-term ownership more expensive than in many other states.",
+      answer: `California has a relatively modest $${california?.formationFee} formation fee, but it imposes a $${california?.franchiseTax} annual LLC tax on most LLCs regardless of income ($${california?.franchiseTaxFirstYear} in the first taxable year for LLCs whose first taxable year begins in 2027–2029). That recurring cost makes long-term ownership more expensive than in many other states.`,
     },
     {
       question: "Do all states require annual reports?",
@@ -134,11 +162,33 @@ export default function HiddenCostsPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        Hidden Costs of Forming an LLC in 2026
+        Hidden Costs of Forming an LLC in 2027
       </h1>
 
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">
         <strong>Short answer:</strong> The state formation fee is only the first number most people see. The real multi-year cost of an LLC often includes annual or biennial reports, franchise or privilege taxes, publication requirements, registered agent services, and local licenses. This page outlines the common categories so you can budget more accurately.
+      </p>
+
+      <p className="mt-4 text-slate-700 leading-relaxed">
+        <strong>Direct answer (2027 data):</strong> the median formation fee
+        is ${medianFormation} (range ${minFormation}–${maxFormation} online),
+        but the median LLC pays about $
+        {Math.round(medianFiveYear).toLocaleString()} in state fees over five
+        years once recurring report fees and franchise taxes are counted — and{" "}
+        {statesOver200Yearly} states average $200 or more a year in recurring
+        state charges alone. Price your own state with the{" "}
+        <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">
+          LLC cost calculator
+        </Link>
+        , compare recurring charges on the{" "}
+        <Link href="/annual-report-requirements-by-state" className="text-[#1769AA] hover:underline">
+          LLC annual fees by state
+        </Link>{" "}
+        page, or download the{" "}
+        <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+          2027 fee dataset
+        </Link>
+        .
       </p>
 
       <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
@@ -191,7 +241,7 @@ export default function HiddenCostsPage() {
       <section className="mt-12">
         <h2 className="text-2xl font-bold text-[#102A43]">2. Franchise Tax & Minimum Taxes</h2>
         <p className="mt-3 text-slate-700 leading-relaxed">
-          Some states impose a franchise tax, privilege tax, or minimum business tax on LLCs regardless of (or in addition to) income. The best-known example is California’s $800 annual franchise tax. Delaware, Tennessee, and several other states also have material recurring charges that are easy to overlook when comparing only formation fees.
+          Some states impose a franchise tax, privilege tax, or minimum business tax on LLCs regardless of (or in addition to) income. The best-known example is California’s annual LLC tax — $400 in the first taxable year for 2027–2029 formations, then $800 a year. Delaware, Tennessee, and several other states also have material recurring charges that are easy to overlook when comparing only formation fees.
         </p>
       </section>
 
@@ -361,6 +411,36 @@ export default function HiddenCostsPage() {
           <li>
             <Link href="/tools/llc-tax-estimator" className="text-[#1769AA] hover:underline">
               LLC Tax Estimator
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+              2027 LLC Fee Dataset (CSV)
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-cost-by-state/california" className="text-[#1769AA] hover:underline">
+              California LLC Cost
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-cost-by-state/nevada" className="text-[#1769AA] hover:underline">
+              Nevada LLC Cost
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-cost-by-state/delaware" className="text-[#1769AA] hover:underline">
+              Delaware LLC Cost
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-cost-by-state/wyoming" className="text-[#1769AA] hover:underline">
+              Wyoming LLC Cost
+            </Link>
+          </li>
+          <li>
+            <Link href="/llc-cost-by-state/montana" className="text-[#1769AA] hover:underline">
+              Montana LLC Formation Costs and Fees
             </Link>
           </li>
           <li>

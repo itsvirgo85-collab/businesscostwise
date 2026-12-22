@@ -204,7 +204,7 @@ test("computed fee facts the narratives rely on", () => {
 test("FAQ list stays in sync with FaqJsonLd (same array renders both)", () => {
   assert.match(page, /<FaqJsonLd faqs=\{faqs\} \/>/, "FaqJsonLd not fed from the faqs array");
   const entries = faqEntries(page);
-  assert.equal(entries.length, 6, `expected 6 FAQs, found ${entries.length}`);
+  assert.equal(entries.length, 8, `expected 8 FAQs, found ${entries.length}`);
 });
 
 test("page derives fees from stateFees.ts / stateCost", () => {

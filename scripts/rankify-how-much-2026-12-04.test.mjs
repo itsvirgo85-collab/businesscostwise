@@ -112,7 +112,7 @@ test("no hardcoded state-fee literals remain in the changed sections", () => {
     ["metadata", sectionBetween(page, "export const metadata", "\n};")],
     ["first paragraph", sectionBetween(page, '<p className="mt-4 text-lg', "</p>")],
     ["Alabama paragraph", sectionBetween(page, "Alabama is included", "</p>")],
-    ["quick-answer box", sectionBetween(page, "Quick answer (2026)", "</section>")],
+    ["quick-answer box", sectionBetween(page, "Quick answer (2027)", "</section>")],
     ["5-year section", sectionBetween(page, "How much does an LLC cost over 5 years?", "</section>")],
   ];
   const touchedQuestions = new Set([
@@ -176,7 +176,8 @@ test("computed fee facts the narratives rely on", () => {
 test("FAQ list stays in sync with FaqJsonLd (same array renders both)", () => {
   assert.match(page, /<FaqJsonLd faqs=\{faqs\} \/>/, "FaqJsonLd not fed from the faqs array");
   const entries = faqEntries(page);
-  assert.equal(entries.length, 22, `expected 22 FAQs, found ${entries.length}`);
+  // 22 + 3 Phase 1 long-tail FAQs added 15 Dec 2026.
+  assert.equal(entries.length, 25, `expected 25 FAQs, found ${entries.length}`);
   assert.ok(
     entries.some((e) => e.question === "How much does an LLC cost?"),
     "exact-phrase FAQ question missing",

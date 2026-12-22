@@ -7,23 +7,23 @@ import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: { absolute: "LLC Cost by State 2027 — All 50 States + DC" },
+  title: { absolute: "LLC Cost by State 2027 — Formation & Annual Fees" },
   description:
-    "LLC costs by state for all 50 states + DC: verified formation fees and recurring annual or biennial costs, with official source links and multi-year context.",
+    "LLC cost by state for all 50 states + DC in 2027: verified formation fees, annual fees and 5-year totals, cheapest to most expensive, with official source links.",
   alternates: { canonical: "/llc-cost-by-state" },
   openGraph: {
-    title: "LLC Cost by State 2027 — All 50 States + DC",
+    title: "LLC Cost by State 2027 — Formation & Annual Fees",
     description:
-      "LLC costs by state for all 50 states + DC: verified formation fees and recurring annual or biennial costs, with official source links and multi-year context.",
+      "LLC cost by state for all 50 states + DC in 2027: verified formation fees, annual fees and 5-year totals, cheapest to most expensive, with official source links.",
     type: "article",
     url: "/llc-cost-by-state",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "LLC Costs by State 2027 — All 50 States + DC" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "LLC Cost by State 2027 — Formation & Annual Fees" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LLC Cost by State 2027 — All 50 States + DC",
+    title: "LLC Cost by State 2027 — Formation & Annual Fees",
     description:
-      "LLC costs by state for all 50 states + DC: verified formation fees and recurring annual or biennial costs, with official source links and multi-year context.",
+      "LLC cost by state for all 50 states + DC in 2027: verified formation fees, annual fees and 5-year totals, cheapest to most expensive, with official source links.",
     images: ["/twitter-image"],
   },
 };
@@ -57,6 +57,7 @@ export default function LLCCostByStatePage() {
     .map((s) => ({ fee: s, total: calculateFiveYearStateCost(s) }))
     .sort((a, b) => a.total - b.total);
   const cheapestFiveYear = byFiveYear[0];
+  const medianFiveYear = byFiveYear[Math.floor(byFiveYear.length / 2)].total;
   const priciestFiveYear = byFiveYear[byFiveYear.length - 1];
   const delaware = getStateBySlug("delaware")!;
   const california = getStateBySlug("california")!;
@@ -106,6 +107,14 @@ export default function LLCCostByStatePage() {
 
   const faqs = [
     {
+      question: "What is the cost of LLC by state in 2027?",
+      answer: `The cost of an LLC by state in 2027 runs from $${minFormationFee} to form in ${minFormation.state} to $${maxFormationFee} in ${maxFormation.state}, with a median formation fee of $${medianFormationFee}. Over five years, state fees run from $${cheapestFiveYear.total} in ${cheapestFiveYear.fee.state} to $${priciestFiveYear.total.toLocaleString()} in ${priciestFiveYear.fee.state}, with a median five-year total of about $${Math.round(medianFiveYear).toLocaleString()}. The table below lists every state with its official source.`,
+    },
+    {
+      question: "What is the average LLC cost by state?",
+      answer: `The median formation fee across all 50 states + DC is $${medianFormationFee}, and the median five-year state total is about $${Math.round(medianFiveYear).toLocaleString()} once recurring report fees and franchise taxes are counted. Averages hide big differences, so compare your own state's five-year total in the table rather than budgeting from the national median.`,
+    },
+    {
       question: "How much does it cost to form an LLC by state?",
       answer: `State formation filing fees run from $${minFormationFee} in ${minFormation.state} to $${maxFormationFee} in ${maxFormation.state}. Recurring annual or biennial report fees and franchise taxes add more over time, so compare the five-year total — not just the filing fee — before choosing a state.`,
     },
@@ -151,7 +160,16 @@ export default function LLCCostByStatePage() {
         <strong>Short answer:</strong> LLC cost by state typically ranges from about $
         {minFormationFee} to ${maxFormationFee} for the formation filing fee alone. Recurring
         annual or biennial report fees and franchise taxes often matter more over multi-year
-        ownership than the one-time fee.
+        ownership than the one-time fee. The median formation fee is ${medianFormationFee} and
+        the median five-year state total is about $
+        {Math.round(medianFiveYear).toLocaleString()}; five-year totals run from $
+        {cheapestFiveYear.total} in {cheapestFiveYear.fee.state} to $
+        {priciestFiveYear.total.toLocaleString()} in {priciestFiveYear.fee.state}. Full
+        figures are in the{" "}
+        <Link href="/llc-fees-2027-dataset" className="font-medium text-[#1769AA] hover:underline">
+          2027 fee dataset
+        </Link>
+        .
       </p>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -384,6 +402,35 @@ export default function LLCCostByStatePage() {
         </div>
       </section>
 
+      <section className="mt-12 max-w-3xl">
+        <h2 className="text-2xl font-bold text-[#102A43]">Popular state cost guides</h2>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          Start with the state cost guides readers compare most, each with
+          verified 2027 formation and recurring fees:{" "}
+          {[
+            ["new-hampshire", "New Hampshire LLC cost"],
+            ["michigan", "Michigan LLC cost"],
+            ["utah", "Utah LLC cost"],
+            ["arizona", "Arizona LLC cost"],
+            ["wisconsin", "Wisconsin LLC cost"],
+            ["alaska", "Alaska LLC cost"],
+            ["illinois", "Illinois LLC cost"],
+            ["wyoming", "Wyoming LLC cost"],
+            ["delaware", "Delaware LLC cost"],
+          ].map(([slug, label], i, arr) => (
+            <span key={slug}>
+              <Link
+                href={`/llc-cost-by-state/${slug}`}
+                className="font-medium text-[#1769AA] hover:underline"
+              >
+                {label}
+              </Link>
+              {i < arr.length - 1 ? ", " : "."}
+            </span>
+          ))}
+        </p>
+      </section>
+
       <div className="mt-8">
         <StateCostTable rows={tableRows} />
       </div>
@@ -418,6 +465,45 @@ export default function LLCCostByStatePage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl">
+        <h2 className="text-2xl font-bold text-[#102A43]">Popular state LLC costs</h2>
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          The most-searched state cost pages, each with verified 2027 formation
+          and recurring fees:{" "}
+          {[
+            ["ohio", "Ohio LLC cost"],
+            ["florida", "cost to form an LLC in Florida"],
+            ["texas", "LLC cost in Texas"],
+            ["california", "California LLC cost"],
+            ["illinois", "Illinois LLC cost"],
+            ["georgia", "Georgia LLC cost"],
+            ["delaware", "Delaware LLC cost"],
+            ["montana", "Montana LLC formation costs and fees"],
+            ["nevada", "Nevada LLC cost"],
+            ["wyoming", "Wyoming LLC cost"],
+          ].map(([slug, label], i, arr) => (
+            <span key={slug}>
+              <Link
+                href={`/llc-cost-by-state/${slug}`}
+                className="font-medium text-[#1769AA] hover:underline"
+              >
+                {label}
+              </Link>
+              {i < arr.length - 1 ? ", " : "."}
+            </span>
+          ))}{" "}
+          See also the{" "}
+          <Link href="/cheapest-states-to-form-an-llc" className="font-medium text-[#1769AA] hover:underline">
+            cheapest state to form an LLC
+          </Link>{" "}
+          ranking and{" "}
+          <Link href="/annual-report-requirements-by-state" className="font-medium text-[#1769AA] hover:underline">
+            LLC annual fees by state
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-6 max-w-3xl">

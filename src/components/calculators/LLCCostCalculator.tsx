@@ -143,9 +143,9 @@ export default function LLCCostCalculator() {
   }
 
   const barSegments = [
-    { label: "Formation", value: result.formationFee, className: "bg-[#1769AA]" },
+    { label: "Formation", value: result.formationFee, className: "bg-[#a16207]" },
     { label: "Required with formation", value: result.requiredWithFormation, className: "bg-[#2E86AB]" },
-    { label: "Recurring state fees", value: recurring, className: "bg-[#102A43]" },
+    { label: "Recurring state fees", value: recurring, className: "bg-[#0f172a]" },
     {
       label: "Your optional amounts",
       value: result.registeredAgent + result.nameReservation + result.expedited + result.deferredInitialReport,
@@ -155,8 +155,8 @@ export default function LLCCostCalculator() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-5">
-      <div className="lg:col-span-2 space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-[#102A43]">Estimate your costs</h2>
+      <div className="lg:col-span-2 space-y-5 rounded-2xl border border-slate-200 border-t-4 border-t-[#a16207] bg-white p-6 shadow-md">
+        <h2 className="text-lg font-semibold text-[#0f172a]">Estimate your costs</h2>
 
         <div>
           <label htmlFor="llc-state" className="mb-1 block text-sm font-medium text-slate-700">State</label>
@@ -164,7 +164,7 @@ export default function LLCCostCalculator() {
             id="llc-state"
             value={selectedSlug}
             onChange={(e) => { setSelectedSlug(e.target.value); setIncludeDeferredInitialReport(false); }}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1769AA] focus:outline-none focus:ring-1 focus:ring-[#1769AA]"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base focus:border-[#a16207] focus:outline-none focus:ring-2 focus:ring-[#a16207]/40"
           >
             {verified.map((s) => (
               <option key={s.slug} value={s.slug}>
@@ -174,7 +174,7 @@ export default function LLCCostCalculator() {
           </select>
           <p className="mt-1 text-xs text-slate-500">
             All 50 states + DC, from the{" "}
-            <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-fees-2027-dataset" className="text-[#a16207] hover:underline">
               2027 fee dataset
             </Link>{" "}
             checked 14 Dec 2026.
@@ -193,9 +193,9 @@ export default function LLCCostCalculator() {
                 type="button"
                 onClick={() => setFilingMethod(option.value)}
                 aria-pressed={filingMethod === option.value}
-                className={`flex-1 rounded-lg border px-3 py-2 text-sm font-medium transition ${
+                className={`min-h-[44px] flex-1 rounded-lg border px-3 py-2 text-sm font-semibold transition ${
                   filingMethod === option.value
-                    ? "border-[#1769AA] bg-[#1769AA] text-white"
+                    ? "border-[#a16207] bg-[#a16207] text-white"
                     : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"
                 }`}
               >
@@ -221,9 +221,9 @@ export default function LLCCostCalculator() {
                 type="button"
                 onClick={() => setYears(y)}
                 aria-pressed={years === y}
-                className={`flex-1 rounded-lg border px-3 py-2 text-sm font-medium transition ${
+                className={`min-h-[44px] flex-1 rounded-lg border px-3 py-2 text-sm font-semibold transition ${
                   years === y
-                    ? "border-[#1769AA] bg-[#1769AA] text-white"
+                    ? "border-[#a16207] bg-[#a16207] text-white"
                     : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"
                 }`}
               >
@@ -236,7 +236,7 @@ export default function LLCCostCalculator() {
         <div className="space-y-3 border-t border-slate-100 pt-4">
           {state.deferredInitialReportFee != null && (
             <label className="flex items-start gap-3">
-              <input type="checkbox" checked={includeDeferredInitialReport} onChange={(e) => setIncludeDeferredInitialReport(e.target.checked)} className="mt-1" />
+              <input type="checkbox" checked={includeDeferredInitialReport} onChange={(e) => setIncludeDeferredInitialReport(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#a16207]" />
               <span className="text-sm text-slate-700">
                 File Washington initial report separately within 120 days (+${state.deferredInitialReportFee})
                 <span className="block text-xs text-slate-500">Leave unchecked if you file it together with formation, which has no additional fee.</span>
@@ -244,7 +244,7 @@ export default function LLCCostCalculator() {
             </label>
           )}
           <label className="flex items-start gap-3">
-            <input type="checkbox" checked={includeRA} onChange={(e) => setIncludeRA(e.target.checked)} className="mt-1" />
+            <input type="checkbox" checked={includeRA} onChange={(e) => setIncludeRA(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#a16207]" />
             <span className="text-sm text-slate-700">
               Add a registered agent cost (your estimate)
               <span className="block text-xs text-slate-500">
@@ -266,13 +266,13 @@ export default function LLCCostCalculator() {
                 onBlur={() => setRaCost(String(parseUserAmount(raCost, MAX_AGENT_COST_PER_YEAR)))}
                 step="0.01"
                 inputMode="decimal"
-                className="w-28 rounded border border-slate-300 px-2 py-1 text-sm"
+                className="min-h-[44px] w-32 rounded-lg border border-slate-300 px-3 py-2 text-base focus:border-[#a16207] focus:outline-none focus:ring-2 focus:ring-[#a16207]/40"
               />
             </div>
           )}
 
           <label className="flex items-start gap-3">
-            <input type="checkbox" checked={includeNameRes} onChange={(e) => setIncludeNameRes(e.target.checked)} className="mt-1" />
+            <input type="checkbox" checked={includeNameRes} onChange={(e) => setIncludeNameRes(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#a16207]" />
             <span className="text-sm text-slate-700">
               Name reservation (optional)
               {result.requiredWithFormationLabel?.toLowerCase().includes("name reservation") && (
@@ -286,18 +286,18 @@ export default function LLCCostCalculator() {
           {includeNameRes && (
             <div className="ml-7">
               <label htmlFor="llc-name-res-cost" className="mb-1 block text-xs text-slate-500">Reservation fee ($)</label>
-              <input id="llc-name-res-cost" type="number" min={0} max={MAX_OPTIONAL_COST} value={nameResCost} onChange={(e) => setNameResCost(e.target.value)} onBlur={() => setNameResCost(String(parseUserAmount(nameResCost, MAX_OPTIONAL_COST)))} step="0.01" inputMode="decimal" className="w-28 rounded border border-slate-300 px-2 py-1 text-sm" />
+              <input id="llc-name-res-cost" type="number" min={0} max={MAX_OPTIONAL_COST} value={nameResCost} onChange={(e) => setNameResCost(e.target.value)} onBlur={() => setNameResCost(String(parseUserAmount(nameResCost, MAX_OPTIONAL_COST)))} step="0.01" inputMode="decimal" className="min-h-[44px] w-32 rounded-lg border border-slate-300 px-3 py-2 text-base focus:border-[#a16207] focus:outline-none focus:ring-2 focus:ring-[#a16207]/40" />
             </div>
           )}
 
           <label className="flex items-start gap-3">
-            <input type="checkbox" checked={expedited} onChange={(e) => setExpedited(e.target.checked)} className="mt-1" />
+            <input type="checkbox" checked={expedited} onChange={(e) => setExpedited(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#a16207]" />
             <span className="text-sm text-slate-700">Expedited processing (if available)</span>
           </label>
           {expedited && (
             <div className="ml-7">
               <label htmlFor="llc-expedited-cost" className="mb-1 block text-xs text-slate-500">Expedite fee ($)</label>
-              <input id="llc-expedited-cost" type="number" min={0} max={MAX_OPTIONAL_COST} value={expeditedCost} onChange={(e) => setExpeditedCost(e.target.value)} onBlur={() => setExpeditedCost(String(parseUserAmount(expeditedCost, MAX_OPTIONAL_COST)))} step="0.01" inputMode="decimal" className="w-28 rounded border border-slate-300 px-2 py-1 text-sm" />
+              <input id="llc-expedited-cost" type="number" min={0} max={MAX_OPTIONAL_COST} value={expeditedCost} onChange={(e) => setExpeditedCost(e.target.value)} onBlur={() => setExpeditedCost(String(parseUserAmount(expeditedCost, MAX_OPTIONAL_COST)))} step="0.01" inputMode="decimal" className="min-h-[44px] w-32 rounded-lg border border-slate-300 px-3 py-2 text-base focus:border-[#a16207] focus:outline-none focus:ring-2 focus:ring-[#a16207]/40" />
             </div>
           )}
         </div>
@@ -306,7 +306,7 @@ export default function LLCCostCalculator() {
           <button
             type="button"
             onClick={copyShareLink}
-            className="w-full rounded-lg border border-[#1769AA] px-3 py-2 text-sm font-medium text-[#1769AA] transition hover:bg-blue-50 focus:outline-none focus:ring-1 focus:ring-[#1769AA]"
+            className="w-full rounded-lg border border-[#a16207] px-3 py-2 text-sm font-medium text-[#a16207] transition hover:bg-amber-50 focus:outline-none focus:ring-1 focus:ring-[#a16207]"
           >
             {copied ? "Link copied ✓" : "Copy link to this result"}
           </button>
@@ -317,9 +317,9 @@ export default function LLCCostCalculator() {
       </div>
 
       <div className="lg:col-span-3 space-y-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold text-[#102A43]">
+            <h2 className="text-lg font-semibold text-[#0f172a]">
               Your estimated cost — {state.state}, {filingMethod === "mail" ? "by mail" : "online"}
             </h2>
             {hasVerificationFlag ? (
@@ -333,7 +333,7 @@ export default function LLCCostCalculator() {
             )}
           </div>
 
-          <p className="mt-4 text-4xl font-bold tracking-tight text-[#102A43]">
+          <p className="mt-4 text-4xl font-bold tracking-tight text-[#0f172a]">
             ${result.total.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
           </p>
           <p className="text-sm text-slate-500">
@@ -469,7 +469,7 @@ export default function LLCCostCalculator() {
 
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <p className="font-medium">Official source</p>
-          <p className="mt-1">
+          <p className="mt-0.5 h-5 w-5 shrink-0 accent-[#a16207]">
             Fees for {state.state} are linked to:{" "}
             <a href={state.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-700">
               {state.sourceName}

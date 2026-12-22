@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     absolute: "LLC Fees by State 2027: Dataset, CSV & Change Log",
   },
   description:
-    "LLC formation and annual fees for all 50 states + DC, checked against official state sources on 14 December 2026. Download the free CSV/JSON dataset with per-state source links and a 2026→2027 change log.",
+    "LLC formation and annual fees for all 50 states + DC, checked against official sources on 14 Dec 2026. Free CSV/JSON dataset with source links and change log.",
   alternates: { canonical: "/llc-fees-2027-dataset" },
   openGraph: {
     title: "LLC Fees by State 2027: Dataset, CSV & Change Log",

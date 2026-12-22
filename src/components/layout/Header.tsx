@@ -34,7 +34,7 @@ function DropdownLink({
     <Link
       href={href}
       onClick={onNavigate}
-      className="block rounded-lg px-3 py-2.5 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+      className="block rounded-lg px-3 py-2.5 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a16207]"
     >
       <span className="block text-sm font-medium text-slate-800">{label}</span>
       <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{description}</span>
@@ -62,7 +62,7 @@ function DropdownPanel({ section, onNavigate }: { section: NavSection; onNavigat
             <Link
               href={section.href}
               onClick={onNavigate}
-              className="mt-3 inline-block rounded-lg px-3 py-2 text-sm font-semibold text-[#1769AA] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+              className="mt-3 inline-block rounded-lg px-3 py-2 text-sm font-semibold text-[#a16207] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a16207]"
             >
               View all guides →
             </Link>
@@ -92,7 +92,7 @@ function DropdownPanel({ section, onNavigate }: { section: NavSection; onNavigat
           <Link
             href={section.href}
             onClick={onNavigate}
-            className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#1769AA] transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+            className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#a16207] transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a16207]"
           >
             View all {section.label.toLowerCase()} →
           </Link>
@@ -147,21 +147,21 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur"
+      className="sticky top-0 z-50 border-b border-slate-800 bg-[#0f172a]/95 shadow-md backdrop-blur"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex min-h-[48px] shrink-0 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+          className="flex min-h-[48px] shrink-0 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a16207]"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#102A43] text-xs font-bold text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#a16207] text-xs font-bold text-white">
             LLC
           </div>
           <div className="flex items-baseline">
-            <span className="text-lg font-semibold tracking-tight text-[#102A43]">
+            <span className="text-base font-bold tracking-tight text-white sm:text-lg">
               Get LLC Cost Calculator
             </span>
-            <span className="ml-2 hidden text-xs text-slate-500 xl:inline">
+            <span className="ml-2 hidden text-xs text-slate-400 xl:inline">
               Free US LLC fees by state
             </span>
           </div>
@@ -186,7 +186,7 @@ export default function Header() {
                   aria-haspopup="true"
                   aria-expanded={isOpen}
                   onClick={() => setOpenMenu(isOpen ? null : section.id)}
-                  className="flex min-h-[48px] items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#1769AA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                  className="flex min-h-[48px] items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 >
                   {section.label}
                   <Chevron open={isOpen} />
@@ -200,7 +200,7 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="flex min-h-[48px] items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#1769AA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+              className="flex min-h-[48px] items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               {item.label}
             </Link>
@@ -208,7 +208,7 @@ export default function Header() {
 
           <Link
             href="/llc-cost-calculator"
-            className="ml-2 flex min-h-[48px] items-center rounded-lg bg-[#102A43] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1769AA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus-visible:ring-offset-2"
+            className="ml-2 flex min-h-[48px] items-center rounded-lg bg-[#a16207] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#854d0e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f172a]"
           >
             Calculate Costs
           </Link>
@@ -216,7 +216,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg p-3 text-slate-600 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] lg:hidden"
+          className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg p-3 text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
@@ -232,7 +232,7 @@ export default function Header() {
       </div>
 
       <div
-        className={`border-t border-slate-100 bg-white px-4 pb-4 pt-2 sm:px-6 lg:hidden ${
+        className={`border-t border-slate-800 bg-[#0f172a] px-4 pb-4 pt-2 sm:px-6 lg:hidden ${
           mobileOpen ? "" : "hidden"
         }`}
       >
@@ -241,12 +241,12 @@ export default function Header() {
             const isOpen = mobileSection === section.id;
             const subgroup = section.subgroups?.[0];
             return (
-              <div key={section.id} className="border-b border-slate-100">
+              <div key={section.id} className="border-b border-slate-800">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setMobileSection(isOpen ? null : section.id)}
-                  className="flex min-h-[48px] w-full items-center justify-between rounded-lg py-3 text-left text-sm font-semibold text-[#102A43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                  className="flex min-h-[48px] w-full items-center justify-between rounded-lg py-3 text-left text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 >
                   {section.label}
                   <Chevron open={isOpen} />
@@ -256,7 +256,7 @@ export default function Header() {
                     <Link
                       href={section.href}
                       onClick={closeAll}
-                      className="block min-h-[48px] rounded-lg px-3 py-2.5 text-sm font-semibold text-[#1769AA] hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                      className="block min-h-[48px] rounded-lg px-3 py-2.5 text-sm font-semibold text-amber-400 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                     >
                       View all {section.label.toLowerCase()} →
                     </Link>
@@ -265,14 +265,14 @@ export default function Header() {
                         key={link.href}
                         href={link.href}
                         onClick={closeAll}
-                        className="block min-h-[48px] rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                        className="block min-h-[48px] rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                       >
                         {link.label}
                       </Link>
                     ))}
                     {subgroup && (
                       <>
-                        <p className="mt-2 px-3 pt-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        <p className="mt-2 px-3 pt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
                           {subgroup.label}
                         </p>
                         {subgroup.links.map((link) => (
@@ -280,7 +280,7 @@ export default function Header() {
                             key={link.href}
                             href={link.href}
                             onClick={closeAll}
-                            className="block min-h-[48px] rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                            className="block min-h-[48px] rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                           >
                             {link.label}
                           </Link>
@@ -298,7 +298,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               onClick={closeAll}
-              className="block min-h-[48px] border-b border-slate-100 py-3 text-sm font-semibold text-[#102A43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+              className="block min-h-[48px] border-b border-slate-800 py-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               {item.label}
             </Link>
@@ -307,7 +307,7 @@ export default function Header() {
           <Link
             href="/llc-cost-calculator"
             onClick={closeAll}
-            className="mt-4 flex min-h-[48px] items-center justify-center rounded-lg bg-[#102A43] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1769AA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+            className="mt-4 flex min-h-[48px] items-center justify-center rounded-lg bg-[#a16207] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#854d0e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             Calculate Costs
           </Link>

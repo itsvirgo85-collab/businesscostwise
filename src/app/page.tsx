@@ -8,13 +8,13 @@ export const metadata: Metadata = {
   title: { absolute: "Free LLC Cost Tools, Calculators & Guides by State (2026)" },
   description:
     "Free LLC cost tools and guides for all 50 states + DC. Calculators, state fees, annual reports and 1, 3 & 5-year totals with official source links.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "https://www.getllccostcalculator.com" },
   openGraph: {
     title: "Free LLC Cost Tools, Calculators & Guides by State (2026)",
     description:
       "Free LLC cost tools and guides for all 50 states + DC. Calculators, state fees, annual reports and 1, 3 & 5-year totals with official source links.",
     type: "website",
-    url: "/",
+    url: "https://www.getllccostcalculator.com",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Free LLC Cost Tools, Calculators & Guides by State (2026)" }],
   },
   twitter: {
@@ -214,12 +214,12 @@ export default function HomePage() {
     <div>
       <FaqJsonLd faqs={faqs} />
       {/* Hero */}
-      <section className="bg-gradient-to-b from-[#102A43] to-[#1769AA] text-white">
+      <section className="bg-[#0f172a] text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             Free LLC Cost Tools, Calculators & Guides by State
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-blue-100">
+          <p className="mt-4 max-w-2xl text-lg text-slate-300">
             Stop hunting through scattered government pages and outdated comparison posts.
             Free calculator for 50 states + DC, official source links, multi-year totals,
             and plain-language guides built to help you decide with current numbers.
@@ -227,23 +227,23 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/llc-cost-calculator"
-              className="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#102A43] shadow transition hover:bg-blue-50"
+              className="inline-flex min-h-[48px] items-center rounded-lg bg-[#a16207] px-5 py-3 text-sm font-bold text-white shadow transition hover:bg-[#854d0e]"
             >
               Open LLC Cost Calculator
             </Link>
             <Link
               href="/how-to-form-an-llc"
-              className="rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex min-h-[48px] items-center rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               How to Form an LLC
             </Link>
           </div>
-          <p className="mt-6 text-sm text-blue-200">
+          <p className="mt-6 text-sm text-slate-400">
             Official state sources · Automated source monitoring · Updated 2026 · Educational only
           </p>
-          <p className="mt-2 text-sm text-blue-200/90">
+          <p className="mt-2 text-sm text-slate-400">
             Built as a problem-solving resource — not a formation sales funnel.{" "}
-            <Link href="/about" className="underline decoration-blue-300 underline-offset-2 hover:text-white">
+            <Link href="/about" className="underline decoration-amber-400 underline-offset-2 hover:text-white">
               Why this site exists
             </Link>
           </p>
@@ -254,25 +254,25 @@ export default function HomePage() {
       <section className="border-b border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <div className="grid gap-6 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#a16207] bg-white p-5 shadow-sm">
               <p className="text-sm font-medium text-slate-500">Typical filing fee range</p>
-              <p className="mt-1 text-2xl font-bold text-[#102A43]">{`$${minFormationFee} – $${maxFormationFee}`}</p>
+              <p className="mt-1 text-2xl font-bold text-[#0f172a]">{`$${minFormationFee} – $${maxFormationFee}`}</p>
               <p className="mt-1 text-sm text-slate-600">Varies widely by state</p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#a16207] bg-white p-5 shadow-sm">
               <p className="text-sm font-medium text-slate-500">Lowest formation fees</p>
-              <p className="mt-1 text-2xl font-bold text-[#102A43]">Under $100</p>
+              <p className="mt-1 text-2xl font-bold text-[#0f172a]">Under $100</p>
               <p className="mt-1 text-sm text-slate-600">
-                <Link href="/cheapest-states-to-form-an-llc" className="text-[#1769AA] hover:underline">
+                <Link href="/cheapest-states-to-form-an-llc" className="text-[#a16207] hover:underline">
                   See cheapest states →
                 </Link>
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#a16207] bg-white p-5 shadow-sm">
               <p className="text-sm font-medium text-slate-500">Watch for</p>
-              <p className="mt-1 text-2xl font-bold text-[#102A43]">Hidden costs</p>
+              <p className="mt-1 text-2xl font-bold text-[#0f172a]">Hidden costs</p>
               <p className="mt-1 text-sm text-slate-600">
-                <Link href="/hidden-costs-of-forming-an-llc" className="text-[#1769AA] hover:underline">
+                <Link href="/hidden-costs-of-forming-an-llc" className="text-[#a16207] hover:underline">
                   Annual reports & franchise taxes →
                 </Link>
               </p>
@@ -283,25 +283,25 @@ export default function HomePage() {
 
       {/* Key points */}
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <h2 className="text-2xl font-bold text-[#102A43]">Key points</h2>
+        <h2 className="text-2xl font-bold text-[#0f172a]">Key points</h2>
         <ul className="mt-4 space-y-3 text-slate-700">
           <li>
             → Filing fees run from {`$${minFormationFee}`} in{" "}
             <Link
               href={`/llc-cost-by-state/${minFormation.slug}`}
-              className="font-medium text-[#1769AA] hover:underline"
+              className="font-medium text-[#a16207] hover:underline"
             >
               {minFormation.state}
             </Link>{" "}
             to {`$${maxFormationFee}`} in{" "}
             <Link
               href={`/llc-cost-by-state/${maxFormation.slug}`}
-              className="font-medium text-[#1769AA] hover:underline"
+              className="font-medium text-[#a16207] hover:underline"
             >
               {maxFormation.state}
             </Link>
             .{" "}
-            <Link href="/llc-cost-by-state" className="font-medium text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state" className="font-medium text-[#a16207] hover:underline">
               See all state costs →
             </Link>
           </li>
@@ -312,14 +312,14 @@ export default function HomePage() {
             {`$${priciestFiveYear.total.toLocaleString()}`}.{" "}
             <Link
               href="/cheapest-states-to-form-an-llc"
-              className="font-medium text-[#1769AA] hover:underline"
+              className="font-medium text-[#a16207] hover:underline"
             >
               Cheapest states
             </Link>
             {" · "}
             <Link
               href="/most-expensive-states-to-form-an-llc"
-              className="font-medium text-[#1769AA] hover:underline"
+              className="font-medium text-[#a16207] hover:underline"
             >
               Most expensive states
             </Link>
@@ -330,7 +330,7 @@ export default function HomePage() {
             state over five years at {`$${priciestFiveYear.total.toLocaleString()}`}.{" "}
             <Link
               href="/hidden-costs-of-forming-an-llc"
-              className="font-medium text-[#1769AA] hover:underline"
+              className="font-medium text-[#a16207] hover:underline"
             >
               Hidden costs to watch for →
             </Link>
@@ -338,14 +338,14 @@ export default function HomePage() {
           <li>
             → Forming an LLC takes seven practical steps: pick a state and name, file, get an EIN,
             and stay compliant.{" "}
-            <Link href="/how-to-form-an-llc" className="font-medium text-[#1769AA] hover:underline">
+            <Link href="/how-to-form-an-llc" className="font-medium text-[#a16207] hover:underline">
               Read the formation guide →
             </Link>
           </li>
           <li>
             → Get your exact number: the free calculator shows 1-, 3- and 5-year totals for your
             state.{" "}
-            <Link href="/llc-cost-calculator" className="font-medium text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-calculator" className="font-medium text-[#a16207] hover:underline">
               Open the calculator →
             </Link>
           </li>
@@ -354,7 +354,7 @@ export default function HomePage() {
 
       {/* Why this platform */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-2xl font-bold text-[#102A43]">Built to solve a real problem</h2>
+        <h2 className="text-2xl font-bold text-[#0f172a]">Built to solve a real problem</h2>
         <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">
           Founders comparing LLC costs often end up with fifteen tabs open: one state SOS page,
           three blogs with different numbers, and a “free” formation offer that still charges the
@@ -362,31 +362,31 @@ export default function HomePage() {
           find verified formation fees, recurring costs, and structure guides on a single platform.
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="font-semibold text-[#102A43]">Source-linked fees</p>
+          <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#a16207] bg-white p-5 shadow-sm">
+            <p className="font-semibold text-[#0f172a]">Source-linked fees</p>
             <p className="mt-2 text-sm text-slate-600">
               Base figures point to official state agencies, with verification dates you can check.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="font-semibold text-[#102A43]">Multi-year reality</p>
+          <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#a16207] bg-white p-5 shadow-sm">
+            <p className="font-semibold text-[#0f172a]">Multi-year reality</p>
             <p className="mt-2 text-sm text-slate-600">
               Formation is only year one. Annual reports and franchise taxes often matter more over time.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="font-semibold text-[#102A43]">Monitored for changes</p>
+          <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#a16207] bg-white p-5 shadow-sm">
+            <p className="font-semibold text-[#0f172a]">Monitored for changes</p>
             <p className="mt-2 text-sm text-slate-600">
               Official source pages are monitored on a schedule so stale tables do not sit unnoticed.
             </p>
           </div>
         </div>
         <p className="mt-6 text-sm">
-          <Link href="/about" className="font-medium text-[#1769AA] hover:underline">
+          <Link href="/about" className="font-medium text-[#a16207] hover:underline">
             About the author & mission →
           </Link>
           {" · "}
-          <Link href="/about/sources-and-methodology" className="font-medium text-[#1769AA] hover:underline">
+          <Link href="/about/sources-and-methodology" className="font-medium text-[#a16207] hover:underline">
             Sources & methodology →
           </Link>
         </p>
@@ -394,7 +394,7 @@ export default function HomePage() {
 
       {/* What is an LLC */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-2xl font-bold text-[#102A43]">What is an LLC?</h2>
+        <h2 className="text-2xl font-bold text-[#0f172a]">What is an LLC?</h2>
         <p className="mt-3 max-w-3xl text-slate-600">
           A Limited Liability Company (LLC) is a business structure set up under state law. It keeps
           your personal assets apart from the business’s debts and legal claims. It protects you from
@@ -403,24 +403,24 @@ export default function HomePage() {
         </p>
         <ul className="mt-4 grid gap-2 text-slate-700 sm:grid-cols-2">
           <li className="flex items-start gap-2">
-            <span className="mt-1 text-[#1769AA]">✓</span>
+            <span className="mt-1 text-[#a16207]">✓</span>
             Limited personal liability (with important exceptions)
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1 text-[#1769AA]">✓</span>
+            <span className="mt-1 text-[#a16207]">✓</span>
             Flexible tax options (disregarded, partnership, or S-Corp election)
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1 text-[#1769AA]">✓</span>
+            <span className="mt-1 text-[#a16207]">✓</span>
             Simple to form, with few ongoing formalities
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1 text-[#1769AA]">✓</span>
+            <span className="mt-1 text-[#a16207]">✓</span>
             Credibility with banks, clients, and partners
           </li>
         </ul>
         <p className="mt-4">
-          <Link href="/business-structures/llc-vs-sole-proprietorship" className="font-medium text-[#1769AA] hover:underline">
+          <Link href="/business-structures/llc-vs-sole-proprietorship" className="font-medium text-[#a16207] hover:underline">
             Compare LLC vs Sole Proprietorship →
           </Link>
         </p>
@@ -429,7 +429,7 @@ export default function HomePage() {
       {/* How Much Does an LLC Really Cost */}
       <section className="border-y border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="text-2xl font-bold text-[#102A43]">How much does an LLC really cost in 2026?</h2>
+          <h2 className="text-2xl font-bold text-[#0f172a]">How much does an LLC really cost in 2026?</h2>
           <p className="mt-2 max-w-3xl text-slate-600">
             The filing fee is only the start. Annual reports, franchise taxes, and registered agent fees
             add to it. A few states also require publication. Together, these can change the total a lot.
@@ -437,25 +437,25 @@ export default function HomePage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-lg border border-slate-200 bg-white p-4">
               <p className="text-sm font-medium text-slate-500">State filing fee</p>
-              <p className="mt-1 font-semibold text-[#102A43]">{`$${minFormationFee} – $${maxFormationFee}`}</p>
+              <p className="mt-1 font-semibold text-[#0f172a]">{`$${minFormationFee} – $${maxFormationFee}`}</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-white p-4">
               <p className="text-sm font-medium text-slate-500">Registered agent</p>
-              <p className="mt-1 text-sm font-semibold text-[#102A43]">$0 – $300/yr</p>
+              <p className="mt-1 text-sm font-semibold text-[#0f172a]">$0 – $300/yr</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-white p-4">
               <p className="text-sm font-medium text-slate-500">Annual / franchise fees</p>
-              <p className="mt-1 font-semibold text-[#102A43]">$0 – $800+</p>
+              <p className="mt-1 font-semibold text-[#0f172a]">$0 – $800+</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-white p-4">
               <p className="text-sm font-medium text-slate-500">Other possible costs</p>
-              <p className="mt-1 font-semibold text-[#102A43]">Publication, licenses</p>
+              <p className="mt-1 font-semibold text-[#0f172a]">Publication, licenses</p>
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link
               href="/llc-cost-calculator"
-              className="rounded-lg bg-[#102A43] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1769AA]"
+              className="inline-flex min-h-[44px] items-center rounded-lg bg-[#a16207] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#854d0e]"
             >
               Calculate your state cost
             </Link>
@@ -471,7 +471,7 @@ export default function HomePage() {
 
       {/* How to Form an LLC - Steps Overview */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-2xl font-bold text-[#102A43]">Forming an LLC in seven practical steps</h2>
+        <h2 className="text-2xl font-bold text-[#0f172a]">Forming an LLC in seven practical steps</h2>
         <p className="mt-2 max-w-3xl text-slate-600">
           Forming an LLC happens at the state level. Forms and fees differ by state. But the steps are
           the same almost everywhere.
@@ -487,7 +487,7 @@ export default function HomePage() {
             "Open a business bank account and stay compliant with annual reports.",
           ].map((step, i) => (
             <li key={i} className="flex gap-4">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#102A43] text-sm font-bold text-white">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0f172a] text-sm font-bold text-white">
                 {i + 1}
               </span>
               <span className="pt-1 text-slate-700">{step}</span>
@@ -495,11 +495,11 @@ export default function HomePage() {
           ))}
         </ol>
         <p className="mt-6">
-          <Link href="/how-to-form-an-llc" className="font-medium text-[#1769AA] hover:underline">
+          <Link href="/how-to-form-an-llc" className="font-medium text-[#a16207] hover:underline">
             Read the full step-by-step formation guide →
           </Link>
           {" · "}
-          <Link href="/how-long-does-it-take-to-start-an-llc" className="font-medium text-[#1769AA] hover:underline">
+          <Link href="/how-long-does-it-take-to-start-an-llc" className="font-medium text-[#a16207] hover:underline">
             How long does it take?
           </Link>
         </p>
@@ -508,7 +508,7 @@ export default function HomePage() {
       {/* Cost Tools & Rankings */}
       <section className="border-y border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="text-2xl font-bold text-[#102A43]">Cost tools & rankings</h2>
+          <h2 className="text-2xl font-bold text-[#0f172a]">Cost tools & rankings</h2>
           <p className="mt-2 text-slate-600">
             Calculators and data-backed rankings built from official state fee sources.
           </p>
@@ -517,96 +517,116 @@ export default function HomePage() {
               <Link
                 key={t.href}
                 href={t.href}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#1769AA]/40 hover:shadow-md"
+                className="rounded-2xl border border-slate-200 border-t-4 border-t-[#a16207] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#a16207] hover:shadow-md"
               >
-                <h3 className="font-semibold text-[#102A43]">{t.title}</h3>
+                <h3 className="font-semibold text-[#0f172a]">{t.title}</h3>
                 <p className="mt-2 text-sm text-slate-600">{t.desc}</p>
               </Link>
             ))}
           </div>
           <p className="mt-8 text-sm text-slate-600">
-            <span className="font-semibold text-[#102A43]">New guides:</span>{" "}
-            <Link href="/guides/franchise-tax-explained" className="text-[#1769AA] hover:underline">
+            <span className="font-semibold text-[#0f172a]">New guides:</span>{" "}
+            <Link href="/guides/franchise-tax-explained" className="text-[#a16207] hover:underline">
               Franchise Tax Explained
             </Link>
             {" · "}
-            <Link href="/guides/what-is-an-operating-agreement" className="text-[#1769AA] hover:underline">
+            <Link href="/guides/what-is-an-operating-agreement" className="text-[#a16207] hover:underline">
               Operating Agreement
             </Link>
             {" · "}
-            <Link href="/guides/how-to-dissolve-an-llc" className="text-[#1769AA] hover:underline">
+            <Link href="/guides/how-to-dissolve-an-llc" className="text-[#a16207] hover:underline">
               How to Dissolve an LLC
             </Link>
             {" · "}
-            <Link href="/guides/non-resident-llc" className="text-[#1769AA] hover:underline">
+            <Link href="/guides/non-resident-llc" className="text-[#a16207] hover:underline">
               Non-Resident LLC
             </Link>
             {" · "}
-            <Link href="/guides/move-llc-to-another-state" className="text-[#1769AA] hover:underline">
+            <Link href="/guides/move-llc-to-another-state" className="text-[#a16207] hover:underline">
               Move an LLC to Another State
             </Link>
             {" · "}
-            <Link href="/guides/llc-for-real-estate" className="text-[#1769AA] hover:underline">
+            <Link href="/guides/llc-for-real-estate" className="text-[#a16207] hover:underline">
               LLC for Real Estate
             </Link>
             {" · "}
-            <Link href="/business-structures/llc-vs-dba" className="text-[#1769AA] hover:underline">
+            <Link href="/business-structures/llc-vs-dba" className="text-[#a16207] hover:underline">
               LLC vs DBA
             </Link>
             {" · "}
-            <Link href="/business-structures/llc-vs-partnership" className="text-[#1769AA] hover:underline">
+            <Link href="/business-structures/llc-vs-partnership" className="text-[#a16207] hover:underline">
               LLC vs Partnership
             </Link>
             {" · "}
-            <Link href="/guides" className="text-[#1769AA] hover:underline">
+            <Link href="/guides" className="text-[#a16207] hover:underline">
               All guides →
             </Link>
           </p>
           <p className="mt-8 text-sm text-slate-600">
-            <span className="font-semibold text-[#102A43]">Popular states:</span>{" "}
-            <Link href="/llc-cost-by-state/montana" className="text-[#1769AA] hover:underline">
+            <span className="font-semibold text-[#0f172a]">Popular states:</span>{" "}
+            <Link href="/llc-cost-by-state/montana" className="text-[#a16207] hover:underline">
               Montana
             </Link>
             {" · "}
-            <Link href="/llc-cost-by-state/wyoming" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state/wyoming" className="text-[#a16207] hover:underline">
               Wyoming
             </Link>
             {" · "}
-            <Link href="/llc-cost-by-state/delaware" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state/delaware" className="text-[#a16207] hover:underline">
               Delaware
             </Link>
             {" · "}
-            <Link href="/llc-cost-by-state/california" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state/california" className="text-[#a16207] hover:underline">
               California
             </Link>
             {" · "}
-            <Link href="/llc-cost-by-state/texas" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state/texas" className="text-[#a16207] hover:underline">
               Texas
             </Link>
             {" · "}
-            <Link href="/llc-cost-by-state/florida" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state/florida" className="text-[#a16207] hover:underline">
               Florida
             </Link>
             {" · "}
-            <Link href="/llc-cost-by-state/arizona" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state/arizona" className="text-[#a16207] hover:underline">
               Arizona
             </Link>
             {" · "}
-            <Link href="/llc-cost-by-state/nevada" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state/nevada" className="text-[#a16207] hover:underline">
               Nevada
+            </Link>
+            {" · "}
+            <Link href="/llc-cost-by-state/new-hampshire" className="text-[#a16207] hover:underline">
+              New Hampshire
+            </Link>
+            {" · "}
+            <Link href="/llc-cost-by-state/michigan" className="text-[#a16207] hover:underline">
+              Michigan
+            </Link>
+            {" · "}
+            <Link href="/llc-cost-by-state/utah" className="text-[#a16207] hover:underline">
+              Utah
+            </Link>
+            {" · "}
+            <Link href="/llc-cost-by-state/wisconsin" className="text-[#a16207] hover:underline">
+              Wisconsin
+            </Link>
+            {" · "}
+            <Link href="/llc-cost-by-state/alaska" className="text-[#a16207] hover:underline">
+              Alaska
             </Link>
           </p>
           <p className="mt-2 text-sm text-slate-600">
-            <span className="font-semibold text-[#102A43]">More states to compare:</span>{" "}
-            <Link href="/llc-cost-by-state/illinois" className="text-[#1769AA] hover:underline">
+            <span className="font-semibold text-[#0f172a]">More states to compare:</span>{" "}
+            <Link href="/llc-cost-by-state/illinois" className="text-[#a16207] hover:underline">
               Illinois
             </Link>
             {" · "}
-            <Link href="/llc-cost-by-state/ohio" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state/ohio" className="text-[#a16207] hover:underline">
               Ohio
             </Link>
             {" · "}
-            <Link href="/llc-cost-by-state/nebraska" className="text-[#1769AA] hover:underline">
+            <Link href="/llc-cost-by-state/nebraska" className="text-[#a16207] hover:underline">
               Nebraska
             </Link>
           </p>
@@ -615,7 +635,7 @@ export default function HomePage() {
 
       {/* Business structures */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-2xl font-bold text-[#102A43]">Business structures & protection</h2>
+        <h2 className="text-2xl font-bold text-[#0f172a]">Business structures & protection</h2>
         <p className="mt-2 text-slate-600">
           Educational comparisons to help you understand the main options and the realistic limits of limited liability.
         </p>
@@ -624,9 +644,9 @@ export default function HomePage() {
             <Link
               key={s.href}
               href={s.href}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#1769AA]/40 hover:shadow-md"
+              className="rounded-2xl border border-slate-200 border-t-4 border-t-[#a16207] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#a16207] hover:shadow-md"
             >
-              <h3 className="font-semibold text-[#102A43]">{s.title}</h3>
+              <h3 className="font-semibold text-[#0f172a]">{s.title}</h3>
               <p className="mt-2 text-sm text-slate-600">{s.desc}</p>
             </Link>
           ))}
@@ -636,7 +656,7 @@ export default function HomePage() {
       {/* Should you form */}
       <section className="border-y border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="text-2xl font-bold text-[#102A43]">Should you form an LLC?</h2>
+          <h2 className="text-2xl font-bold text-[#0f172a]">Should you form an LLC?</h2>
           <p className="mt-2 max-w-3xl text-slate-600">
             An LLC is often a good fit if you want to keep your personal and business assets separate. It
             also helps if you plan to grow, hire, or work with clients who expect a formal business. For a
@@ -653,11 +673,11 @@ export default function HomePage() {
           </p>
           <p className="mt-4 text-slate-600">
             Before you file, read{" "}
-            <Link href="/how-much-does-it-cost-to-start-an-llc" className="font-medium text-[#1769AA] hover:underline">
+            <Link href="/how-much-does-it-cost-to-start-an-llc" className="font-medium text-[#a16207] hover:underline">
               how much it costs to start an LLC
             </Link>{" "}
             and the{" "}
-            <Link href="/hidden-costs-of-forming-an-llc" className="font-medium text-[#1769AA] hover:underline">
+            <Link href="/hidden-costs-of-forming-an-llc" className="font-medium text-[#a16207] hover:underline">
               hidden costs of forming an LLC
             </Link>
             {". The filing fee is rarely the whole first-year bill."}
@@ -667,11 +687,11 @@ export default function HomePage() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-2xl font-bold text-[#102A43]">Frequently asked questions</h2>
+        <h2 className="text-2xl font-bold text-[#0f172a]">Frequently asked questions</h2>
         <div className="mt-8 space-y-4">
           {faqs.map((item, i) => (
             <details key={i} className="group rounded-xl border border-slate-200 bg-white p-5">
-              <summary className="cursor-pointer list-none font-semibold text-[#102A43]">
+              <summary className="cursor-pointer list-none font-semibold text-[#0f172a]">
                 <span className="flex items-center justify-between">
                   {item.question}
                   <span className="ml-4 text-slate-400 transition group-open:rotate-180">▼</span>
@@ -684,15 +704,15 @@ export default function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-[#102A43] text-white">
+      <section className="bg-[#0f172a] text-white">
         <div className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
           <h2 className="text-2xl font-bold">Calculate your LLC cost in under a minute</h2>
-          <p className="mx-auto mt-3 max-w-xl text-blue-100">
+          <p className="mx-auto mt-3 max-w-xl text-slate-300">
             Free, no signup. Official source links on every state. See 1-year, 3-year, and 5-year totals.
           </p>
           <Link
             href="/llc-cost-calculator"
-            className="mt-6 inline-block rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#102A43] transition hover:bg-blue-50"
+            className="mt-6 inline-block rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0f172a] transition hover:bg-blue-50"
           >
             Open LLC Cost Calculator
           </Link>

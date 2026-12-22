@@ -6,23 +6,23 @@ import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: { absolute: "Cheapest States to Form an LLC 2027 — 5-Year Cost Rankings" },
+  title: { absolute: "Cheapest State to Form an LLC 2027 — 5-Year Rankings" },
   description:
-    "Cheapest states to form an LLC in 2027, ranked by formation fees and 5-year totals. Compare recurring costs and official sources before you file your paperwork.",
+    "What is the cheapest state to form an LLC in 2027? Ranked by formation fee and 5-year state cost, with recurring fees and official sources for every state.",
   alternates: { canonical: "/cheapest-states-to-form-an-llc" },
   openGraph: {
-    title: "Cheapest States to Form an LLC 2027 — 5-Year Cost Rankings",
+    title: "Cheapest State to Form an LLC 2027 — 5-Year Rankings",
     description:
-      "Cheapest states to form an LLC in 2027, ranked by formation fees and 5-year totals. Compare recurring costs and official sources before you file your paperwork.",
+      "What is the cheapest state to form an LLC in 2027? Ranked by formation fee and 5-year state cost, with recurring fees and official sources for every state.",
     type: "article",
     url: "/cheapest-states-to-form-an-llc",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Cheapest States to Form an LLC in 2027" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cheapest States to Form an LLC 2027 — 5-Year Cost Rankings",
+    title: "Cheapest State to Form an LLC 2027 — 5-Year Rankings",
     description:
-      "Cheapest states to form an LLC in 2027, ranked by formation fees and 5-year totals. Compare recurring costs and official sources before you file your paperwork.",
+      "What is the cheapest state to form an LLC in 2027? Ranked by formation fee and 5-year state cost, with recurring fees and official sources for every state.",
     images: ["/twitter-image"],
   },
 };
@@ -42,6 +42,10 @@ export default function CheapestStatesPage() {
   const topCheapestFormation = byFormation.slice(0, 10);
 
   const faqs = [
+    {
+      question: "What is the cheapest state to form an LLC?",
+      answer: `On total state cost over five years, ${byFiveYear[0].state} is the cheapest state to form an LLC in our verified 2027 data at $${byFiveYear[0].fiveYear.toLocaleString()} in state fees. On formation fee alone, ${topCheapestFormation[0].state} is lowest at $${topCheapestFormation[0].formationFee}. The ranking tables on this page show both views; confirm current fees on the official state website before filing.`,
+    },
     {
       question: "What is the cheapest state to form an LLC in 2027?",
       answer:
@@ -86,7 +90,7 @@ export default function CheapestStatesPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        Cheapest States to Form an LLC in 2027
+        What Is the Cheapest State to Form an LLC in 2027?
       </h1>
 
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">
@@ -326,6 +330,18 @@ export default function CheapestStatesPage() {
             <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">
               Sources & Methodology
             </Link>
+          </li>
+          <li>
+            Popular state cost pages:{" "}
+            <Link href="/llc-cost-by-state/ohio" className="text-[#1769AA] hover:underline">Ohio LLC cost</Link>
+            {" · "}
+            <Link href="/llc-cost-by-state/florida" className="text-[#1769AA] hover:underline">cost to form an LLC in Florida</Link>
+            {" · "}
+            <Link href="/llc-cost-by-state/texas" className="text-[#1769AA] hover:underline">LLC cost in Texas</Link>
+            {" · "}
+            <Link href="/llc-cost-by-state/california" className="text-[#1769AA] hover:underline">how much an LLC costs in California</Link>
+            {" · "}
+            <Link href="/llc-cost-by-state/illinois" className="text-[#1769AA] hover:underline">how much an LLC costs in Illinois</Link>
           </li>
         </ul>
       </section>

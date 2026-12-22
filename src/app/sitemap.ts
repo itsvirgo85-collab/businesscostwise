@@ -13,23 +13,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Pages actually changed in the Week 2 dataset batch (14 Dec 2026) carry
   // their true change date; untouched pages keep the older date above.
   const updatedLastMod = new Date("2026-12-14");
+  // Phase 1 + Phase 2 + Phase 3 ranking pushes (15 Dec 2026): only pages
+  // changed in those batches carry this date.
+  const phase1LastMod = new Date("2026-12-15");
+  // Indexing/ranking fix batch 21 Dec 2026 (meta trims on 3 pages).
+  const fixLastMod = new Date("2026-12-21");
+  const fixPaths = new Set(["/llc-cost-calculator", "/llc-fees-2027-dataset", "/annual-report-requirements-by-state"]);
+  const phase1StateSlugs = new Set(["ohio", "florida", "texas", "california", "illinois", "georgia", "delaware", "montana", "nevada", "wyoming"]);
 
   const staticPaths: {
     path: string;
     changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"];
     priority: number;
     updated?: boolean;
+    phase1?: boolean;
   }[] = [
     { path: "", updated: true, changeFrequency: "weekly", priority: 1 },
     { path: "/what-is-an-llc", changeFrequency: "monthly", priority: 0.9 },
-    { path: "/how-much-does-it-cost-to-start-an-llc", updated: true, changeFrequency: "weekly", priority: 0.95 },
-    { path: "/llc-cost-calculator", updated: true, changeFrequency: "weekly", priority: 0.95 },
-    { path: "/llc-cost-by-state", updated: true, changeFrequency: "weekly", priority: 0.9 },
+    { path: "/how-much-does-it-cost-to-start-an-llc", updated: true, phase1: true, changeFrequency: "weekly", priority: 0.95 },
+    { path: "/llc-cost-calculator", updated: true, phase1: true, changeFrequency: "weekly", priority: 0.95 },
+    { path: "/llc-cost-by-state", updated: true, phase1: true, changeFrequency: "weekly", priority: 0.9 },
     { path: "/llc-fees-2027-dataset", updated: true, changeFrequency: "monthly", priority: 0.85 },
     { path: "/tools", changeFrequency: "monthly", priority: 0.9 },
     { path: "/tools/foreign-qualification-cost-calculator", changeFrequency: "weekly", priority: 0.9 },
     { path: "/tools/multi-state-llc-cost-comparator", updated: true, changeFrequency: "weekly", priority: 0.9 },
-    { path: "/tools/registered-agent-cost-calculator", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/tools/registered-agent-cost-calculator", phase1: true, changeFrequency: "weekly", priority: 0.85 },
     { path: "/tools/non-resident-llc-cost-calculator", changeFrequency: "weekly", priority: 0.9 },
     { path: "/tools/llc-vs-s-corp-tax-savings-calculator", changeFrequency: "weekly", priority: 0.9 },
     { path: "/tools/llc-tax-estimator", changeFrequency: "weekly", priority: 0.9 },
@@ -69,11 +77,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/guides/us-llc-vs-uk-ltd-cost", updated: true, changeFrequency: "monthly", priority: 0.8 },
     { path: "/guides/llc-for-real-estate", updated: true, changeFrequency: "monthly", priority: 0.8 },
     { path: "/asset-protection", changeFrequency: "monthly", priority: 0.7 },
-    { path: "/cheapest-states-to-form-an-llc", updated: true, changeFrequency: "monthly", priority: 0.85 },
+    { path: "/cheapest-states-to-form-an-llc", updated: true, phase1: true, changeFrequency: "monthly", priority: 0.85 },
     { path: "/most-expensive-states-to-form-an-llc", updated: true, changeFrequency: "monthly", priority: 0.85 },
-    { path: "/hidden-costs-of-forming-an-llc", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/annual-report-requirements-by-state", updated: true, changeFrequency: "monthly", priority: 0.8 },
-    { path: "/about", changeFrequency: "monthly", priority: 0.5 },
+    { path: "/hidden-costs-of-forming-an-llc", phase1: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/annual-report-requirements-by-state", updated: true, phase1: true, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/about", updated: true, changeFrequency: "monthly", priority: 0.5 },
     { path: "/about/sources-and-methodology", updated: true, changeFrequency: "monthly", priority: 0.5 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.5 },
     { path: "/disclaimer", changeFrequency: "yearly", priority: 0.3 },
@@ -83,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = staticPaths.map((p) => ({
     url: `${base}${p.path}`,
-    lastModified: p.updated ? updatedLastMod : staticLastMod,
+    lastModified: fixPaths.has(p.path) ? fixLastMod : p.phase1 ? phase1LastMod : p.updated ? updatedLastMod : staticLastMod,
     changeFrequency: p.changeFrequency,
     priority: p.priority,
   }));
@@ -91,7 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const statePages: MetadataRoute.Sitemap = STATE_FEES.filter((s) => s.status === "verified").map(
     (s) => ({
       url: `${base}/llc-cost-by-state/${s.slug}`,
-      lastModified: new Date(s.verifiedAt),
+      lastModified: phase1StateSlugs.has(s.slug) ? phase1LastMod : new Date(s.verifiedAt),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })

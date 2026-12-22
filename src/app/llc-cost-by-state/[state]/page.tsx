@@ -29,9 +29,65 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // chars, so long names get the shorter variant (still 150–164 chars).
   const shortDescription = `How much does it cost to form an LLC in ${displayName}? ${feeText}, recurring fees, 5-year totals, with official government source links.`;
 
+  // Phase 1 pushes (15 Dec 2026, locked SEMrush shortlist): the five
+  // highest-opportunity state pages lead with their exact search phrasing,
+  // keeping the 2027 fee-in-title treatment. All figures interpolate from
+  // stateFees.ts — never literals.
+  const phase1Titles: Record<string, string> = {
+    ohio: `Ohio LLC Cost 2027 — $${s.formationFee} Formation Fee, No Annual Report`,
+    florida: `Cost to Form an LLC in Florida 2027 — $${s.formationFee} Formation Fee`,
+    texas: `LLC Cost in Texas 2027 — $${s.formationFee} Formation Fee & Annual Fees`,
+    california: `How Much Does an LLC Cost in California 2027? $${s.formationFee} to Form`,
+    illinois: `How Much Does an LLC Cost in Illinois 2027? $${s.formationFee} to Form`,
+    // Phase 2 pushes (15 Dec 2026, Moeez "continue"): Georgia + Delaware.
+    georgia: `How Much Does an LLC Cost in Georgia 2027? $${s.formationFee} to Form`,
+    delaware: `Delaware LLC Cost 2027 — $${s.formationFee} to Form, $${s.franchiseTax} Annual Tax`,
+    // Phase 3 pushes (15 Dec 2026, Moeez approved): Montana + Nevada + Wyoming.
+    montana: `Montana LLC Formation Costs and Fees 2027 — $${s.formationFee} to Form`,
+    nevada: `Nevada LLC Cost 2027 — $${(s.formationFee ?? 0) + (s.requiredWithFormation ?? 0)} to Form, $${s.annualFee} a Year`,
+    wyoming: `Wyoming LLC Cost 2027 — $${s.formationFee} Formation & $${s.annualFee} Annual Fee`,
+  };
+  const phase1Descriptions: Record<string, string> = {
+    ohio: `Ohio LLC cost in 2027: $${s.formationFee} to form, no annual report fee, and the estimated 5-year state total, with official Ohio government source links.`,
+    florida: `Cost to form an LLC in Florida in 2027: $${s.formationFee} formation fee, $${s.annualFee} annual report, year-one and 5-year totals, with official source links.`,
+    texas: `LLC cost in Texas in 2027: $${s.formationFee} formation fee, $0 annual information report, and the estimated 5-year state total, with official source links.`,
+    california: `How much does an LLC cost in California in 2027? $${s.formationFee} formation fee plus the $${s.franchiseTax} annual LLC tax ($${s.franchiseTaxFirstYear} in year one, 2027–2029), with 5-year totals.`,
+    illinois: `How much does an LLC cost in Illinois in 2027? $${s.formationFee} formation fee, $${s.annualFee} annual report, year-one and 5-year totals, with official source links.`,
+    georgia: `How much does an LLC cost in Georgia in 2027? $${s.formationFee} formation fee, $${s.annualFee} annual registration, year-one and 5-year totals, with official source links.`,
+    delaware: `Delaware LLC cost in 2027: $${s.formationFee} formation fee plus the $${s.franchiseTax} annual LLC tax (no annual report), year-one and 5-year totals, with official source links.`,
+    montana: `Montana LLC formation costs and fees in 2027: $${s.formationFee} to form, annual report fee waived on time through ${s.annualFeeWaiverThroughYear} (standard $${s.annualFeeAfterWaiver}), and the estimated 5-year state total.`,
+    nevada: `Nevada LLC cost in 2027: $${s.formationFee} Articles of Organization plus $${s.requiredWithFormation} required at formation (initial list and State Business License), then $${s.annualFee} a year to renew.`,
+    wyoming: `Wyoming LLC cost in 2027: $${s.formationFee} formation fee plus the $${s.annualFee} minimum annual report license tax, year-one and 5-year totals, with official source links.`,
+    // Striking-distance batch (22 Dec 2026): the remaining priority states
+    // get the same treatment — formation + recurring + year-one/5-year
+    // totals, all interpolated from stateFees.ts / stateCost.ts.
+    "new-hampshire": `LLC cost in New Hampshire in 2027: $${s.formationFee} formation fee, $${s.annualFee} annual report, $${Math.round(calculateFirstYearStateCost(s))} in year one and $${Math.round(calculateFiveYearStateCost(s))} over five years, with official government source links.`,
+    michigan: `LLC cost in Michigan in 2027: $${s.formationFee} formation fee, $${s.annualFee} annual statement, $${Math.round(calculateFirstYearStateCost(s))} in year one and $${Math.round(calculateFiveYearStateCost(s))} over five years, with official government source links.`,
+    utah: `LLC cost in Utah in 2027: $${s.formationFee} formation fee, $${s.annualFee} annual report, $${Math.round(calculateFirstYearStateCost(s))} in year one and $${Math.round(calculateFiveYearStateCost(s))} over five years in state fees, with official government source links.`,
+    arizona: `LLC cost in Arizona in 2027: $${s.formationFee} formation fee and no annual report, so $${Math.round(calculateFirstYearStateCost(s))} in year one and $${Math.round(calculateFiveYearStateCost(s))} over five years in state fees, with official source links.`,
+    wisconsin: `LLC cost in Wisconsin in 2027: $${s.formationFee} online formation fee, $${s.annualFee} annual report, $${Math.round(calculateFirstYearStateCost(s))} in year one and $${Math.round(calculateFiveYearStateCost(s))} over five years, with official government source links.`,
+    alaska: `LLC cost in Alaska in 2027: $${s.formationFee} formation fee, $${s.annualFee} biennial report, $${Math.round(calculateFirstYearStateCost(s))} in year one and $${Math.round(calculateFiveYearStateCost(s))} over five years in state fees, with official source links.`,
+  };
+
   return {
-    title: { absolute: `LLC Cost in ${displayName} 2027 — $${s.formationFee} Formation Fee & Annual Fees` },
-    description: description.length <= 164 ? description : shortDescription,
+    title: {
+      absolute: (() => {
+        if (phase1Titles[s.slug]) return phase1Titles[s.slug];
+        const full = `LLC Cost in ${displayName} 2027 — $${s.formationFee} Formation Fee & Annual Fees`;
+        // CTR trim (Screaming Frog audit 20 Dec 2026): 19 long state names
+        // pushed this template past 60 chars; shorter form keeps the
+        // keyword, year and fee. Shorter titles are untouched.
+        if (full.length <= 60) return full;
+        const trimmed = `LLC Cost in ${displayName} 2027 — $${s.formationFee} to Form & Annual Fees`;
+        // District of Columbia is long enough to need the shortest form.
+        return trimmed.length <= 60
+          ? trimmed
+          : `LLC Cost in ${displayName} 2027 — $${s.formationFee} to Form`;
+      })(),
+    },
+    description:
+      phase1Descriptions[s.slug] ??
+      (description.length <= 164 ? description : shortDescription),
     alternates: { canonical: `/llc-cost-by-state/${s.slug}` },
     openGraph: {
       title: `LLC Cost in ${displayName} — Filing & Annual Fees`,
@@ -57,6 +113,34 @@ export default async function StateCostPage({ params }: Props) {
   const firstYearStateCost = calculateFirstYearStateCost(s);
   const delawareFee = getStateBySlug("delaware")!;
   const newMexicoFee = getStateBySlug("new-mexico")!;
+
+  // Striking-distance batch (22 Dec 2026): the nine priority state pages
+  // cross-link to the next two priority siblings (circular), so each of the
+  // nine receives two in-cluster links with fee-bearing anchors. Fees come
+  // from stateFees.ts — never literals.
+  const prioritySlugs = [
+    "new-hampshire",
+    "michigan",
+    "utah",
+    "arizona",
+    "wisconsin",
+    "alaska",
+    "illinois",
+    "wyoming",
+    "delaware",
+  ];
+  const priorityIndex = prioritySlugs.indexOf(s.slug);
+  const prioritySiblings =
+    priorityIndex === -1
+      ? []
+      : [1, 2]
+          .map((offset) =>
+            getStateBySlug(prioritySlugs[(priorityIndex + offset) % prioritySlugs.length]),
+          )
+          .filter(
+            (sibling): sibling is NonNullable<typeof sibling> =>
+              sibling != null && sibling.status === "verified",
+          );
 
   const verifiedSorted = [...getVerifiedStates()].sort((a, b) => a.state.localeCompare(b.state));
   const currentIndex = verifiedSorted.findIndex((item) => item.slug === s.slug);
@@ -187,6 +271,138 @@ export default async function StateCostPage({ params }: Props) {
           },
         ]
       : []),
+    ...(s.slug === "ohio"
+      ? [
+          {
+            question: "How much does an LLC cost in Ohio?",
+            answer: `An Ohio LLC costs $${s.formationFee} to form in state fees, and Ohio requires no annual report for LLCs, so the estimated 5-year state cost is also $${Math.round(fiveYear).toLocaleString()}. A registered agent, local licences or professional fees are separate. Confirm the current fee on the official Ohio Secretary of State website before filing.`,
+          },
+          {
+            question: "What is the cost to start an LLC in Ohio?",
+            answer: `The cost to start an LLC in Ohio is the $${s.formationFee} Articles of Organization filing fee. There is no Ohio annual report fee for LLCs after that, so year one and the 5-year state total are both $${Math.round(fiveYear).toLocaleString()} in state fees alone. Use the calculator above to add your own registered agent estimate.`,
+          },
+        ]
+      : []),
+    ...(s.slug === "florida"
+      ? [
+          {
+            question: "How much does an LLC cost in Florida?",
+            answer: `A Florida LLC costs $${s.formationFee} to form (including the registered agent designation) plus $${s.annualFee} a year for the annual report, so $${firstYearStateCost} in year one and about $${Math.round(fiveYear).toLocaleString()} over five years in state fees alone. A late annual report adds a $400 penalty. Confirm current fees with the Florida Division of Corporations before filing.`,
+          },
+        ]
+      : []),
+    ...(s.slug === "texas"
+      ? [
+          {
+            question: "How much does an LLC cost in Texas?",
+            answer: `A Texas LLC costs $${s.formationFee} to form. Texas LLCs then file an annual Public Information Report or Ownership Information Report with a $0 state filing fee, so the estimated 5-year state cost is $${Math.round(fiveYear).toLocaleString()} before any franchise tax that may apply above the no-tax-due revenue threshold. Verify current requirements with the Texas Comptroller.`,
+          },
+          {
+            question: "What is the LLC cost in Texas per year after formation?",
+            answer: `After the $${s.formationFee} formation fee, the yearly state filing cost is $0 for the annual information report. Franchise tax only applies above the current no-tax-due revenue threshold and depends on revenue, so it is not estimated here. A registered agent or local licences are separate costs.`,
+          },
+        ]
+      : []),
+    ...(s.slug === "california"
+      ? [
+          {
+            question: "How much does an LLC cost in California?",
+            answer: `A California LLC costs $${s.formationFee} to form, plus the annual LLC tax — $${s.franchiseTaxFirstYear} in the first taxable year for LLCs whose first taxable year begins in 2027–2029 (SB 122), then $${s.franchiseTax} a year — and a $${s.annualFee} Statement of Information. For a 2027 formation that is about $${Math.round(firstYearStateCost).toLocaleString()} in year one and $${Math.round(fiveYear).toLocaleString()} over five years in state fees alone. Confirm current amounts with the Franchise Tax Board.`,
+          },
+          {
+            question: "What is the California LLC formation cost?",
+            answer: `The California LLC formation cost is the $${s.formationFee} Articles of Organization (LLC-1) filing fee, plus a $${s.annualFee} initial Statement of Information due within 90 days. The larger cost is the annual LLC tax: $${s.franchiseTaxFirstYear} in the first taxable year for 2027–2029 formations, then $${s.franchiseTax} a year.`,
+          },
+          {
+            question: "What is the LLC fee in California each year?",
+            answer: `The recurring LLC fee in California is the $${s.franchiseTax} annual LLC tax ($${s.franchiseTaxFirstYear} in the first taxable year for LLCs whose first taxable year begins in 2027–2029), plus a $${s.annualFee} Statement of Information every two years. Additional income-based LLC fees can apply at higher California-source income and are not included in the fixed-fee estimate.`,
+          },
+        ]
+      : []),
+    ...(s.slug === "illinois"
+      ? [
+          {
+            question: "How much does an LLC cost in Illinois?",
+            answer: `An Illinois LLC costs $${s.formationFee} to form plus $${s.annualFee} a year for the annual report, so $${firstYearStateCost} in year one and $${Math.round(fiveYear).toLocaleString()} over five years in state fees alone. Confirm current fees with the Illinois Secretary of State before filing.`,
+          },
+          {
+            question: "What is the cost to start an LLC in Illinois?",
+            answer: `The cost to start an LLC in Illinois is the $${s.formationFee} Articles of Organization filing fee, with a $${s.annualFee} annual report each year after that. Use the calculator above for year-one and 5-year totals with your own registered agent estimate added.`,
+          },
+          {
+            question: "What is the Illinois LLC formation cost?",
+            answer: `The Illinois LLC formation cost is $${s.formationFee} for the Articles of Organization. The recurring cost is the $${s.annualFee} annual report, giving an estimated 5-year state total of $${Math.round(fiveYear).toLocaleString()}.`,
+          },
+        ]
+      : []),
+    ...(s.slug === "georgia"
+      ? [
+          {
+            question: "How much does an LLC cost in Georgia?",
+            answer: `A Georgia LLC costs $${s.formationFee} to form online (including the state service charge) plus $${s.annualFee} a year for the annual registration, so $${firstYearStateCost} in year one and $${Math.round(fiveYear).toLocaleString()} over five years in state fees alone. The first annual registration is due between January 1 and April 1 of the year after formation. Confirm current fees with the Georgia Secretary of State before filing.`,
+          },
+          {
+            question: "What is the cost to start an LLC in Georgia?",
+            answer: `The cost to start an LLC in Georgia is the $${s.formationFee} Articles of Organization total online, with a $${s.annualFee} annual registration each year after that. Use the calculator above for year-one and 5-year totals with your own registered agent estimate added.`,
+          },
+          {
+            question: "What is the Georgia LLC formation cost?",
+            answer: `The Georgia LLC formation cost is $${s.formationFee} in total online for the Articles of Organization, including the state service charge. The recurring cost is the $${s.annualFee} annual registration, giving an estimated 5-year state total of $${Math.round(fiveYear).toLocaleString()}. Compare recurring charges on the LLC annual fees by state page.`,
+          },
+        ]
+      : []),
+    ...(s.slug === "delaware"
+      ? [
+          {
+            question: "How much does a Delaware LLC cost?",
+            answer: `A Delaware LLC costs $${s.formationFee} to form plus the $${s.franchiseTax} annual LLC tax, so $${firstYearStateCost} in year one and $${Math.round(fiveYear).toLocaleString()} over five years in state fees alone. Delaware LLCs file no annual report, but the $${s.franchiseTax} tax is due every year by June 1. Confirm current amounts with the Delaware Division of Corporations before filing.`,
+          },
+          {
+            question: "What are the Delaware LLC annual fees?",
+            answer: `The Delaware LLC annual fee is the flat $${s.franchiseTax} annual LLC tax, due June 1 each year. There is no annual report filing for Delaware LLCs, so the $${s.franchiseTax} tax is the only recurring state charge in our verified data. A registered agent, if you hire one, is a separate private cost.`,
+          },
+          {
+            question: "What is the Delaware LLC formation cost?",
+            answer: `The Delaware LLC formation cost is the $${s.formationFee} Certificate of Formation filing fee. The larger cost is recurring: the $${s.franchiseTax} annual LLC tax, giving an estimated 5-year state total of $${Math.round(fiveYear).toLocaleString()}.`,
+          },
+        ]
+      : []),
+    ...(s.slug === "montana"
+      ? [
+          {
+            question: "What are the Montana LLC formation costs and fees?",
+            answer: `Montana LLC formation costs are the $${s.formationFee} Articles of Organization filing fee — the lowest formation fee in the country in our verified data. The annual report is still required each year by April 15, but Montana has waived the fee for on-time 2026 and ${s.annualFeeWaiverThroughYear} reports; the standard on-time fee is $${s.annualFeeAfterWaiver}. Assuming the $${s.annualFeeAfterWaiver} fee resumes after the waiver, the estimated 5-year state cost is $${Math.round(fiveYear).toLocaleString()}. Confirm current fees with the Montana Secretary of State before filing.`,
+          },
+          {
+            question: "What are the Montana LLC formation costs over five years?",
+            answer: `About $${Math.round(fiveYear).toLocaleString()} in state fees: $${s.formationFee} to form, a $0 on-time annual report in ${s.annualFeeWaiverThroughYear} under the fee waiver, then the standard $${s.annualFeeAfterWaiver} annual report fee if the waiver is not extended. A registered agent or local licences are separate costs. Use the calculator above for your exact total.`,
+          },
+        ]
+      : []),
+    ...(s.slug === "nevada"
+      ? [
+          {
+            question: "How much does a Nevada LLC cost?",
+            answer: `A Nevada LLC costs $${(s.formationFee ?? 0) + (s.requiredWithFormation ?? 0)} in state charges at formation — $${s.formationFee} for the Articles of Organization plus $${s.requiredWithFormation} required with formation (${s.requiredWithFormationLabel?.toLowerCase()}) — then $${s.annualFee} a year to renew the annual list and State Business License. The estimated 5-year state cost is $${Math.round(fiveYear).toLocaleString()}. Confirm current fees with the Nevada Secretary of State before filing.`,
+          },
+          {
+            question: "What is the Nevada LLC formation cost?",
+            answer: `The Nevada LLC formation cost is $${(s.formationFee ?? 0) + (s.requiredWithFormation ?? 0)} in total state charges: the $${s.formationFee} Articles of Organization filing fee is only part of it, because the initial list of managers/members and the State Business License ($${s.requiredWithFormation} together) are also due at formation. Renewal is $${s.annualFee} a year after that.`,
+          },
+        ]
+      : []),
+    ...(s.slug === "wyoming"
+      ? [
+          {
+            question: "How much does a Wyoming LLC cost?",
+            answer: `A Wyoming LLC costs $${s.formationFee} to form plus a $${s.annualFee} minimum annual report license tax, so $${Math.round(firstYearStateCost).toLocaleString()} in year one and $${Math.round(fiveYear).toLocaleString()} over five years in state fees alone, counting five annual payments. The annual tax is the greater of $${s.annualFee} or a small percentage of qualifying Wyoming assets, so LLCs with a larger Wyoming asset base may owe more. Confirm current fees with the Wyoming Secretary of State before filing.`,
+          },
+          {
+            question: "What is the Wyoming LLC formation cost?",
+            answer: `The Wyoming LLC formation cost is the $${s.formationFee} Articles of Organization filing fee. The recurring cost is the $${s.annualFee} minimum annual report license tax, giving an estimated 5-year state total of $${Math.round(fiveYear).toLocaleString()}. Compare recurring charges on the LLC annual fees by state page.`,
+          },
+        ]
+      : []),
     ...(s.slug === "nevada"
       ? [
           {
@@ -240,12 +456,89 @@ export default async function StateCostPage({ params }: Props) {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43]">
-        LLC Cost in {s.state} (2027)
+        {{
+          ohio: "Ohio LLC Cost (2027)",
+          florida: "Cost to Form an LLC in Florida (2027)",
+          texas: "LLC Cost in Texas (2027)",
+          california: "How Much Does an LLC Cost in California? (2027)",
+          illinois: "How Much Does an LLC Cost in Illinois? (2027)",
+          georgia: "How Much Does an LLC Cost in Georgia? (2027)",
+          delaware: "Delaware LLC Cost (2027)",
+          montana: "Montana LLC Formation Costs and Fees (2027)",
+          nevada: "Nevada LLC Cost (2027)",
+          wyoming: "Wyoming LLC Cost (2027)",
+        }[s.slug] ?? `LLC Cost in ${s.state} (2027)`}
       </h1>
 
       <p className="mt-3 text-slate-600 leading-relaxed">
         Educational summary of published formation and recurring fees for a domestic LLC in {s.state}. Figures are linked to the primary government source and marked with the verification date. Always re-check the current schedule before filing.
       </p>
+
+      {["ohio", "florida", "texas", "california", "illinois", "georgia", "delaware"].includes(s.slug) && (
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          <strong>Direct answer:</strong> {s.state} charges ${s.formationFee} to
+          form an LLC
+          {s.annualFrequency === "annual" && s.annualFee != null && s.annualFee > 0
+            ? ` and $${s.annualFee} a year for the annual ${s.slug === "georgia" ? "registration" : "report"}`
+            : s.franchiseTax != null
+              ? `, plus a $${s.franchiseTax} annual LLC tax${s.franchiseTaxFirstYear != null ? ` ($${s.franchiseTaxFirstYear} in the first taxable year for 2027–2029 formations)` : ""}${s.annualFee != null ? ` and a $${s.annualFee} Statement of Information` : " and no annual report"}`
+              : s.annualFrequency === "none"
+                ? " and requires no annual report for LLCs"
+                : " with a $0 annual information report"}
+          , so about ${Math.round(firstYearStateCost).toLocaleString()} in year
+          one and ${Math.round(fiveYear).toLocaleString()} over five years in
+          state fees alone. No different mail/paper formation fee is published
+          in our verified data for {s.state}, so the same formation fee applies
+          online or by mail. Compare every state in the{" "}
+          <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+            2027 fee dataset
+          </Link>
+          , see the{" "}
+          <Link href="/cheapest-states-to-form-an-llc" className="text-[#1769AA] hover:underline">
+            cheapest state to form an LLC
+          </Link>
+          , compare{" "}
+          <Link href="/annual-report-requirements-by-state" className="text-[#1769AA] hover:underline">
+            LLC annual fees by state
+          </Link>
+          , or price your exact total with the{" "}
+          <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">
+            LLC cost calculator
+          </Link>
+          .
+        </p>
+      )}
+
+      {["montana", "nevada", "wyoming"].includes(s.slug) && (
+        <p className="mt-3 text-slate-700 leading-relaxed">
+          <strong>Direct answer:</strong>{" "}
+          {s.slug === "montana" &&
+            `Montana charges $${s.formationFee} to form an LLC — the lowest formation fee in our verified data. An annual report is still required every year by April 15, but the fee is waived for on-time reports through ${s.annualFeeWaiverThroughYear}; the standard on-time fee is $${s.annualFeeAfterWaiver}. Assuming that fee resumes after the waiver, the estimated 5-year state cost is $${Math.round(fiveYear).toLocaleString()}.`}
+          {s.slug === "nevada" &&
+            `A Nevada LLC costs $${(s.formationFee ?? 0) + (s.requiredWithFormation ?? 0)} in state charges at formation — $${s.formationFee} for the Articles of Organization plus $${s.requiredWithFormation} required with formation (${s.requiredWithFormationLabel?.toLowerCase()}) — then $${s.annualFee} a year to renew the annual list and State Business License, for an estimated 5-year state cost of $${Math.round(fiveYear).toLocaleString()}.`}
+          {s.slug === "wyoming" &&
+            `Wyoming charges $${s.formationFee} to form an LLC plus a $${s.annualFee} minimum annual report license tax, so about $${Math.round(firstYearStateCost).toLocaleString()} in year one and $${Math.round(fiveYear).toLocaleString()} over five years in state fees alone.`}{" "}
+          No different mail/paper formation fee is published in our verified
+          data for {s.state}, so the same formation fee applies online or by
+          mail. Compare every state in the{" "}
+          <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+            2027 fee dataset
+          </Link>
+          , see the{" "}
+          <Link href="/cheapest-states-to-form-an-llc" className="text-[#1769AA] hover:underline">
+            cheapest state to form an LLC
+          </Link>
+          , compare{" "}
+          <Link href="/annual-report-requirements-by-state" className="text-[#1769AA] hover:underline">
+            LLC annual fees by state
+          </Link>
+          , or price your exact total with the{" "}
+          <Link href="/llc-cost-calculator" className="text-[#1769AA] hover:underline">
+            LLC cost calculator
+          </Link>
+          .
+        </p>
+      )}
 
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
@@ -542,6 +835,26 @@ export default async function StateCostPage({ params }: Props) {
       </section>
 
       <RelatedCalculators stateName={s.state} />
+
+      {prioritySiblings.length > 0 && (
+        <section className="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-6">
+          <h2 className="text-lg font-semibold text-[#102A43]">
+            Compare other popular state LLC costs
+          </h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {prioritySiblings.map((sibling) => (
+              <li key={sibling.slug}>
+                <Link
+                  href={`/llc-cost-by-state/${sibling.slug}`}
+                  className="text-[#1769AA] hover:underline"
+                >
+                  {sibling.state} LLC cost — ${sibling.formationFee} formation
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-6">
         <h2 className="text-lg font-semibold text-[#102A43]">Related educational pages</h2>

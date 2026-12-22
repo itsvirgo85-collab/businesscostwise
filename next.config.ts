@@ -44,6 +44,14 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          {
+            // Permissive-safe CSP (22 Dec 2026 security hardening): allows
+            // existing inline/GTM/https resources so nothing breaks, while
+            // blocking object embeds, base-tag hijack and mixed content.
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; frame-src https:; media-src 'self' data: blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests",
+          },
         ],
       },
     ];

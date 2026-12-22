@@ -280,7 +280,11 @@ export default async function NonResidentCalculatorPage({
             </thead>
             <tbody className="divide-y divide-slate-100">
               <tr>
-                <td className="px-4 py-3 font-semibold">Wyoming</td>
+                <td className="px-4 py-3 font-semibold">
+                  <Link href="/llc-cost-by-state/wyoming" className="text-[#1769AA] hover:underline">
+                    Wyoming
+                  </Link>
+                </td>
                 <td className="px-4 py-3">{formatUsd(wyoming.formationFee ?? 0)}</td>
                 <td className="px-4 py-3">{formatUsd(wyoming.annualFee ?? 0)}</td>
                 <td className="px-4 py-3">{formatUsd(wy1)}</td>
@@ -298,7 +302,11 @@ export default async function NonResidentCalculatorPage({
                 <td className="px-4 py-3 font-semibold">{formatUsd(nm5Agent)}</td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-semibold">Delaware</td>
+                <td className="px-4 py-3 font-semibold">
+                  <Link href="/llc-cost-by-state/delaware" className="text-[#1769AA] hover:underline">
+                    Delaware
+                  </Link>
+                </td>
                 <td className="px-4 py-3">{formatUsd(delaware.formationFee ?? 0)}</td>
                 <td className="px-4 py-3">{formatUsd(delaware.franchiseTax ?? 0)}</td>
                 <td className="px-4 py-3">{formatUsd(de1)}</td>
@@ -313,6 +321,15 @@ export default async function NonResidentCalculatorPage({
           Delaware&apos;s recurring figure is its{" "}
           {formatUsd(delaware.franchiseTax ?? 0)} yearly LLC tax — Delaware
           LLCs file no annual report. New Mexico has no annual report fee.
+          Full state guides:{" "}
+          <Link href="/llc-cost-by-state/wyoming" className="text-[#1769AA] hover:underline">
+            Wyoming LLC cost — {formatUsd(wyoming.formationFee ?? 0)} formation
+          </Link>{" "}
+          ·{" "}
+          <Link href="/llc-cost-by-state/delaware" className="text-[#1769AA] hover:underline">
+            Delaware LLC cost — {formatUsd(delaware.formationFee ?? 0)} formation
+          </Link>
+          .
         </p>
       </section>
 

@@ -7,12 +7,12 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import YearOneVsFiveYearCalculator from "@/components/calculators/YearOneVsFiveYearCalculator";
 
 export const metadata: Metadata = {
-  title: { absolute: "How Much Does an LLC Cost? 2026 Fees in All 50 States" },
+  title: { absolute: "How Much Does an LLC Cost? 2027 Fees in All 50 States" },
   description:
     "How much does an LLC cost? Filing fees plus yearly reports and taxes — compare 1, 3 & 5-year totals for all 50 states + DC.",
   alternates: { canonical: "/how-much-does-it-cost-to-start-an-llc" },
   openGraph: {
-    title: "How Much Does an LLC Cost? 2026 Fees in All 50 States",
+    title: "How Much Does an LLC Cost? 2027 Fees in All 50 States",
     description:
       "How much does an LLC cost? Filing fees plus yearly reports and taxes — compare 1, 3 & 5-year totals for all 50 states + DC.",
     type: "article",
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "How Much Does an LLC Cost in 2026?",
+        alt: "How Much Does an LLC Cost in 2027?",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "How Much Does an LLC Cost? 2026 Fees in All 50 States",
+    title: "How Much Does an LLC Cost? 2027 Fees in All 50 States",
     description:
       "How much does an LLC cost? Filing fees plus yearly reports and taxes — compare 1, 3 & 5-year totals for all 50 states + DC.",
     images: ["/twitter-image"],
@@ -81,6 +81,21 @@ export default function HowMuchDoesItCostPage() {
       question: "How much does an LLC cost?",
       answer:
         `How much does an LLC cost? State filing fees run from $${cheapest[0]?.formationFee} in ${cheapest[0]?.state} to $${expensive[0]?.formationFee} in ${expensive[0]?.state}, and the total over five years runs from $${cheapestFiveTotal.toLocaleString()} in ${cheapestFive[0]?.state} to $${priciestFiveTotal.toLocaleString()} in ${priciestFive[0]?.state}. Use the calculator on this page for your state's exact 1-, 3- and 5-year totals.`,
+    },
+    {
+      question: "How much does an LLC cost for a small business?",
+      answer:
+        `For a small business, an LLC costs the state filing fee to start — from $${cheapest[0]?.formationFee} in ${cheapest[0]?.state} to $${expensive[0]?.formationFee} in ${expensive[0]?.state} — plus recurring annual report fees or franchise taxes, and a registered agent if you hire one. Over five years, state fees alone run from $${cheapestFiveTotal.toLocaleString()} in ${cheapestFive[0]?.state} to $${priciestFiveTotal.toLocaleString()} in ${priciestFive[0]?.state}. Price your state with the calculator on this page.`,
+    },
+    {
+      question: "How much does it cost to file an LLC?",
+      answer:
+        `Filing an LLC costs the state formation fee: $${cheapest[0]?.formationFee}–$${expensive[0]?.formationFee} depending on the state, with a median of about $100. Examples are $${florida?.formationFee} in Florida, $${texas?.formationFee} in Texas and $${california?.formationFee} in California. Filing is only the first cost — annual reports and franchise taxes follow in most states.`,
+    },
+    {
+      question: "What does it cost to start an LLC?",
+      answer:
+        `What it costs to start an LLC is the formation filing fee plus any charge required with formation and the first recurring fee. State filing fees run $${cheapest[0]?.formationFee}–$${expensive[0]?.formationFee}; year-one state totals and 5-year totals for every state are in the tables on this page and the free calculator.`,
     },
     {
       question: "How much does it cost to start an LLC in 2026?",
@@ -202,7 +217,7 @@ export default function HowMuchDoesItCostPage() {
       />
 
       <h1 className="text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl">
-        How Much Does an LLC Cost in 2026?
+        How Much Does an LLC Cost in 2027?
       </h1>
 
       <p className="mt-4 text-lg text-slate-600 leading-relaxed">
@@ -212,7 +227,7 @@ export default function HowMuchDoesItCostPage() {
       </p>
 
       <p className="mt-3 text-slate-600 leading-relaxed">
-        This page breaks down every major cost category so you can budget accurately before you file. Figures are drawn from official government sources and reviewed for 2026. Alabama is included: Certificate of Formation ${alabama?.formationFee}, no annual report, and a variable Business Privilege Tax that applies only above the state&apos;s exemption threshold (see the{" "}
+        This page breaks down every major cost category so you can budget accurately before you file. Figures are drawn from official government sources and reviewed for 2027 planning. Alabama is included: Certificate of Formation ${alabama?.formationFee}, no annual report, and a variable Business Privilege Tax that applies only above the state&apos;s exemption threshold (see the{" "}
         <Link href="/llc-cost-by-state/alabama" className="text-[#1769AA] hover:underline">
           Alabama state page
         </Link>{" "}
@@ -247,7 +262,26 @@ export default function HowMuchDoesItCostPage() {
       <p className="mt-4 text-sm text-slate-500">
         <Link href="/about/sources-and-methodology" className="text-[#1769AA] hover:underline">
           How we source and verify fees →
+        </Link>{" "}
+        ·{" "}
+        <Link href="/llc-fees-2027-dataset" className="text-[#1769AA] hover:underline">
+          Download the 2027 fee dataset (CSV/JSON) →
         </Link>
+      </p>
+
+      <p className="mt-3 text-sm text-slate-600">
+        Popular state breakdowns:{" "}
+        <Link href="/llc-cost-by-state/ohio" className="text-[#1769AA] hover:underline">Ohio LLC cost</Link>
+        {" · "}
+        <Link href="/llc-cost-by-state/florida" className="text-[#1769AA] hover:underline">cost to form an LLC in Florida</Link>
+        {" · "}
+        <Link href="/llc-cost-by-state/texas" className="text-[#1769AA] hover:underline">LLC cost in Texas</Link>
+        {" · "}
+        <Link href="/llc-cost-by-state/california" className="text-[#1769AA] hover:underline">how much an LLC costs in California</Link>
+        {" · "}
+        <Link href="/llc-cost-by-state/illinois" className="text-[#1769AA] hover:underline">how much an LLC costs in Illinois</Link>
+        {" · "}
+        <Link href="/cheapest-states-to-form-an-llc" className="text-[#1769AA] hover:underline">cheapest state to form an LLC</Link>
       </p>
 
       <section className="mt-8">
@@ -341,7 +375,7 @@ export default function HowMuchDoesItCostPage() {
       </div>
 
       <section className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-        <h2 className="text-lg font-semibold text-[#102A43]">Quick answer (2026)</h2>
+        <h2 className="text-lg font-semibold text-[#102A43]">Quick answer (2027)</h2>
         <ul className="mt-4 space-y-2 text-sm text-slate-700">
           <li>
             <strong>Formation fee range:</strong> ${cheapest[0]?.formationFee} – ${expensive[0]?.formationFee} (median ~$100)

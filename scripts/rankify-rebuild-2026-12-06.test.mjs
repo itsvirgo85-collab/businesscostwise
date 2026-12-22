@@ -230,12 +230,12 @@ test("how-much page: worked examples are dynamic (Wyoming single-member, Delawar
   assert.equal(calculateFiveYearStateCost(de), 2110);
 });
 
-test("how-much page: tax FAQ figures deliberately left untouched, FAQ count still 22", () => {
+test("how-much page: tax FAQ figures deliberately left untouched, FAQ count 25 after Phase 1", () => {
   const tax = faqByQuestion(howMuch, "How are LLCs taxed and how much tax does an LLC pay?");
   assert.match(tax, /\$100,000/);
   assert.match(tax, /\$25,700/);
   assert.match(tax, /15\.3%/);
-  assert.equal(faqEntries(howMuch).length, 22, "FAQ count changed");
+  assert.equal(faqEntries(howMuch).length, 25, "FAQ count changed");
 });
 
 // --- Homepage retitle (cannibalisation fix) ---
@@ -264,7 +264,7 @@ test("homepage: title / OG / Twitter in sync, canonical unchanged, Key points ke
   const alt = homepage.match(/alt: "([^"]+)"/);
   assert.ok(alt, "no OG image alt found");
   assert.equal(alt[1], title, "OG image alt differs from title");
-  assert.match(homepage, /alternates: \{ canonical: "\/" \}/);
+  assert.match(homepage, /alternates: \{ canonical: "https:\/\/www\.getllccostcalculator\.com" \}/); // bare-apex canonical, matches sitemap loc (SF audit 20 Dec)
   assert.match(homepage, /\{\/\* Key points \*\/\}/);
   assert.match(homepage, />Key points<\/h2>/);
   assert.ok(homepage.includes('href="/llc-cost-calculator"'), "homepage must still link to the calculator");
